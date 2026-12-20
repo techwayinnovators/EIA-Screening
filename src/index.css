@@ -791,3 +791,62 @@ select {
   }
 
 }
+
+/* EIA screening form additions */
+.gc-check {
+  margin: 4px 0 26px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f8fbf8;
+}
+.gc-check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.gc-check input {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+}
+.gc-check small {
+  display: block;
+  margin: 8px 0 0 28px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.result-box {
+  align-items: flex-start;
+}
+.result-content { min-width: 0; }
+.result-content p { overflow-wrap: anywhere; }
+.result-none {
+  background: #fff8ed;
+  border-color: #f0d9b5;
+}
+.result-none .result-icon,
+.result-none h3,
+.result-none strong { color: #9a5a12; }
+.condition-list { margin-top: 12px; }
+.condition-list ul {
+  margin: 8px 0 0 18px;
+  padding: 0;
+}
+.condition-list li {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+@media (max-width: 520px) {
+  .gc-check { padding: 13px; }
+  .result-box { padding: 15px; gap: 10px; }
+}

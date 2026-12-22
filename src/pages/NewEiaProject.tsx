@@ -1,4 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   FileText,
@@ -904,6 +905,7 @@ const readRows = (
 ===================================================== */
 
 export default function NewEiaProject() {
+  const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState("basic");
 
   const [selectedIndustrialSection, setSelectedIndustrialSection] =
@@ -1326,7 +1328,7 @@ export default function NewEiaProject() {
                         ? "eia-nav active"
                         : "eia-nav"
                     }
-                    onClick={() => setActiveSection(section.id)}
+                    onClick={() => section.id === "environmental" ? navigate("/new-project/environmental-parameters") : setActiveSection(section.id)}
                   >
                     <span className="eia-nav-icon">
                       <Icon size={18} />

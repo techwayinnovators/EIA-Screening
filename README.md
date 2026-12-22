@@ -30,3 +30,12 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Environmental Parameters module
+
+- Open **New EIA Project → Environmental Parameters** to access the 13 environmental sections.
+- The Meteorological Environment section includes baseline guidance, seven downloadable Excel templates, Excel upload controls, monitoring remarks, and KML/KMZ attachment.
+- Uploaded Excel/KML filenames and remarks are kept in browser local storage. The actual uploaded file bytes are held in the current browser session only; persistent multi-user file storage requires a backend upload endpoint and storage service.
+- “Download Updated Excel” currently downloads the selected uploaded workbook with an `-updated` filename; no spreadsheet cell transformations are applied yet.
+
+Run locally with `npm install` and `npm run dev`.

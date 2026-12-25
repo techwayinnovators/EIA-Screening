@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -14,11 +14,9 @@ import {
   Package,
   Cog,
   Droplets,
-  Zap,
   Wind,
   Recycle,
   Truck,
-  Scale,
   Building2,
   Save,
   ChevronRight,
@@ -26,11 +24,11 @@ import {
   Clock,
   Plus,
   Trash2,
+  Zap,
+  Scale,
+  Download,
+  FileSpreadsheet,
 } from "lucide-react";
-
-/* =====================================================
-   TYPES
-===================================================== */
 
 type FieldType = "text" | "number" | "textarea" | "select" | "date";
 
@@ -41,6 +39,7 @@ type FieldConfig = {
   placeholder?: string;
   required?: boolean;
   options?: string[];
+  multiple?: boolean;
 };
 
 type GroupConfig = {
@@ -60,34 +59,26 @@ type SectionConfig = {
 };
 
 type FormValues = Record<string, string>;
-
 type GroupValues = Record<string, FormValues[]>;
 
-const createEmptyRow = (fields: FieldConfig[]): FormValues => {
-  const row: FormValues = {};
-
-  fields.forEach((field) => {
-    row[field.name] = "";
-  });
-
-  return row;
+type SocialSubSection = {
+  id: string;
+  title: string;
+  file: string;
 };
 
-/* =====================================================
-   FIELD HELPERS
-===================================================== */
+const createEmptyRow = (fields: FieldConfig[]): FormValues =>
+  Object.fromEntries(fields.map((field) => [field.name, ""]));
 
 const text = (
   name: string,
   label: string,
-  required = false,
-  placeholder = ""
+  required = false
 ): FieldConfig => ({
   name,
   label,
   type: "text",
   required,
-  placeholder: placeholder || `Enter ${label.toLowerCase()}`,
 });
 
 const number = (
@@ -99,7 +90,6 @@ const number = (
   label,
   type: "number",
   required,
-  placeholder: `Enter ${label.toLowerCase()}`,
 });
 
 const textarea = (
@@ -111,20 +101,21 @@ const textarea = (
   label,
   type: "textarea",
   required,
-  placeholder: `Enter ${label.toLowerCase()}`,
 });
 
 const select = (
   name: string,
   label: string,
   options: string[],
-  required = false
+  required = false,
+  multiple = false
 ): FieldConfig => ({
   name,
   label,
   type: "select",
   options,
   required,
+  multiple,
 });
 
 const group = (
@@ -140,195 +131,355 @@ const group = (
 });
 
 /* =====================================================
-   INDUSTRIAL SECTIONS — ALL 13
+   SOCIAL PARAMETERS SUBSECTIONS
+===================================================== */
+
+const socialSubSections: SocialSubSection[] = [
+  {
+    id: "1",
+    title: "Population and demographic Characteristics",
+    file: "1.3.1 EIA_Social_Population_Demographic_Data_Template.xlsx",
+  },
+  {
+    id: "2",
+    title: "Household Characteristics",
+    file: "1.3.2 EIA_Social_Household_Characteristics_Template.xlsx",
+  },
+  {
+    id: "3",
+    title: "Literacy and Educational status",
+    file: "1.3.3 EIA_Social_Literacy_Educational_Status_Template.xlsx",
+  },
+  {
+    id: "4",
+    title: "Occupational Distribution",
+    file: "1.3.4 EIA_Social_Occupational_Distribution_Livelihood_Template.xlsx",
+  },
+  {
+    id: "5",
+    title: "Community Health",
+    file: "1.3.5 EIA_Social_Community_Health_Status_Template.xlsx",
+  },
+  {
+    id: "6",
+    title: "Drinking Water Assessment",
+    file: "1.3.6 EIA_Social_Drinking_Water_Assessment_Template.xlsx",
+  },
+  {
+    id: "7",
+    title: "Sanitation and Hygiene",
+    file: "1.3.7 EIA_Social_Sanitation_Hygiene_Status_Template.xlsx",
+  },
+  {
+    id: "8",
+    title: "Housing Condition",
+    file: "1.3.8 EIA_Social_Housing_Condition_Status_Template.xlsx",
+  },
+  {
+    id: "9",
+    title: "Public Infrastructure",
+    file: "1.3.9 EIA_Social_Public_Infrastructure_Status_Template.xlsx",
+  },
+  {
+    id: "10",
+    title: "Vulnerable Population Group",
+    file: "1.3.10 EIA_Social_Vulnerable_and_Disadvantaged_Groups_Template.xlsx",
+  },
+  {
+    id: "11",
+    title: "Scheduled Castes and Scheduled Tribes",
+    file: "1.3.11 EIA_Social_SC_ST_Status_Template.xlsx",
+  },
+  {
+    id: "12",
+    title: "Indigenous and Traditional Communities Status (if applicable)",
+    file: "1.3.12 EIA_Social_Indigenous_Traditional_Communities_Template.xlsx",
+  },
+  {
+    id: "13",
+    title: "Cultural and Archaeological Heritage",
+    file: "1.3.13 EIA_Social_Cultural_Archaeological_Heritage_Status_Template.xlsx",
+  },
+  {
+    id: "14",
+    title: "Religious and Community Places",
+    file: "1.3.14 EIA_Social_Religious_and_Community_Places_Status_Template.xlsx",
+  },
+  {
+    id: "15",
+    title: "Land Acquisition and Displacement",
+    file: "1.3.15 EIA_Social_Land_Acquisition_and_Displacement_Status_Template.xlsx",
+  },
+  {
+    id: "16",
+    title: "Resettlement and Rehabilitation",
+    file: "1.3.16 EIA_Social_Resettlement_and_Rehabilitation_Status_Template.xlsx",
+  },
+  {
+    id: "17",
+    title: "Livelihood Dependency on Natural Resources",
+    file: "1.3.17 EIA_Social_Livelihood_Dependency_Natural_Resources_Template.xlsx",
+  },
+  {
+    id: "18",
+    title: "Gender-related Impact",
+    file: "1.3.18 EIA_Gender_Status_Women_Natural_Resource_Livelihood_Template.xlsx",
+  },
+];
+
+/* =====================================================
+   INDUSTRIAL PROJECT SUBSECTIONS
 ===================================================== */
 
 const industrialSubSections: SectionConfig[] = [
-
   /* 1. PROJECT IDENTIFICATION */
 
   {
     id: "1",
     title: "Project Identification & Classification",
-    description: "Project identification, classification, location and investment details.",
+    description:
+      "Project identification, industrial classification, capacity, location and approval details.",
     icon: Building2,
-
     fields: [
-      text("projectTitle", "Project Title", true),
-      text("companyName", "Project Proponent / Company Name", true),
-
-      select("projectType", "Project Type", [
-        "New Project",
-        "Expansion",
-        "Modernization",
-        "Modification",
-      ], true),
-
-      text("industrySector", "Industry Sector", true),
-
-      select("industryCategory", "Industry Category", [
-        "Red Category",
-        "Orange Category",
-        "Green Category",
-        "White Category",
-        "Not Classified",
-      ], true),
-
-      text("industrySubCategory", "Industry Sub-Category"),
-
-      textarea("projectDescription", "Project Description", true),
-
-      text("location", "Project Address / Location", true),
-      text("state", "State", true),
-      text("district", "District", true),
-      text("taluka", "Taluka"),
-      text("village", "Village"),
-      text("plotNumber", "Plot / Survey Number"),
-
-      number("projectArea", "Total Project Area (Hectares)", true),
-      number("builtUpArea", "Built-up Area (Sq. M.)"),
-      number("greenBeltArea", "Green Belt Area (Sq. M.)"),
-      number("projectCost", "Project Cost (₹ Lakhs)", true),
-      number("employment", "Proposed Employment"),
-
-      textarea("existingLandUse", "Existing Land Use"),
-      textarea("surroundingLandUse", "Surrounding Land Use"),
+      text("projectName", "Project name"),
+      text("projectProponent", "Project proponent/company name"),
+      text("industryType", "Industry type"),
+      text("industrialSector", "Industrial sector and sub-sector"),
+      text("projectCategory", "Project category (A or B, where applicable)"),
+      text("greenfieldBrownfield", "Greenfield or Brownfield project"),
+      text(
+        "projectNature",
+        "New project, expansion, modernization or capacity enhancement"
+      ),
+      text("existingProductionCapacity", "Existing production capacity"),
+      text("proposedProductionCapacity", "Proposed production capacity"),
+      text(
+        "previousProduction",
+        "Actual production during the previous three years, where applicable"
+      ),
+      text("operationalLife", "Proposed operational life"),
+      text("operationalDays", "Number of operational days per year"),
+      text("workingShifts", "Number of working shifts per day"),
+      text("productionTargets", "Daily and annual production targets"),
+      text("projectLandArea", "Project land area"),
+      text("builtUpProcessArea", "Built-up and process area"),
+      text(
+        "projectLocationCoordinates",
+        "Location of the project and geographical coordinates"
+      ),
+      text(
+        "environmentalClearanceStatus",
+        "Existing environmental clearance and Consent to Establish/Operate status, where applicable"
+      ),
+      text(
+        "statutoryPermissions",
+        "Applicable statutory permissions and approvals"
+      ),
+      text("implementationSchedule", "Project implementation schedule"),
     ],
   },
 
-  /* 2. RAW MATERIAL */
+  /* 2. RAW MATERIAL INVENTORY */
 
   {
     id: "2",
     title: "Raw Material Inventory",
-    description: "Raw material types, consumption, sourcing and storage information.",
+    description:
+      "Raw material characteristics, quantity, origin, transportation, storage and wastage details.",
     icon: Package,
-
-    fields: [
-      textarea("rawMaterialDescription", "Raw Material Inventory Description"),
-      textarea("materialHandling", "Material Handling Procedure"),
-    ],
-
+    fields: [],
     groups: [
       group(
         "materials",
-        "Raw Materials",
-        "Add all raw materials required for manufacturing.",
+        "Raw Material Details",
+        "Add each raw material used by the project.",
         [
-          text("materialName", "Material Name", true),
-          select("category", "Material Category", [
-            "Chemical",
-            "Mineral",
-            "Metal",
-            "Agricultural",
-            "Fuel",
-            "Other",
-          ], true),
+          text("name", "Name"),
           text("chemicalComposition", "Chemical Composition"),
-          text("casNumber", "CAS Number"),
-          select("physicalState", "Physical State", [
+          text("moistureContent", "Moisture content"),
+          text("ashContent", "Ash content"),
+          text("volatileMatter", "Volatile matter"),
+          text("fixedCarbon", "Fixed carbon"),
+          text("sulphurContent", "Sulphur content"),
+          text("chlorideContent", "Chloride content"),
+          text("fluorideContent", "Fluoride content"),
+          text("heavyMetals", "Heavy metals"),
+          text("traceElements", "Trace elements"),
+          text("organicConstituents", "Organic constituents"),
+          text("particleSizeDistribution", "Particle size distribution"),
+          text("bulkDensity", "Bulk density"),
+          text("calorificValue", "Calorific value"),
+          text("mineralogicalComposition", "Mineralogical composition"),
+          text("radioactiveElements", "Radioactive elements, where relevant"),
+          text("casNumber", "CAS number"),
+          select("physicalStatus", "Physical Status", [
             "Solid",
             "Liquid",
             "Gas",
-            "Powder",
-            "Other",
           ]),
-          number("dailyQuantity", "Daily Consumption"),
-          number("monthlyQuantity", "Monthly Consumption"),
-          number("annualQuantity", "Annual Consumption", true),
-          select("unit", "Unit", [
-            "Kg",
-            "MT",
-            "Litres",
-            "KL",
-            "Nos",
-            "Other",
-          ], true),
-          text("source", "Source / Supplier"),
-          select("transportMode", "Transportation Mode", [
+          select("quantity", "Quantity", [
+            "kg/day",
+            "Mt/day",
+            "Mt/year",
+          ]),
+          select("source", "Source", [
+            "Mine",
+            "supplier",
+            "Agricultural Source",
+            "other",
+          ]),
+        ]
+      ),
+
+      group(
+        "geographicalOrigin",
+        "Geographical Origin",
+        "Add the geographical origin for each raw material source.",
+        [
+          text("village", "Village"),
+          text("district", "District"),
+          text("state", "State"),
+          text("country", "Country"),
+        ]
+      ),
+
+      group(
+        "transportation",
+        "Transportation",
+        "Select the transportation mode and enter relevant details.",
+        [
+          select("transportMode", "Transportation", [
             "Road",
             "Rail",
-            "Ship",
             "Pipeline",
-            "Other",
+            "other",
           ]),
-          number("storageCapacity", "Storage Capacity"),
+          text("transportDetails", "Transportation details"),
+        ]
+      ),
+
+      group(
+        "storageCapacity",
+        "Storage Capacity",
+        "Add storage capacity details.",
+        [text("storageCapacity", "Storage capacity")]
+      ),
+
+      group(
+        "storageMethod",
+        "Storage Method",
+        "Add each storage method used.",
+        [
           select("storageMethod", "Storage Method", [
-            "Covered Storage",
-            "Open Storage",
-            "Tanks",
-            "Silos",
+            "Silo",
+            "Tank",
             "Warehouse",
-            "Other",
+            "Open Yard",
           ]),
-          select("hazardous", "Hazardous Material?", [
-            "Yes",
-            "No",
-          ], true),
-          text("msdsReference", "MSDS Reference / Document Name"),
+        ]
+      ),
+
+      group(
+        "storageCondition",
+        "Storage Condition",
+        "Add the storage conditions.",
+        [
+          text("temperature", "Temperature"),
+          text("pressure", "Pressure"),
+          text("moisture", "Moisture"),
+          text("other", "other"),
+        ]
+      ),
+
+      group(
+        "chemicalCharacteristics",
+        "Chemical Characteristics",
+        "Add chemical characteristics.",
+        [
+          text("chemicalCharacteristics", "Chemical Characteristics"),
+        ]
+      ),
+
+      group(
+        "hazardClassification",
+        "Hazard Classification",
+        "Select all applicable hazard classifications.",
+        [
+          select(
+            "hazardClassification",
+            "Hazard Classification",
+            ["Flammable", "Corrosive", "Toxic", "Other"],
+            false,
+            true
+          ),
+        ]
+      ),
+
+      group(
+        "materialSafetyData",
+        "Material Safety Data",
+        "Add material safety data details.",
+        [text("materialSafetyData", "Material safety data")]
+      ),
+
+      group(
+        "wastage",
+        "Wastage",
+        "Add storage and handling losses.",
+        [
+          text("storageLoss", "Storage Loss"),
+          text("handlingLosses", "Handling Losses"),
         ]
       ),
     ],
   },
 
-  /* 3. MANUFACTURING PROCESS */
+  /* 3. MANUFACTURING AND PRODUCTION PROCESS */
 
   {
     id: "3",
     title: "Manufacturing & Production Process",
-    description: "Manufacturing technology, process stages, operating conditions and process resources.",
+    description:
+      "Manufacturing stages, process inputs, outputs, operating conditions and pollution control details.",
     icon: Factory,
-
     fields: [
-      text("manufacturingTechnology", "Manufacturing Technology", true),
-
-      select("processType", "Process Type", [
-        "Batch Process",
-        "Continuous Process",
-        "Semi-Continuous Process",
-        "Other",
-      ], true),
-
-      textarea("processDescription", "Complete Manufacturing Process Description", true),
-
-      textarea("processSteps", "Detailed Manufacturing Process Steps", true),
-
-      textarea("chemicalReactions", "Chemical Reactions Involved"),
-
-      number("operatingTemperature", "Operating Temperature (°C)"),
-      number("operatingPressure", "Operating Pressure"),
-      number("processDuration", "Process Duration (Hours)"),
-
-      number("productionLines", "Number of Production Lines"),
-      number("workingHoursPerDay", "Working Hours Per Day"),
-      number("workingDaysPerYear", "Working Days Per Year"),
-
-      textarea("processWaterRequirement", "Process-wise Water Requirement"),
-      textarea("processEnergyRequirement", "Process-wise Energy Requirement"),
-
-      textarea("processEmissions", "Process-wise Air Emissions"),
-      textarea("processWastewater", "Process-wise Wastewater Generation"),
-      textarea("processWaste", "Process-wise Solid / Hazardous Waste"),
-
-      textarea("pollutionControlMeasures", "Pollution Control Measures"),
-
-      text("processFlowDiagram", "Process Flow Diagram File Name"),
-    ],
-
-    groups: [
-      group(
-        "processStages",
-        "Manufacturing Process Stages",
-        "Add individual stages of the manufacturing process.",
-        [
-          text("stageName", "Process Stage Name", true),
-          textarea("stageDescription", "Stage Description"),
-          text("inputs", "Raw Material / Inputs"),
-          text("outputs", "Products / Outputs"),
-          number("temperature", "Temperature (°C)"),
-          number("pressure", "Pressure"),
-          number("duration", "Duration (Hours)"),
-        ]
+      text("manufacturingProcessName", "Name of the manufacturing process"),
+      textarea(
+        "manufacturingStageDescription",
+        "Description of each manufacturing stage"
+      ),
+      text("unitOperations", "Unit operations"),
+      text("unitProcesses", "Unit processes"),
+      text("chemicalReactions", "Chemical reactions"),
+      text(
+        "physicalChemicalTransformations",
+        "Physical and chemical transformations"
+      ),
+      text("operatingTemperature", "Operating temperature"),
+      text("operatingPressure", "Operating pressure"),
+      text("processDuration", "Process duration"),
+      text("productionCycle", "Production cycle"),
+      text("machineryEquipment", "Machinery and equipment"),
+      text("equipmentCapacity", "Equipment capacity"),
+      text("fuelUsed", "Fuel used in each process"),
+      text("waterConsumption", "Water consumption in each process"),
+      text("electricityConsumption", "Electricity consumption in each process"),
+      text("chemicalsCatalysts", "Chemicals and catalysts used"),
+      text("processEmissions", "Process emissions"),
+      text("processWastewater", "Process wastewater"),
+      text("processSolidWaste", "Process-generated solid waste"),
+      text("fugitiveEmissions", "Fugitive emissions"),
+      text("heatGenerationLoss", "Heat generation and heat loss"),
+      text("processEfficiency", "Process efficiency"),
+      text("recyclingReuse", "Recycling and reuse of process materials"),
+      text("cleanerProduction", "Cleaner production technologies"),
+      text(
+        "pollutionControlEquipment",
+        "Pollution control equipment associated with each unit"
+      ),
+      text(
+        "shutdownMaintenance",
+        "Process shutdown and maintenance activities"
       ),
     ],
   },
@@ -337,42 +488,32 @@ const industrialSubSections: SectionConfig[] = [
 
   {
     id: "4",
-    title: "Finished Products & Capacity",
-    description: "Product details, existing and proposed manufacturing capacity.",
+    title: "Finished Products & Production Capacity",
+    description:
+      "Product details, production capacity, storage, packaging and market destination.",
     icon: Package,
-
-    fields: [
-      textarea("productDescription", "Overall Product Description"),
-      textarea("qualitySpecifications", "Product Quality Specifications"),
-      textarea("marketDetails", "Market / End Use Details"),
-    ],
-
+    fields: [],
     groups: [
       group(
         "products",
-        "Finished Products",
-        "Add details of all finished products.",
+        "Finished Product Details",
+        "Add each finished product and its production details.",
         [
-          text("productName", "Product Name", true),
-          text("productCategory", "Product Category"),
-          textarea("description", "Product Description"),
-          number("existingCapacity", "Existing Capacity"),
-          number("proposedCapacity", "Proposed Capacity", true),
-          number("dailyCapacity", "Daily Production Capacity"),
-          number("monthlyCapacity", "Monthly Production Capacity"),
-          number("annualCapacity", "Annual Production Capacity", true),
-          select("unit", "Capacity Unit", [
-            "Kg/Day",
-            "MT/Day",
-            "Litres/Day",
-            "KL/Day",
-            "Units/Day",
-            "MT/Year",
-            "Units/Year",
-          ], true),
-          text("packaging", "Packaging Details"),
-          number("storageCapacity", "Storage Capacity"),
-          text("endUse", "Product End Use"),
+          text("productName", "Product name"),
+          text("productCategory", "Product category"),
+          text("chemicalComposition", "Product chemical composition"),
+          text("physicalProperties", "Physical properties"),
+          text("gradeQuality", "Grade and quality"),
+          text("dailyProductionCapacity", "Daily production capacity"),
+          text("annualProductionCapacity", "Annual production capacity"),
+          text("actualAnnualProduction", "Actual annual production"),
+          text("productStorageCapacity", "Product storage capacity"),
+          text("packagingMethod", "Packaging method"),
+          text("productTransportationMethod", "Product transportation method"),
+          text("endUseApplication", "End-use application"),
+          text("marketDestination", "Market destination"),
+          text("qualityStandards", "Product quality standards"),
+          text("rejectedProducts", "Rejected or off-specification products"),
         ]
       ),
     ],
@@ -382,45 +523,36 @@ const industrialSubSections: SectionConfig[] = [
 
   {
     id: "5",
-    title: "By-Products & Co-Products",
-    description: "By-product generation, recovery, reuse and disposal information.",
+    title: "By-Products, Co-Products & Secondary Products",
+    description:
+      "Generation, recovery, reuse, sale and disposal details of secondary products.",
     icon: Recycle,
-
-    fields: [
-      textarea("recoveryProcess", "By-product Recovery Process"),
-      textarea("reusePlan", "Reuse / Recycling Plan"),
-      textarea("disposalPlan", "Disposal Plan"),
-    ],
-
+    fields: [],
     groups: [
       group(
-        "byproducts",
-        "By-Products & Co-Products",
-        "Add all by-products and co-products generated.",
+        "byProducts",
+        "By-Product / Co-Product Details",
+        "Add each by-product, co-product or secondary product.",
         [
-          text("productName", "By-product / Co-product Name", true),
-          textarea("generationProcess", "Generation Process"),
-          number("dailyQuantity", "Daily Quantity"),
-          number("monthlyQuantity", "Monthly Quantity"),
-          number("annualQuantity", "Annual Quantity", true),
-          select("unit", "Unit", [
-            "Kg",
-            "MT",
-            "Litres",
-            "KL",
-            "Nos",
+          select("productType", "Selection", [
+            "By-Product",
+            "Co-Product",
+            "Secondary Product",
           ]),
-          textarea("physicalCharacteristics", "Physical Characteristics"),
-          textarea("chemicalCharacteristics", "Chemical Characteristics"),
-          select("reusePotential", "Reuse / Recovery Potential", [
-            "Yes",
-            "No",
-            "Partially",
-          ]),
-          text("reuseDetails", "Reuse Details"),
-          text("authorizedReceiver", "Authorized Receiver / User"),
-          text("disposalMethod", "Disposal Method"),
-          number("storageCapacity", "Storage Capacity"),
+          text("quantityGenerated", "Quantity generated per day and year"),
+          text("composition", "Physical and chemical composition"),
+          text("sourceProcess", "Source process"),
+          text("recoveryMethod", "Recovery method"),
+          text("storageMethod", "Storage method"),
+          text("sameIndustryReuse", "Reuse within the same industry"),
+          text("saleToIndustries", "Sale to other industries"),
+          text(
+            "otherManufacturingUtilization",
+            "Utilization in other manufacturing processes"
+          ),
+          text("marketDemand", "Market demand"),
+          text("transportation", "Transportation"),
+          text("residualDisposal", "Residual material requiring disposal"),
         ]
       ),
     ],
@@ -431,154 +563,101 @@ const industrialSubSections: SectionConfig[] = [
   {
     id: "6",
     title: "Water Requirement & Water Balance",
-    description: "Water sources, consumption, treatment, recycling and wastewater balance.",
+    description:
+      "Water sources, consumption, losses, treatment, reuse and final discharge.",
     icon: Droplets,
-
-    fields: [
-      number("totalWaterRequirement", "Total Water Requirement (KLD)", true),
-      number("freshWaterRequirement", "Fresh Water Requirement (KLD)"),
-      number("recycledWater", "Recycled Water (KLD)"),
-      number("groundWater", "Groundwater Requirement (KLD)"),
-      number("surfaceWater", "Surface Water Requirement (KLD)"),
-      number("municipalWater", "Municipal Water Requirement (KLD)"),
-
-      textarea("waterSource", "Water Source Details"),
-      textarea("waterPermission", "Water Permission / NOC Details"),
-
-      number("totalWastewater", "Total Wastewater Generation (KLD)"),
-      number("waterRecycled", "Water Recycled / Reused (KLD)"),
-
-      textarea("waterTreatment", "Water Treatment Facilities"),
-      textarea("waterBalanceDiagram", "Water Balance Diagram Details"),
-      textarea("waterConservation", "Water Conservation Measures"),
-    ],
-
+    fields: [],
     groups: [
       group(
-        "waterUses",
-        "Water Consumption by Activity",
-        "Enter water requirement for each activity.",
+        "waterBalance",
+        "Water Requirement & Balance Details",
+        "Add water requirement and balance information.",
         [
-          text("activity", "Activity / Usage", true),
-          number("quantity", "Water Requirement (KLD)", true),
-          select("waterType", "Water Type", [
-            "Fresh Water",
-            "Recycled Water",
-            "Groundwater",
-            "Surface Water",
-            "Municipal Water",
-          ]),
-          text("source", "Water Source"),
-          text("treatment", "Treatment Required"),
+          text("sourceOfWater", "Source of water"),
+          text("freshwaterConsumption", "Freshwater consumption"),
+          text("groundwaterConsumption", "Groundwater consumption"),
+          text("surfaceWaterConsumption", "Surface-water consumption"),
+          text("recycledWater", "Recycled water"),
+          text("processWater", "Process water"),
+          text("coolingWater", "Cooling water"),
+          text("boilerFeedWater", "Boiler-feed water"),
+          text("domesticWater", "Domestic water"),
+          text("gardeningGreenbeltWater", "Gardening and greenbelt water"),
+          text("waterLosses", "Water losses"),
+          text("evaporationLosses", "Evaporation losses"),
+          text("wastewaterGeneration", "Wastewater generation"),
+          text("effluentTreatmentCapacity", "Effluent treatment capacity"),
+          text("reuseRecyclingQuantity", "Reuse and recycling quantity"),
+          text("finalDischargeQuantity", "Final discharge quantity"),
+          text("zldStatus", "Zero Liquid Discharge status, if applicable"),
         ]
       ),
     ],
   },
 
-  /* 7. FUEL & ENERGY */
+  /* 7. FUEL AND ENERGY */
 
   {
     id: "7",
     title: "Fuel & Energy Inventory",
-    description: "Fuel consumption, electricity demand and renewable energy details.",
+    description: "Fuel types and energy sources used by the project.",
     icon: Zap,
-
     fields: [
-      number("connectedLoad", "Connected Electrical Load (KW)"),
-      number("maximumDemand", "Maximum Power Demand (KVA)"),
-      number("annualElectricity", "Annual Electricity Consumption (KWh)"),
-      number("captivePower", "Captive Power Generation (MW)"),
-      number("renewableEnergy", "Renewable Energy Generation (KW)"),
-      textarea("electricitySource", "Electricity Source"),
-      textarea("energyConservation", "Energy Conservation Measures"),
-      textarea("backupPower", "Backup Power Arrangement"),
-    ],
-
-    groups: [
-      group(
-        "fuels",
-        "Fuel Inventory",
-        "Add details of all fuels used in the project.",
-        [
-          text("fuelName", "Fuel Name", true),
-          select("fuelType", "Fuel Type", [
-            "Coal",
-            "Diesel",
-            "Furnace Oil",
-            "PNG",
-            "LPG",
-            "Biomass",
-            "Natural Gas",
-            "Other",
-          ], true),
-          number("dailyConsumption", "Daily Consumption"),
-          number("monthlyConsumption", "Monthly Consumption"),
-          number("annualConsumption", "Annual Consumption", true),
-          select("unit", "Unit", [
-            "Kg",
-            "MT",
-            "Litres",
-            "KL",
-            "SCMD",
-            "Other",
-          ]),
-          text("fuelSource", "Fuel Source / Supplier"),
-          number("storageCapacity", "Storage Capacity"),
-          number("grossCalorificValue", "Gross Calorific Value (GCV)"),
-          number("sulphurContent", "Sulphur Content (%)"),
-          number("ashContent", "Ash Content (%)"),
-        ]
-      ),
+      text("coal", "Coal"),
+      text("lignite", "Lignite"),
+      text("biomass", "Biomass"),
+      text("diesel", "Diesel"),
+      text("furnaceOil", "Furnace oil"),
+      text("naturalGas", "Natural gas"),
+      text("lpg", "LPG"),
+      text("electricity", "Electricity"),
+      text("renewableEnergy", "Renewable energy"),
+      text("wasteDerivedFuels", "Waste-derived fuels, where permitted"),
     ],
   },
 
-  /* 8. AIR EMISSIONS */
+  /* 8. AIR EMISSION */
 
   {
     id: "8",
     title: "Air Emission & Pollution Sources",
-    description: "Point sources, fugitive emissions, pollutants and air pollution control systems.",
+    description:
+      "Enter details for each listed air emission and pollution source.",
     icon: Wind,
-
-    fields: [
-      textarea("airQualityMonitoring", "Air Quality Monitoring Plan"),
-      textarea("fugitiveControl", "Fugitive Emission Control Measures"),
-      textarea("ambientAirQuality", "Ambient Air Quality Details"),
-      textarea("monitoringFrequency", "Monitoring Frequency"),
-    ],
-
+    fields: [],
     groups: [
+      group("cursing", "Cursing", "Add details for Cursing.", [
+        text("details", "Cursing"),
+      ]),
+      group("grinding", "Grinding", "Add details for Grinding.", [
+        text("details", "Grinding"),
+      ]),
       group(
-        "emissionSources",
-        "Air Emission Sources",
-        "Add details of every emission source and stack.",
-        [
-          text("sourceName", "Emission Source Name", true),
-          select("sourceType", "Source Type", [
-            "Point Source",
-            "Fugitive Source",
-            "Stack",
-            "Boiler",
-            "DG Set",
-            "Process Emission",
-            "Other",
-          ], true),
-          text("stackId", "Stack ID"),
-          number("stackHeight", "Stack Height (Meters)"),
-          number("stackDiameter", "Stack Diameter (Meters)"),
-          number("gasTemperature", "Gas Temperature (°C)"),
-          number("gasFlow", "Gas Flow Rate (Nm³/Hr)"),
-          text("fuelUsed", "Fuel Used"),
-          number("pm", "Particulate Matter (PM)"),
-          number("so2", "SO₂ Emission"),
-          number("nox", "NOx Emission"),
-          number("co", "CO Emission"),
-          number("co2", "CO₂ Emission"),
-          number("voc", "VOC Emission"),
-          textarea("otherPollutants", "Other Pollutants"),
-          textarea("controlEquipment", "Pollution Control Equipment"),
-          textarea("monitoring", "Monitoring Arrangement"),
-        ]
+        "boilerOperation",
+        "Boiler Operation",
+        "Add details for Boiler Operation.",
+        [text("details", "Boiler Operation")]
+      ),
+      group(
+        "chemicalReaction",
+        "Chemical reaction",
+        "Add details for Chemical reaction.",
+        [text("details", "Chemical reaction")]
+      ),
+      group("fuelStorage", "Fuel Storage", "Add details for Fuel Storage.", [
+        text("details", "Fuel Storage"),
+      ]),
+      group(
+        "materialHandling",
+        "Material Handling",
+        "Add details for Material Handling.",
+        [text("details", "Material Handling")]
+      ),
+      group(
+        "transportation",
+        "Transportation",
+        "Add details for Transportation.",
+        [text("details", "Transportation")]
       ),
     ],
   },
@@ -588,264 +667,179 @@ const industrialSubSections: SectionConfig[] = [
   {
     id: "9",
     title: "Wastewater & Effluent Generation",
-    description: "Wastewater sources, characteristics, treatment and disposal details.",
+    description:
+      "Enter details for each wastewater and effluent source listed below.",
     icon: Droplets,
-
-    fields: [
-      number("totalEffluent", "Total Effluent Generation (KLD)"),
-      number("etpCapacity", "ETP Capacity (KLD)"),
-      number("stpCapacity", "STP Capacity (KLD)"),
-      select("zld", "Zero Liquid Discharge (ZLD)?", [
-        "Yes",
-        "No",
-        "Proposed",
-      ]),
-      textarea("treatmentProcess", "Effluent Treatment Process"),
-      textarea("reuseDetails", "Treated Water Reuse Details"),
-      textarea("disposalDetails", "Final Disposal Details"),
-      textarea("dischargePoint", "Discharge Point Details"),
-      textarea("monitoringPlan", "Effluent Monitoring Plan"),
-    ],
-
+    fields: [],
     groups: [
       group(
-        "wastewaterStreams",
-        "Wastewater Streams",
-        "Add details of industrial, domestic and other wastewater streams.",
-        [
-          text("sourceName", "Wastewater Source", true),
-          select("streamType", "Stream Type", [
-            "Industrial",
-            "Domestic",
-            "Cooling",
-            "Boiler",
-            "Other",
-          ], true),
-          number("dailyQuantity", "Daily Quantity (KLD)", true),
-          number("monthlyQuantity", "Monthly Quantity (KL)"),
-          number("annualQuantity", "Annual Quantity (KL)"),
-          number("ph", "pH"),
-          number("bod", "BOD (mg/L)"),
-          number("cod", "COD (mg/L)"),
-          number("tss", "TSS (mg/L)"),
-          number("tds", "TDS (mg/L)"),
-          number("oilGrease", "Oil & Grease (mg/L)"),
-          text("heavyMetals", "Heavy Metals"),
-          text("treatmentMethod", "Treatment Method"),
-          text("disposalMethod", "Disposal / Reuse Method"),
-        ]
+        "processWastewater",
+        "Process wastewater",
+        "Add details for Process wastewater.",
+        [text("details", "Process wastewater")]
+      ),
+      group(
+        "coolingTowerBlowdown",
+        "Cooling tower blowdown",
+        "Add details for Cooling tower blowdown.",
+        [text("details", "Cooling tower blowdown")]
+      ),
+      group(
+        "boilerBlowdown",
+        "Boiler blowdown",
+        "Add details for Boiler blowdown.",
+        [text("details", "Boiler blowdown")]
+      ),
+      group(
+        "equipmentWashingWater",
+        "Equipment washing water",
+        "Add details for Equipment washing water.",
+        [text("details", "Equipment washing water")]
+      ),
+      group(
+        "floorWashingWater",
+        "Floor washing water",
+        "Add details for Floor washing water.",
+        [text("details", "Floor washing water")]
+      ),
+      group(
+        "laboratoryWastewater",
+        "Laboratory wastewater",
+        "Add details for Laboratory wastewater.",
+        [text("details", "Laboratory wastewater")]
+      ),
+      group(
+        "domesticSewage",
+        "Domestic sewage",
+        "Add details for Domestic sewage.",
+        [text("details", "Domestic sewage")]
+      ),
+      group(
+        "stormwaterContamination",
+        "Stormwater contamination",
+        "Add details for Stormwater contamination.",
+        [text("details", "Stormwater contamination")]
+      ),
+      group(
+        "effluentTreatmentProcess",
+        "Effluent treatment process",
+        "Add details for Effluent treatment process.",
+        [text("details", "Effluent treatment process")]
+      ),
+      group(
+        "treatedWaterQuality",
+        "Treated water quality",
+        "Add details for Treated water quality.",
+        [text("details", "Treated water quality")]
+      ),
+      group(
+        "finalDisposalReuse",
+        "Final disposal or reuse",
+        "Add details for Final disposal or reuse.",
+        [text("details", "Final disposal or reuse")]
       ),
     ],
   },
 
-  /* 10. SOLID & HAZARDOUS WASTE */
+  /* 10. SOLID AND HAZARDOUS WASTE */
 
   {
     id: "10",
-    title: "Solid & Hazardous Waste",
-    description: "Waste generation, classification, handling, storage and disposal.",
+    title: "Solid & Hazardous Waste Generation",
+    description:
+      "Waste generation, characteristics, storage, treatment, recycling and disposal.",
     icon: Recycle,
-
-    fields: [
-      textarea("wasteManagementPlan", "Overall Waste Management Plan"),
-      textarea("storageFacility", "Waste Storage Facility Details"),
-      textarea("authorization", "Regulatory Authorization / Manifest Details"),
-      textarea("emergencyHandling", "Emergency Waste Handling Procedure"),
-    ],
-
+    fields: [],
     groups: [
       group(
-        "wastes",
+        "solidHazardousWaste",
         "Solid & Hazardous Waste Details",
-        "Add every type of waste generated by the project.",
+        "Add each solid or hazardous waste stream.",
         [
-          text("wasteName", "Waste Name", true),
-          text("wasteCategory", "Waste Category / Code"),
-          text("generationSource", "Generation Source"),
-          select("wasteType", "Waste Classification", [
-            "Solid Waste",
-            "Hazardous Waste",
-            "Non-Hazardous Waste",
-            "E-Waste",
-            "Plastic Waste",
-            "Biomedical Waste",
-            "Other",
-          ], true),
-          number("dailyQuantity", "Daily Quantity"),
-          number("monthlyQuantity", "Monthly Quantity"),
-          number("annualQuantity", "Annual Quantity", true),
-          select("unit", "Unit", [
-            "Kg",
-            "MT",
-            "Litres",
-            "KL",
-            "Nos",
-          ]),
-          textarea("composition", "Waste Composition / Characteristics"),
-          text("storageMethod", "Storage Method"),
-          text("reuseMethod", "Reuse / Recycling Method"),
-          text("treatmentMethod", "Treatment Method"),
-          text("disposalMethod", "Final Disposal Method"),
-          text("authorizedHandler", "Authorized Waste Handler"),
-          text("authorizationNumber", "Authorization Number"),
+          text("wasteName", "Waste name"),
+          text("wasteCategory", "Waste category"),
+          text("sourceProcess", "Source process"),
+          text("quantityGenerated", "Quantity generated"),
+          text("physicalState", "Physical state"),
+          text("chemicalComposition", "Chemical composition"),
+          text("hazardCharacteristics", "Hazard characteristics"),
+          text("storageMethod", "Storage method"),
+          text("treatmentMethod", "Treatment method"),
+          text("reuseRecycling", "Reuse or recycling"),
+          text("authorizedDisposalFacility", "Authorized disposal facility"),
+          text(
+            "transportManifest",
+            "Transportation and manifest details, where applicable"
+          ),
         ]
       ),
     ],
   },
 
-  /* 11. MACHINERY */
+  /* 11. MACHINERY AND EQUIPMENT */
 
   {
     id: "11",
     title: "Machinery & Equipment Inventory",
-    description: "Machinery capacity, specifications, energy usage and pollution control equipment.",
+    description: "Record machinery and equipment inventory information.",
     icon: Cog,
-
     fields: [
-      textarea("equipmentOverview", "Machinery & Equipment Overview"),
-      textarea("maintenancePlan", "Equipment Maintenance Plan"),
-      textarea("noiseControl", "Noise Control Measures"),
-    ],
-
-    groups: [
-      group(
-        "machinery",
-        "Machinery & Equipment",
-        "Add all major equipment and machinery.",
-        [
-          text("equipmentName", "Equipment Name", true),
-          text("equipmentId", "Equipment ID"),
-          text("manufacturer", "Manufacturer"),
-          text("model", "Model Number"),
-          number("quantity", "Quantity", true),
-          number("installedCapacity", "Installed Capacity"),
-          number("operatingCapacity", "Operating Capacity"),
-          text("capacityUnit", "Capacity Unit"),
-          number("powerRating", "Power Rating (KW)"),
-          number("operatingHours", "Operating Hours / Day"),
-          text("energySource", "Energy / Fuel Source"),
-          number("waterRequirement", "Water Requirement (KLD)"),
-          number("noiseLevel", "Noise Level (dB)"),
-          text("installationLocation", "Installation Location"),
-          text("pollutionControl", "Pollution Control Equipment"),
-        ]
+      textarea(
+        "machineryEquipmentInventory",
+        "Record equipment name, number, capacity, fuel, electricity requirement, operating hours, noise generation, vibration, emissions, maintenance frequency and pollution-control systems."
       ),
     ],
   },
 
-  /* 12. TRANSPORTATION */
+  /* 12. TRANSPORTATION AND LOGISTICS */
 
   {
     id: "12",
     title: "Transportation & Logistics",
-    description: "Raw material and product transportation, vehicle movement and traffic management.",
+    description:
+      "Raw material, product and waste movement, vehicle details and transport impacts.",
     icon: Truck,
-
-    fields: [
-      textarea("transportOverview", "Transportation & Logistics Overview"),
-      textarea("internalRoads", "Internal Road Details"),
-      textarea("parkingDetails", "Parking Facilities"),
-      textarea("trafficManagement", "Traffic Management Plan"),
-      textarea("routeMap", "Transportation Route Map Details"),
-      number("totalVehiclesPerDay", "Total Vehicles Per Day"),
-      number("annualMaterialMovement", "Annual Material Movement"),
-      number("distanceFromHighway", "Distance from National / State Highway (Km)"),
-      textarea("loadingFacilities", "Loading / Unloading Facilities"),
-    ],
-
+    fields: [],
     groups: [
       group(
-        "transportModes",
-        "Transportation Details",
-        "Add each transportation mode used by the project.",
+        "transportLogistics",
+        "Transportation & Logistics Details",
+        "Add transportation and logistics details.",
         [
-          select("materialType", "Material Type", [
-            "Raw Material",
-            "Finished Product",
-            "By-product",
-            "Waste",
-            "Other",
-          ], true),
-          select("transportMode", "Transport Mode", [
-            "Road",
-            "Rail",
-            "Ship",
-            "Pipeline",
-            "Other",
-          ], true),
-          text("vehicleType", "Vehicle Type"),
-          number("vehicleCount", "Vehicles Per Day"),
-          number("vehicleCapacity", "Vehicle Capacity"),
-          text("capacityUnit", "Capacity Unit"),
-          number("distance", "Transportation Distance (Km)"),
-          text("sourceDestination", "Source / Destination"),
-          textarea("loadingUnloading", "Loading / Unloading Details"),
+          text("rawMaterialTransportation", "Raw material transportation"),
+          text(
+            "finishedProductTransportation",
+            "Finished product transportation"
+          ),
+          text("byProductTransportation", "By-product transportation"),
+          text("wasteTransportation", "Waste transportation"),
+          text("dailyVehicleMovement", "Daily vehicle movement"),
+          text("vehicleTypeCapacity", "Vehicle type and capacity"),
+          text("roadConnectivity", "Road connectivity"),
+          text("trafficDensity", "Traffic density"),
+          text("loadingUnloading", "Loading and unloading operations"),
+          text(
+            "transportRoutesSettlements",
+            "Transport routes and nearby settlements"
+          ),
+          text(
+            "transportImpacts",
+            "Transport-related dust, noise and emissions"
+          ),
         ]
       ),
     ],
   },
 
-  /* 13. MATERIAL & ENERGY BALANCE */
+  /* 13. MATERIAL AND ENERGY BALANCE */
 
   {
     id: "13",
-    title: "Material & Energy Balance",
-    description: "Overall input-output balance for raw materials, products, water and energy.",
+    title: "Material and Energy Balance",
+    description:
+      "Enter total input quantity and output quantities in metric tonnes (MT).",
     icon: Scale,
-
-    fields: [
-      textarea("balanceMethodology", "Balance Calculation Methodology"),
-      textarea("materialBalanceDiagram", "Material Balance Diagram Details"),
-      textarea("waterBalanceDiagram", "Water Balance Diagram Details"),
-      textarea("energyBalanceDiagram", "Energy Balance Diagram Details"),
-      textarea("assumptions", "Calculation Assumptions"),
-      textarea("remarks", "Additional Remarks"),
-    ],
-
-    groups: [
-      group(
-        "materialBalances",
-        "Material Input / Output Balance",
-        "Record material inputs, outputs and losses.",
-        [
-          text("itemName", "Material / Product Name", true),
-          select("balanceType", "Balance Type", [
-            "Raw Material Input",
-            "Finished Product Output",
-            "By-product Output",
-            "Waste Output",
-            "Material Loss",
-            "Recycled Material",
-          ], true),
-          number("quantity", "Quantity", true),
-          text("unit", "Unit"),
-          text("sourceDestination", "Source / Destination"),
-        ]
-      ),
-
-      group(
-        "energyBalances",
-        "Energy Balance",
-        "Record energy sources, consumption and losses.",
-        [
-          text("energySource", "Energy Source", true),
-          select("energyType", "Energy Type", [
-            "Electricity",
-            "Coal",
-            "Diesel",
-            "Natural Gas",
-            "Biomass",
-            "Solar",
-            "Other",
-          ]),
-          number("inputQuantity", "Input Quantity"),
-          number("consumption", "Consumption"),
-          number("loss", "Energy Loss"),
-          text("unit", "Unit"),
-          textarea("remarks", "Remarks"),
-        ]
-      ),
-    ],
+    fields: [],
   },
 ];
 
@@ -854,8 +848,11 @@ const industrialSubSections: SectionConfig[] = [
 ===================================================== */
 
 const mainSections = [
-  { id: "basic", title: "Project Basic Information", icon: FileText },
-  { id: "industrial", title: "Industrial Project & Production Process", icon: Factory },
+  {
+    id: "industrial",
+    title: "Industrial Project & Production Process",
+    icon: Factory,
+  },
   { id: "environmental", title: "Environmental Parameters", icon: Leaf },
   { id: "social", title: "Social Parameters", icon: Users },
   { id: "economic", title: "Economic Parameters", icon: Wallet },
@@ -870,7 +867,10 @@ const mainSections = [
 const readStorage = <T,>(key: string, fallback: T): T => {
   try {
     const saved = localStorage.getItem(key);
-    return saved ? { ...fallback as object, ...JSON.parse(saved) } as T : fallback;
+
+    return saved
+      ? ({ ...(fallback as object), ...JSON.parse(saved) } as T)
+      : fallback;
   } catch {
     return fallback;
   }
@@ -894,7 +894,7 @@ const readRows = (
       }
     }
   } catch {
-    // Use empty row
+    // Return a fresh row when stored data cannot be read.
   }
 
   return [createEmptyRow(fields)];
@@ -906,29 +906,15 @@ const readRows = (
 
 export default function NewEiaProject() {
   const navigate = useNavigate();
-  const [activeSection, setActiveSection] = useState("basic");
+  const [activeSection, setActiveSection] = useState("industrial");
 
   const [selectedIndustrialSection, setSelectedIndustrialSection] =
     useState("1");
 
-  /* BASIC INFORMATION */
+  /* SOCIAL UPLOAD DATA */
 
-  const initialBasic = {
-    projectName: "",
-    proponentName: "",
-    projectType: "",
-    projectCategory: "",
-    location: "",
-    state: "",
-    district: "",
-    taluka: "",
-    village: "",
-    projectArea: "",
-    projectCost: "",
-  };
-
-  const [basicData, setBasicData] = useState(() =>
-    readStorage("basicProjectData", initialBasic)
+  const [socialUploads, setSocialUploads] = useState<Record<string, string>>(
+    () => readStorage("socialParameterUploads", {})
   );
 
   /* INDUSTRIAL SECTION DATA */
@@ -951,8 +937,6 @@ export default function NewEiaProject() {
       );
     });
 
-    /* Restore older Section 1 data */
-
     const oldProject = readStorage<FormValues>(
       "industrialProjectData",
       {}
@@ -962,8 +946,6 @@ export default function NewEiaProject() {
       ...result["1"],
       ...oldProject,
     };
-
-    /* Restore older Section 3 data */
 
     const oldManufacturing = readStorage<FormValues>(
       "industrialManufacturingProcess",
@@ -994,36 +976,39 @@ export default function NewEiaProject() {
       });
     });
 
-    /* Restore old Raw Materials */
+    /* RESTORE OLD RAW MATERIAL DATA */
 
     try {
-      const oldMaterials = localStorage.getItem("industrialRawMaterials");
+      const oldMaterials = localStorage.getItem(
+        "industrialRawMaterials"
+      );
 
-      if (oldMaterials) {
+      if (
+        oldMaterials &&
+        !localStorage.getItem("industrialGroup_2_materials")
+      ) {
         const parsed = JSON.parse(oldMaterials);
 
         if (Array.isArray(parsed) && parsed.length > 0) {
+          const materialFields =
+            industrialSubSections
+              .find((section) => section.id === "2")
+              ?.groups?.find((item) => item.key === "materials")
+              ?.fields || [];
+
           result["2_materials"] = parsed.map((item) => ({
-            materialName: item.materialName || "",
-            category: item.category || "",
-            chemicalComposition: "",
-            casNumber: "",
-            physicalState: "",
-            dailyQuantity: item.quantity || "",
-            monthlyQuantity: "",
-            annualQuantity: "",
-            unit: item.unit || "",
+            ...createEmptyRow(materialFields),
+            name: item.materialName || item.name || "",
+            quantity: item.quantity || item.dailyQuantity || "",
             source: item.source || "",
-            transportMode: "",
-            storageCapacity: "",
-            storageMethod: item.storageMethod || "",
-            hazardous: item.hazardous || "",
-            msdsReference: "",
+            physicalStatus: item.physicalStatus || "",
+            chemicalComposition: item.chemicalComposition || "",
+            casNumber: item.casNumber || "",
           }));
         }
       }
     } catch {
-      // Keep default data
+      // Keep initialized rows.
     }
 
     return result;
@@ -1032,28 +1017,6 @@ export default function NewEiaProject() {
   /* =====================================================
      HANDLERS
   ===================================================== */
-
-  const handleBasicChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = event.target;
-
-    setBasicData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  };
-
-  const saveBasic = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    localStorage.setItem(
-      "basicProjectData",
-      JSON.stringify(basicData)
-    );
-
-    alert("Project Basic Information saved successfully!");
-  };
 
   const handleFieldChange = (
     sectionId: string,
@@ -1077,7 +1040,7 @@ export default function NewEiaProject() {
   ) => {
     setGroupData((previous) => ({
       ...previous,
-      [key]: previous[key].map((row, rowIndex) =>
+      [key]: (previous[key] || []).map((row, rowIndex) =>
         rowIndex === index
           ? { ...row, [name]: value }
           : row
@@ -1105,30 +1068,49 @@ export default function NewEiaProject() {
     setGroupData((previous) => ({
       ...previous,
       [key]:
-        previous[key].length > 1
-          ? previous[key].filter((_, i) => i !== index)
+        (previous[key] || []).length > 1
+          ? previous[key].filter((_, rowIndex) => rowIndex !== index)
           : previous[key],
     }));
   };
 
-  const saveIndustrialSection = (
-    event: FormEvent<HTMLFormElement>,
-    section: SectionConfig
+  /* SOCIAL EXCEL UPLOAD HANDLER */
+
+  const handleSocialUpload = (
+    sectionId: string,
+    file: File | undefined
   ) => {
-    event.preventDefault();
-    saveSection(section);
-    alert(`${section.title} saved successfully!`);
+    if (!file) return;
+
+    const isExcelFile =
+      file.name.toLowerCase().endsWith(".xlsx") ||
+      file.name.toLowerCase().endsWith(".xls");
+
+    if (!isExcelFile) {
+      alert("Please select an Excel file (.xlsx or .xls).");
+      return;
+    }
+
+    const updatedUploads = {
+      ...socialUploads,
+      [sectionId]: file.name,
+    };
+
+    setSocialUploads(updatedUploads);
+
+    localStorage.setItem(
+      "socialParameterUploads",
+      JSON.stringify(updatedUploads)
+    );
   };
 
   const saveSection = (section: SectionConfig) => {
-    const data = sectionData[section.id];
+    const data = sectionData[section.id] || {};
 
     localStorage.setItem(
       `industrialSection_${section.id}`,
       JSON.stringify(data)
     );
-
-    /* Keep old keys working */
 
     if (section.id === "1") {
       localStorage.setItem(
@@ -1146,25 +1128,26 @@ export default function NewEiaProject() {
 
     section.groups?.forEach((item) => {
       const key = `${section.id}_${item.key}`;
+      const rows = groupData[key] || [];
 
       localStorage.setItem(
         `industrialGroup_${key}`,
-        JSON.stringify(groupData[key] || [])
+        JSON.stringify(rows)
       );
 
       if (key === "2_materials") {
         localStorage.setItem(
           "industrialRawMaterials",
           JSON.stringify(
-            (groupData[key] || []).map((row, index) => ({
+            rows.map((row, index) => ({
               id: index + 1,
-              materialName: row.materialName || "",
-              category: row.category || "",
-              quantity: row.dailyQuantity || "",
-              unit: row.unit || "",
+              materialName: row.name || "",
+              quantity: row.quantity || "",
+              unit: "",
               source: row.source || "",
-              storageMethod: row.storageMethod || "",
-              hazardous: row.hazardous || "",
+              physicalStatus: row.physicalStatus || "",
+              chemicalComposition: row.chemicalComposition || "",
+              casNumber: row.casNumber || "",
             }))
           )
         );
@@ -1172,8 +1155,20 @@ export default function NewEiaProject() {
     });
   };
 
+  const saveIndustrialSection = (
+    event: FormEvent<HTMLFormElement>,
+    section: SectionConfig
+  ) => {
+    event.preventDefault();
+
+    saveSection(section);
+
+    alert(`${section.title} saved successfully!`);
+  };
+
   const saveDraft = (section: SectionConfig) => {
     saveSection(section);
+
     alert(`${section.title} draft saved successfully!`);
   };
 
@@ -1229,13 +1224,29 @@ export default function NewEiaProject() {
         ) : field.type === "select" ? (
           <select
             id={fieldId}
-            value={value || ""}
-            onChange={(event) => onChange(event.target.value)}
+            value={
+              field.multiple
+                ? (value || "").split(",").filter(Boolean)
+                : value || ""
+            }
+            multiple={field.multiple}
+            onChange={(event) => {
+              const selectedValue = field.multiple
+                ? Array.from(
+                    event.target.selectedOptions,
+                    (option) => option.value
+                  ).join(",")
+                : event.target.value;
+
+              onChange(selectedValue);
+            }}
             required={field.required}
           >
-            <option value="">
-              Select {field.label.toLowerCase()}
-            </option>
+            {!field.multiple && (
+              <option value="">
+                Select {field.label.toLowerCase()}
+              </option>
+            )}
 
             {field.options?.map((option) => (
               <option key={option} value={option}>
@@ -1247,8 +1258,6 @@ export default function NewEiaProject() {
           <input
             id={fieldId}
             type={field.type || "text"}
-            min={field.type === "number" ? 0 : undefined}
-            step={field.type === "number" ? "any" : undefined}
             value={value || ""}
             onChange={(event) => onChange(event.target.value)}
             placeholder={field.placeholder}
@@ -1268,7 +1277,83 @@ export default function NewEiaProject() {
   );
 
   /* =====================================================
-     RENDER
+     FILE UPLOAD BOX
+  ===================================================== */
+
+  const renderUploadBox = (
+    title: string,
+    fieldName: string,
+    description: string
+  ) => (
+    <div className="manufacturing-upload-area" key={fieldName}>
+      <Upload size={35} />
+
+      <h4>{title}</h4>
+
+      <p>{description}</p>
+
+      <input
+        type="file"
+        className="manufacturing-file-input"
+        accept=".pdf,.png,.jpg,.jpeg"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+
+          if (!file) return;
+
+          const allowed = [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ];
+
+          if (!allowed.includes(file.type)) {
+            alert("Please select a PDF, PNG or JPG file.");
+            event.target.value = "";
+            return;
+          }
+
+          handleFieldChange("3", fieldName, file.name);
+        }}
+      />
+
+      {sectionData["3"]?.[fieldName] && (
+        <div className="manufacturing-file-name">
+          <FileText size={18} />
+
+          <span>{sectionData["3"][fieldName]}</span>
+
+          <CheckCircle size={18} />
+        </div>
+      )}
+
+      <p className="manufacturing-upload-note">
+        Only the file name is saved in browser storage.
+        The selected file itself is not stored.
+      </p>
+    </div>
+  );
+
+  /* =====================================================
+     MATERIAL BALANCE TOTAL
+  ===================================================== */
+
+  const outputFields = [
+    { key: "mainProduct", label: "Main Product" },
+    { key: "byProduct", label: "By_Product" },
+    { key: "recoveredMaterial", label: "Recovered Material" },
+    { key: "wasteResidues", label: "Waste and Residues" },
+    { key: "processLosses", label: "Process Losses and Emissions" },
+  ];
+
+  const materialBalanceTotal = outputFields.reduce(
+    (total, field) =>
+      total + (Number(sectionData["13"]?.[field.key]) || 0),
+    0
+  );
+
+  /* =====================================================
+     MAIN RENDER
   ===================================================== */
 
   return (
@@ -1369,7 +1454,9 @@ export default function NewEiaProject() {
 
           <div className="eia-content-heading">
             <div>
-              <span className="eia-eyebrow">PROJECT WORKSPACE</span>
+              <span className="eia-eyebrow">
+                PROJECT WORKSPACE
+              </span>
 
               <h2>
                 {
@@ -1385,183 +1472,6 @@ export default function NewEiaProject() {
             </div>
           </div>
 
-          {/* BASIC INFORMATION */}
-
-          {activeSection === "basic" && (
-            <form
-              onSubmit={saveBasic}
-              className="eia-basic-form"
-            >
-              <div className="industrial-form-card">
-
-                <div className="industrial-form-card-heading">
-                  <div className="industrial-form-card-icon">
-                    <Building2 size={20} />
-                  </div>
-
-                  <div>
-                    <h4>Project Information</h4>
-                    <p>
-                      Enter the basic identification details of your project.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="eia-form-grid">
-
-                  <div className="eia-field">
-                    <label>Project Name <span>*</span></label>
-                    <input
-                      name="projectName"
-                      value={basicData.projectName}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter project name"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Project Proponent Name <span>*</span></label>
-                    <input
-                      name="proponentName"
-                      value={basicData.proponentName}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter proponent name"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Project Type <span>*</span></label>
-                    <select
-                      name="projectType"
-                      value={basicData.projectType}
-                      onChange={handleBasicChange}
-                      required
-                    >
-                      <option value="">Select project type</option>
-                      <option value="Greenfield">Greenfield</option>
-                      <option value="Brownfield">Brownfield</option>
-                      <option value="Expansion">Expansion</option>
-                      <option value="Modernization">Modernization</option>
-                    </select>
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Project Category <span>*</span></label>
-                    <select
-                      name="projectCategory"
-                      value={basicData.projectCategory}
-                      onChange={handleBasicChange}
-                      required
-                    >
-                      <option value="">Select category</option>
-                      <option value="Category A">Category A</option>
-                      <option value="Category B1">Category B1</option>
-                      <option value="Category B2">Category B2</option>
-                      <option value="Not Sure">Not Sure</option>
-                    </select>
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Project Location <span>*</span></label>
-                    <input
-                      name="location"
-                      value={basicData.location}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter project address"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>State <span>*</span></label>
-                    <select
-                      name="state"
-                      value={basicData.state}
-                      onChange={handleBasicChange}
-                      required
-                    >
-                      <option value="">Select state</option>
-                      <option value="Maharashtra">Maharashtra</option>
-                      <option value="Gujarat">Gujarat</option>
-                      <option value="Madhya Pradesh">Madhya Pradesh</option>
-                      <option value="Goa">Goa</option>
-                      <option value="Karnataka">Karnataka</option>
-                    </select>
-                  </div>
-
-                  <div className="eia-field">
-                    <label>District <span>*</span></label>
-                    <input
-                      name="district"
-                      value={basicData.district}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter district"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Taluka</label>
-                    <input
-                      name="taluka"
-                      value={basicData.taluka}
-                      onChange={handleBasicChange}
-                      placeholder="Enter taluka"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Village</label>
-                    <input
-                      name="village"
-                      value={basicData.village}
-                      onChange={handleBasicChange}
-                      placeholder="Enter village"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Total Project Area (Ha) <span>*</span></label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="any"
-                      name="projectArea"
-                      value={basicData.projectArea}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter area"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Estimated Project Cost (₹) <span>*</span></label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="any"
-                      name="projectCost"
-                      value={basicData.projectCost}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter project cost"
-                    />
-                  </div>
-
-                </div>
-              </div>
-
-              <div className="eia-form-actions">
-                <button type="submit" className="eia-save-button">
-                  Save & Continue
-                  <ArrowRight size={18} />
-                </button>
-              </div>
-            </form>
-          )}
-
           {/* INDUSTRIAL SECTION */}
 
           {activeSection === "industrial" && (
@@ -1570,7 +1480,7 @@ export default function NewEiaProject() {
               <button
                 type="button"
                 className="industrial-back-button"
-                onClick={() => setActiveSection("basic")}
+                onClick={() => setActiveSection("environmental")}
               >
                 <ArrowLeft size={17} />
                 Back to Project Sections
@@ -1637,7 +1547,6 @@ export default function NewEiaProject() {
                       </span>
 
                       <h3>{currentSection?.title}</h3>
-
                       <p>{currentSection?.description}</p>
                     </div>
 
@@ -1655,6 +1564,91 @@ export default function NewEiaProject() {
                       }
                       className="industrial-data-form"
                     >
+
+                      {/* MATERIAL AND ENERGY BALANCE */}
+
+                      {currentSection.id === "13" && (
+                        <div className="industrial-form-card">
+
+                          <div className="industrial-form-card-heading">
+                            <div className="industrial-form-card-icon">
+                              <Scale size={20} />
+                            </div>
+
+                            <div>
+                              <h4>Material and Energy Balance</h4>
+                              <p>
+                                Enter input and output quantities in metric tonnes (MT).
+                              </p>
+                            </div>
+                          </div>
+
+                          <div className="eia-field material-input-field">
+                            <label>Input Quantity (MT)</label>
+
+                            <input
+                              type="number"
+                              min="0"
+                              step="any"
+                              value={sectionData["13"]?.inputMT || ""}
+                              onChange={(event) =>
+                                handleFieldChange(
+                                  "13",
+                                  "inputMT",
+                                  event.target.value
+                                )
+                              }
+                              placeholder="Enter input quantity"
+                            />
+                          </div>
+
+                          <div className="material-balance-table-wrapper">
+                            <table className="material-balance-table">
+                              <thead>
+                                <tr>
+                                  <th>Output Category</th>
+                                  <th>Quantity (MT)</th>
+                                </tr>
+                              </thead>
+
+                              <tbody>
+                                {outputFields.map((field) => (
+                                  <tr key={field.key}>
+                                    <td>{field.label}</td>
+
+                                    <td>
+                                      <input
+                                        type="number"
+                                        min="0"
+                                        step="any"
+                                        value={
+                                          sectionData["13"]?.[field.key] || ""
+                                        }
+                                        onChange={(event) =>
+                                          handleFieldChange(
+                                            "13",
+                                            field.key,
+                                            event.target.value
+                                          )
+                                        }
+                                        placeholder="Enter quantity"
+                                      />
+                                    </td>
+                                  </tr>
+                                ))}
+
+                                <tr className="material-balance-total">
+                                  <td>Total</td>
+                                  <td>
+                                    {materialBalanceTotal.toFixed(2)} MT
+                                  </td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+
+                        </div>
+                      )}
 
                       {/* STANDARD FIELDS */}
 
@@ -1697,14 +1691,10 @@ export default function NewEiaProject() {
 
                       {currentSection.groups?.map((item) => {
                         const key = `${currentSection.id}_${item.key}`;
-
                         const rows = groupData[key] || [];
 
                         return (
-                          <div
-                            className="industrial-form-card"
-                            key={key}
-                          >
+                          <div className="industrial-form-card" key={key}>
 
                             <div className="industrial-form-card-heading">
                               <div className="industrial-form-card-icon">
@@ -1728,9 +1718,7 @@ export default function NewEiaProject() {
                                     <h4>
                                       {item.title} {index + 1}
                                     </h4>
-                                    <p>
-                                      Enter the details below.
-                                    </p>
+                                    <p>Enter the details below.</p>
                                   </div>
 
                                   <button
@@ -1769,12 +1757,10 @@ export default function NewEiaProject() {
                             <button
                               type="button"
                               className="raw-material-add-button"
-                              onClick={() =>
-                                addGroupRow(key, item.fields)
-                              }
+                              onClick={() => addGroupRow(key, item.fields)}
                             >
                               <Plus size={18} />
-                              Add Another Entry
+                              Add More
                             </button>
 
                           </div>
@@ -1792,65 +1778,25 @@ export default function NewEiaProject() {
                             </div>
 
                             <div>
-                              <h4>Process Flow Diagram Upload</h4>
+                              <h4>Process Flow Files</h4>
                               <p>
-                                Upload the process flow diagram for reference.
+                                Upload the process flow diagram and process flow chart separately.
                               </p>
                             </div>
                           </div>
 
-                          <div className="manufacturing-upload-area">
-                            <Upload size={35} />
+                          {renderUploadBox(
+                            "Process flow diagram",
+                            "processFlowDiagram",
+                            "Upload the process flow diagram. PDF, PNG or JPG files are accepted."
+                          )}
 
-                            <h4>Upload Process Flow Diagram</h4>
+                          {renderUploadBox(
+                            "Process flow chart",
+                            "processFlowChart",
+                            "Upload the process flow chart. PDF, PNG or JPG files are accepted."
+                          )}
 
-                            <p>PDF, PNG or JPG files are accepted.</p>
-
-                            <input
-                              type="file"
-                              className="manufacturing-file-input"
-                              accept=".pdf,.png,.jpg,.jpeg"
-                              onChange={(event) => {
-                                const file = event.target.files?.[0];
-
-                                if (!file) return;
-
-                                const allowed = [
-                                  "application/pdf",
-                                  "image/png",
-                                  "image/jpeg",
-                                ];
-
-                                if (!allowed.includes(file.type)) {
-                                  alert("Please select a PDF, PNG or JPG file.");
-                                  event.target.value = "";
-                                  return;
-                                }
-
-                                handleFieldChange(
-                                  "3",
-                                  "processFlowDiagram",
-                                  file.name
-                                );
-                              }}
-                            />
-
-                            {sectionData["3"]?.processFlowDiagram && (
-                              <div className="manufacturing-file-name">
-                                <FileText size={18} />
-                                <span>
-                                  {sectionData["3"].processFlowDiagram}
-                                </span>
-                                <CheckCircle size={18} />
-                              </div>
-                            )}
-
-                            <p className="manufacturing-upload-note">
-                              Only the file name is saved in browser storage.
-                              Actual file storage needs browser file storage
-                              or backend integration.
-                            </p>
-                          </div>
                         </div>
                       )}
 
@@ -1870,9 +1816,6 @@ export default function NewEiaProject() {
                         <button
                           type="submit"
                           className="eia-save-button"
-                          onClick={() => {
-                            // Form validation runs before submit.
-                          }}
                         >
                           Save & Continue
                           <ArrowRight size={18} />
@@ -1924,16 +1867,138 @@ export default function NewEiaProject() {
             </div>
           )}
 
+          {/* SOCIAL PARAMETERS SECTION */}
+
+          {activeSection === "social" && (
+            <div className="social-parameters-view">
+
+              <div className="social-parameters-header">
+                <div>
+                  <span className="industrial-form-eyebrow">
+                    SOCIAL ASSESSMENT
+                  </span>
+
+                  <h3>Social Parameters</h3>
+
+                  <p>
+                    Download the Excel template for each subsection, fill in
+                    the required information, and select the completed Excel
+                    file to attach it to this assessment.
+                  </p>
+                </div>
+
+                <div className="social-parameters-count">
+                  <Users size={20} />
+                  <span>{socialSubSections.length} Templates</span>
+                </div>
+              </div>
+
+              <div className="social-template-grid">
+
+                {socialSubSections.map((item) => {
+                  const uploadedFile = socialUploads[item.id];
+
+                  return (
+                    <div
+                      className="social-template-card"
+                      key={item.id}
+                    >
+
+                      <div className="social-template-card-top">
+                        <div className="social-template-icon">
+                          <FileSpreadsheet size={23} />
+                        </div>
+
+                        <span className="social-template-number">
+                          {item.id.padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <h4>{item.title}</h4>
+
+                      <p className="social-template-description">
+                        Download the Excel template and upload the completed
+                        file for this subsection.
+                      </p>
+
+                      <a
+                        href={`/templates/social/${encodeURIComponent(item.file)}`}
+                        download={item.file}
+                        className="social-download-button"
+                      >
+                        <Download size={17} />
+                        Download Excel Template
+                      </a>
+
+                      <div className="social-upload-divider"></div>
+
+                      <label
+                        htmlFor={`social-upload-${item.id}`}
+                        className="social-upload-button"
+                      >
+                        <Upload size={17} />
+                        Upload Completed Excel
+                      </label>
+
+                      <input
+                        id={`social-upload-${item.id}`}
+                        type="file"
+                        accept=".xlsx,.xls"
+                        className="social-hidden-file-input"
+                        onChange={(event) => {
+                          handleSocialUpload(
+                            item.id,
+                            event.target.files?.[0]
+                          );
+
+                          event.target.value = "";
+                        }}
+                      />
+
+                      {uploadedFile ? (
+                        <div className="social-uploaded-file">
+                          <FileSpreadsheet size={17} />
+
+                          <span title={uploadedFile}>
+                            {uploadedFile}
+                          </span>
+
+                          <CheckCircle size={17} />
+                        </div>
+                      ) : (
+                        <p className="social-upload-hint">
+                          No completed data file selected.
+                        </p>
+                      )}
+
+                    </div>
+                  );
+                })}
+
+              </div>
+
+              <div className="social-storage-note">
+                <FileText size={18} />
+
+                <p>
+                  The selected Excel file name is saved in this browser only.
+                  The actual Excel file is not uploaded to a server or stored
+                  permanently.
+                </p>
+              </div>
+
+            </div>
+          )}
+
           {/* OTHER MAIN SECTIONS */}
 
-          {activeSection !== "basic" &&
-            activeSection !== "industrial" && (
+          {activeSection !== "industrial" &&
+            activeSection !== "social" && (
               <div className="eia-form-card">
                 <h3>Section Under Development</h3>
 
                 <p>
-                  This section will be developed after completion of the
-                  Industrial Project & Production Process assessment.
+                  This section will be developed after the required assessment fields are provided.
                 </p>
               </div>
             )}

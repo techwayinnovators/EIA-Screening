@@ -1,0 +1,4981 @@
+[
+  {
+    "id": "1",
+    "title": "Household Income",
+    "sourceHeading": "1.4.1 Household Income",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Survey tips: People often under-report income, so cross-check it with expenditure, assets, crop output and local wage rates. Use a 12-month recall period to capture seasons, and report the median as well as the average. Important: A 12-month income recall period is recommended to capture seasonal agriculture, livestock, casual labour, business and migration income. Do not calculate annual income by simply multiplying one month's earnings by 12 when employment is seasonal.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Employment Generation",
+    "sourceHeading": "1.4.2 Employment Generation",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Data sources: Project feasibility or detailed project report, proponent's manpower plan, household survey, employment exchange and skill development offices. Reporting tip: Don't count all new jobs as local benefits. State realistic local hiring based on available skills, and separate short construction jobs from long-term ones. Important methodological point: Indirect and induced employment should be reported separately. Use a documented employment multiplier with its source, year, sector and geographical coverage. Do not treat estimated multiplier-based jobs as verified actual jobs or count them twice.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "title": "Direct and Indirect Employment Generation",
+    "sourceHeading": "1.4.3 Direct and Indirect Employment Generation.",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Important methodological distinction:\nDirect employment: Workers engaged by the project proponent and its contractors.\nIndirect employment: Jobs supported by suppliers and service providers supplying the project.\nInduced employment: Jobs supported by spending of wages earned by direct and indirect workers.\n\nFormulas:\nTotal employment = Direct + Indirect + Induced\nEmployment multiplier = Total jobs ÷ Direct jobs\nNet employment = Total jobs created − Jobs lost",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "title": "Agricultural Production & Crop Production",
+    "sourceHeading": "4. Agricultural Production & Crop Production",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "1. Agricultural Production"
+      },
+      {
+        "type": "note",
+        "text": "Formulas\nValue of each product = Production × Farm-gate price\nLivestock product value = Quantity sold × Farm-gate price\nFisheries value = Fish catch × Landing price\nNet return = Gross value − Production and maintenance costs\nValue of production loss = Production loss × Farm-gate price\nTotal agricultural and allied production value = Crop value + Horticulture value + Livestock value + Fisheries value + Sericulture value + Apiculture value + Agroforestry value."
+      },
+      {
+        "type": "paragraph",
+        "text": "2. Crop Production"
+      },
+      {
+        "type": "note",
+        "text": "Formulas\nYield = production ÷ harvested area\nCropping intensity (%) = gross cropped area ÷ net sown area × 100\nProduction loss = area lost × yield, calculated for each crop\nValue of loss = production loss × price\nNet return = gross value − cost of cultivation\n\nData sources:\nDistrict agriculture department, district statistical handbook, land records, Krishi Vigyan Kendra and farmer surveys."
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "title": "Irrigation and Livestock",
+    "sourceHeading": "1.4.6 Irrigation and Live Stock",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Data sources:\nDistrict statistical handbook, agriculture and irrigation departments, Central Ground Water Board, the Livestock Census, veterinary offices and household surveys.\n\nFormulas – Irrigation:\nIrrigation coverage (%) = Net irrigated area ÷ Net sown area × 100\nIrrigation intensity (%) = Gross irrigated area ÷ Net irrigated area × 100\n\nAdditional calculations – Livestock:\nLivestock product value = Quantity sold × Farm-gate price\nVaccination coverage (%) = Vaccinated animals ÷ Eligible animal population × 100\nLivestock water demand = Animal count × Sourced water requirement coefficient × Number of days\nWater deficit = Estimated demand − Available supply, where positive.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "title": "Local Business and Trades",
+    "sourceHeading": "1.4.7 Local Business and Trades",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Methods: Business listing survey, interviews with traders and market committees, and gram panchayat or municipal records.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "title": "Land and Property Values",
+    "sourceHeading": "1.4.8 Land and Property Values",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Note:",
+        "tables": [
+          [
+            [
+              "Data parameter",
+              "Recommended collection frequency"
+            ],
+            [
+              "Government ASR rates",
+              "Annually, after publication of revised rates"
+            ],
+            [
+              "Actual land sale transactions",
+              "Quarterly compilation"
+            ],
+            [
+              "Land market prices",
+              "Baseline and annually; quarterly in rapidly changing project areas"
+            ],
+            [
+              "Residential/commercial property values",
+              "Baseline and annually"
+            ],
+            [
+              "House, shop and agricultural land rents",
+              "Baseline and annually; quarterly where project activity changes rental markets"
+            ],
+            [
+              "Wells, trees and other assets",
+              "Detailed pre-construction inventory; update before acquisition or physical disturbance"
+            ],
+            [
+              "Location and accessibility",
+              "Baseline mapping; update after road diversion or access changes"
+            ],
+            [
+              "Title and legal disputes",
+              "Baseline verification; update whenever a case or ownership change is reported"
+            ]
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "7.1. Land Values"
+      },
+      {
+        "type": "paragraph",
+        "text": "7.1.1. Land classification and area"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the name of the village where the land is located?",
+            "Text: Village name"
+          ],
+          [
+            "2",
+            "What is the survey number or Gat number of the land?",
+            "Text/Number: Survey or Gat number"
+          ],
+          [
+            "3",
+            "What is the total area of the land parcel?",
+            "Numeric: sq. metres (m²)"
+          ],
+          [
+            "4",
+            "What is the present land-use category?",
+            "Selection: Irrigated, rainfed, barren, residential, commercial, industrial, other"
+          ],
+          [
+            "5",
+            "What is the ownership status of the land?",
+            "Selection: Private, government, community, leased, disputed, other"
+          ],
+          [
+            "6",
+            "Is the land currently used for agricultural purposes?",
+            "Yes/No"
+          ],
+          [
+            "7",
+            "If agricultural, what type of cultivation is practised?",
+            "Text: Crop names / cropping pattern"
+          ],
+          [
+            "8",
+            "Is irrigation available on the land?",
+            "Selection: Canal, well, borewell, river, tank, rainfed, other"
+          ],
+          [
+            "9",
+            "What is the irrigated area of the land parcel?",
+            "Numeric: sq. metres (m²)"
+          ],
+          [
+            "10",
+            "What is the non-irrigated area of the land parcel?",
+            "Numeric: sq. metres (m²)"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "7.1.2. Government guideline and market rates"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the current government Ready Reckoner / Annual Statement of Rates (ASR) value of the land?",
+            "Numeric: ₹ per sq. metre (₹/m²)"
+          ],
+          [
+            "2",
+            "What is the applicable ASR land category?",
+            "Selection/Text: Agricultural, residential, commercial, industrial, etc."
+          ],
+          [
+            "3",
+            "What is the financial year of the applicable Ready Reckoner rate?",
+            "Text: e.g., 2026–27"
+          ],
+          [
+            "4",
+            "What is the estimated prevailing market value of the land?",
+            "Numeric: ₹ per sq. metre (₹/m²)"
+          ],
+          [
+            "5",
+            "On what basis was the market value estimated?",
+            "Selection: Recent sale deed, broker estimate, owner estimate, valuation report, other"
+          ],
+          [
+            "6",
+            "What was the date of the most recent land transaction in the vicinity?",
+            "Date"
+          ],
+          [
+            "7",
+            "What was the registered sale value of the land in that transaction?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What was the area of the land sold?",
+            "Numeric: sq. metres (m²)"
+          ],
+          [
+            "9",
+            "What was the calculated sale rate per unit area?",
+            "Numeric: ₹ per sq. metre (₹/m²)"
+          ],
+          [
+            "10",
+            "How many comparable land transactions were identified in the last five years?",
+            "Numeric: Number of transactions"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "7.1.3. Historical land price trends"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What was the average land value three years ago?",
+            "Numeric: ₹ per sq. metre (₹/m²)"
+          ],
+          [
+            "2",
+            "What was the average land value four years ago?",
+            "Numeric: ₹ per sq. metre (₹/m²)"
+          ],
+          [
+            "3",
+            "What was the average land value five years ago?",
+            "Numeric: ₹ per sq. metre (₹/m²)"
+          ],
+          [
+            "4",
+            "What is the current average land value?",
+            "Numeric: ₹ per sq. metre (₹/m²)"
+          ],
+          [
+            "5",
+            "Has the land value increased or decreased during the last five years?",
+            "Selection: Increased, decreased, unchanged"
+          ],
+          [
+            "6",
+            "What are the major reasons for changes in land prices?",
+            "Text: Road development, industrial growth, irrigation, urbanisation, project announcement, etc."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "7.2. Property values"
+      },
+      {
+        "type": "paragraph",
+        "text": "7.2.1. Residential and commercial properties"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the type of property?",
+            "Selection: Residential house, shop, office, warehouse, industrial building, other"
+          ],
+          [
+            "2",
+            "What is the construction type of the property?",
+            "Selection: Pucca, semi-pucca, kutcha, RCC, other"
+          ],
+          [
+            "3",
+            "What is the total built-up area of the property?",
+            "Numeric: sq. metres (m²)"
+          ],
+          [
+            "4",
+            "What is the approximate age of the building?",
+            "Numeric: Years"
+          ],
+          [
+            "5",
+            "What is the present physical condition of the property?",
+            "Selection: Good, satisfactory, poor, dilapidated"
+          ],
+          [
+            "6",
+            "What is the estimated present market value of the property?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the estimated construction or replacement cost?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the current monthly rental value of the property?",
+            "Numeric: ₹ per month"
+          ],
+          [
+            "9",
+            "Is the property currently rented or owner-occupied?",
+            "Selection: Rented, owner-occupied, vacant, other"
+          ],
+          [
+            "10",
+            "What was the date and value of the last sale, if available?",
+            "Date and numeric: ₹ (Indian rupees)"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "7.2.2. Agricultural land rent and other assets"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is the agricultural land leased or rented to another person?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the annual rent paid for the agricultural land?",
+            "Numeric: ₹ per sq. metre per year (₹/m²/year)"
+          ],
+          [
+            "3",
+            "What is the rental agreement period?",
+            "Numeric: Months / years"
+          ],
+          [
+            "4",
+            "What is the estimated value of an existing well?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the depth and diameter of the well?",
+            "Numeric: metres (m)"
+          ],
+          [
+            "6",
+            "What is the estimated value of the borewell?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "How many productive trees are present on the property?",
+            "Numeric: Number"
+          ],
+          [
+            "8",
+            "What types of trees are present?",
+            "Text: Mango, neem, teak, citrus, etc."
+          ],
+          [
+            "9",
+            "What is the estimated value of the trees?",
+            "Numeric: ₹ per tree / total ₹"
+          ],
+          [
+            "10",
+            "Are any additional structures present on the property?",
+            "Text: Farmhouse, cattle shed, boundary wall, storage structure, pump house, etc."
+          ],
+          [
+            "11",
+            "What is the estimated value of these additional structures?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "7.3. Factors affecting land and property values"
+      },
+      {
+        "type": "paragraph",
+        "text": "7.3.1. Location and accessibility"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the distance between the land parcel and the proposed project site?",
+            "Numeric: km"
+          ],
+          [
+            "2",
+            "What is the distance between the land parcel and the nearest public road?",
+            "Numeric: metres (m)"
+          ],
+          [
+            "3",
+            "What is the distance between the land parcel and the nearest town?",
+            "Numeric: km"
+          ],
+          [
+            "4",
+            "What is the distance between the land parcel and the nearest market?",
+            "Numeric: km"
+          ],
+          [
+            "5",
+            "What type of road provides access to the property?",
+            "Selection: National Highway, State Highway, district road, village road, unpaved road, no direct access"
+          ],
+          [
+            "6",
+            "Is the property directly accessible by a motorable road?",
+            "Yes/No"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "7.3.2. Land productivity and amenities"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the present soil fertility status of the land?",
+            "Selection: High, medium, low, not assessed"
+          ],
+          [
+            "2",
+            "What is the soil type?",
+            "Selection/Text: Black, red, alluvial, lateritic, sandy, other"
+          ],
+          [
+            "3",
+            "What is the average agricultural productivity of the land?",
+            "Numeric: kg/hectare (kg/ha) or tonnes/hectare (t/ha)"
+          ],
+          [
+            "4",
+            "Is a permanent irrigation source available?",
+            "Yes/No"
+          ],
+          [
+            "5",
+            "What is the average annual availability of irrigation water?",
+            "Numeric: cubic metres per year (m³/year) or hours/day of supply"
+          ],
+          [
+            "6",
+            "Is electricity available at the property?",
+            "Yes/No"
+          ],
+          [
+            "7",
+            "What is the availability of drinking and domestic water?",
+            "Selection: Continuous, daily, intermittent, seasonal, unavailable"
+          ],
+          [
+            "8",
+            "Are other amenities available?",
+            "Multiple selection: Drainage, street lighting, public transport, sanitation, internet, schools, healthcare, etc."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "7.3.3. Legal and ownership status"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is the property registered in the name of the current owner?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the type of ownership document available?",
+            "Selection: 7/12 extract, property card, registered sale deed, lease deed, allotment order, other"
+          ],
+          [
+            "3",
+            "Is the land subject to any legal dispute?",
+            "Yes/No"
+          ],
+          [
+            "4",
+            "If disputed, what is the nature of the dispute?",
+            "Text: Ownership, inheritance, boundary, encroachment, litigation, other"
+          ],
+          [
+            "5",
+            "Is the land subject to any mortgage, loan or encumbrance?",
+            "Yes/No"
+          ],
+          [
+            "6",
+            "Is the present land use legally permitted under applicable land-use regulations?",
+            "Selection: Yes, no, under conversion, not verified"
+          ],
+          [
+            "7",
+            "Has the land-use category been changed from agricultural to non-agricultural?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "8",
+            "Is the land affected by any acquisition notification or reservation?",
+            "Yes/No/Not known"
+          ],
+          [
+            "9",
+            "Are there any restrictions on the sale, transfer or development of the property?",
+            "Text"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "title": "Infrastructural Investment",
+    "sourceHeading": "1.4.9 Infrastructural Investment",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "8.1. Project investment"
+      },
+      {
+        "type": "paragraph",
+        "text": "8.1.1. Total project capital cost and phase-wise expenditure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the name of the proposed project?",
+            "Text: Project name"
+          ],
+          [
+            "2",
+            "Who is the project proponent?",
+            "Text: Company / department / organisation"
+          ],
+          [
+            "3",
+            "What is the total estimated project cost?",
+            "Numeric: ₹ crore"
+          ],
+          [
+            "4",
+            "What is the proposed project construction period?",
+            "Numeric: Months / years"
+          ],
+          [
+            "5",
+            "What is the expected date of commencement of construction?",
+            "Date"
+          ],
+          [
+            "6",
+            "What is the expected date of completion?",
+            "Date"
+          ],
+          [
+            "7",
+            "What is the total capital expenditure during the pre-construction phase?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the estimated expenditure during the construction phase?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What is the estimated expenditure during the commissioning phase?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What is the estimated expenditure during the operational phase?",
+            "Numeric: ₹ per year"
+          ],
+          [
+            "11",
+            "What is the proposed annual project expenditure during operation?",
+            "Numeric: ₹ per year"
+          ],
+          [
+            "12",
+            "What is the source of information for the project cost?",
+            "Selection/Text: DPR, feasibility report, project report, financial statement, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.1.2. Environmental protection investment"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total budget allocated for environmental protection measures?",
+            "Numeric: ₹"
+          ],
+          [
+            "2",
+            "What is the capital cost allocated for air pollution control measures?",
+            "Numeric: ₹"
+          ],
+          [
+            "3",
+            "What is the annual operating and maintenance cost of air pollution control systems?",
+            "Numeric: ₹ per year"
+          ],
+          [
+            "4",
+            "What is the capital cost allocated for wastewater treatment facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the annual operating and maintenance cost of wastewater treatment facilities?",
+            "Numeric: ₹ per year"
+          ],
+          [
+            "6",
+            "What is the capital cost allocated for solid and hazardous waste management?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the annual expenditure on solid and hazardous waste management?",
+            "Numeric: ₹ per year"
+          ],
+          [
+            "8",
+            "What is the budget allocated for greenbelt development and plantation?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What is the annual expenditure on greenbelt maintenance?",
+            "Numeric: ₹ per year"
+          ],
+          [
+            "10",
+            "What is the budget allocated for environmental monitoring and laboratory analysis?",
+            "Numeric: ₹ per year"
+          ],
+          [
+            "11",
+            "What is the budget allocated for occupational health and safety?",
+            "Numeric: ₹"
+          ],
+          [
+            "12",
+            "What is the budget allocated for environmental risk management and emergency preparedness?",
+            "Numeric: ₹"
+          ],
+          [
+            "13",
+            "What other environmental protection measures are included in the project?",
+            "Text: Measure name and description"
+          ],
+          [
+            "14",
+            "What is the total annual environmental management expenditure?",
+            "Numeric: ₹ per year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.1.3. Rehabilitation, resettlement and compensation investment"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total budget allocated for land acquisition?",
+            "Numeric: ₹"
+          ],
+          [
+            "2",
+            "What is the total budget allocated for compensation for land and property?",
+            "Numeric: ₹"
+          ],
+          [
+            "3",
+            "What is the budget allocated for rehabilitation and resettlement (R&R)?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the budget allocated for livelihood restoration?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the budget allocated for shifting and relocation of affected families?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "How many households are expected to be affected by the project?",
+            "Numeric: Number of households"
+          ],
+          [
+            "7",
+            "How many households are expected to be physically displaced?",
+            "Numeric: Number of households"
+          ],
+          [
+            "8",
+            "How many households are expected to experience economic displacement?",
+            "Numeric: Number of households"
+          ],
+          [
+            "9",
+            "What is the estimated compensation amount per affected household?",
+            "Numeric: ₹ per household; specify basis"
+          ],
+          [
+            "10",
+            "What is the proposed period for completing compensation and R&R activities?",
+            "Text/Date: Start and completion dates"
+          ],
+          [
+            "11",
+            "Which agency is responsible for implementing R&R activities?",
+            "Text: Agency name"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.2. Local infrastructure investment"
+      },
+      {
+        "type": "paragraph",
+        "text": "8.2.1. Roads, bridges and transportation"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is the project proposing construction or improvement of public roads?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the name and location of the proposed road?",
+            "Text: Road name and village"
+          ],
+          [
+            "3",
+            "What is the total length of the proposed road?",
+            "Numeric: km"
+          ],
+          [
+            "4",
+            "What is the proposed road width?",
+            "Numeric: metres"
+          ],
+          [
+            "5",
+            "What is the estimated investment in road construction or improvement?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "Is the construction of any bridge or culvert proposed?",
+            "Yes/No"
+          ],
+          [
+            "7",
+            "What is the number of bridges and culverts proposed?",
+            "Numeric: Number"
+          ],
+          [
+            "8",
+            "What is the estimated investment in bridges and culverts?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "Is any public transport facility proposed under the project?",
+            "Yes/No"
+          ],
+          [
+            "10",
+            "What type of transport facility will be provided?",
+            "Text: Bus service, bus stop, road connectivity, other"
+          ],
+          [
+            "11",
+            "What is the expected annual maintenance expenditure for the transport infrastructure?",
+            "Numeric: ₹ per year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.2.2. Water supply, sanitation and drainage"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is the project proposing any new drinking-water supply infrastructure?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the proposed source of water?",
+            "Selection: Surface water, groundwater, municipal supply, other"
+          ],
+          [
+            "3",
+            "What is the proposed water supply capacity?",
+            "Numeric: MLD / litres per day"
+          ],
+          [
+            "4",
+            "What is the estimated investment in water supply infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "How many villages or households are expected to receive improved water supply?",
+            "Numeric: Villages / households"
+          ],
+          [
+            "6",
+            "Is any sewage treatment or sanitation infrastructure proposed?",
+            "Yes/No"
+          ],
+          [
+            "7",
+            "What is the proposed sewage treatment capacity?",
+            "Numeric: MLD"
+          ],
+          [
+            "8",
+            "What is the estimated investment in sewage treatment and sanitation?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "Is a stormwater drainage system proposed?",
+            "Yes/No"
+          ],
+          [
+            "10",
+            "What is the total length of the proposed drainage network?",
+            "Numeric: km"
+          ],
+          [
+            "11",
+            "What is the estimated investment in drainage infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "12",
+            "What is the annual operation and maintenance cost of water supply, sanitation and drainage facilities?",
+            "Numeric: ₹ per year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.2.3. Power, street lighting and communication"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is any new electricity distribution infrastructure proposed?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the proposed electricity distribution capacity?",
+            "Numeric: kW / MW / MVA"
+          ],
+          [
+            "3",
+            "What is the estimated investment in electricity infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "How many streetlights are proposed to be installed?",
+            "Numeric: Number"
+          ],
+          [
+            "5",
+            "What type of streetlights are proposed?",
+            "Selection: LED, solar, conventional, other"
+          ],
+          [
+            "6",
+            "What is the estimated investment in street lighting?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "Is any communication infrastructure proposed?",
+            "Yes/No"
+          ],
+          [
+            "8",
+            "What type of communication infrastructure will be developed?",
+            "Text: Fibre-optic network, mobile tower, broadband, other"
+          ],
+          [
+            "9",
+            "What is the estimated investment in communication infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "Who will be responsible for maintaining the power and communication infrastructure?",
+            "Text: Agency / department / company"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.2.4. Social and community infrastructure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is the project proposing construction or improvement of schools?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "How many schools will be constructed or upgraded?",
+            "Numeric: Number"
+          ],
+          [
+            "3",
+            "What is the estimated investment in school infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "Is any health centre, dispensary or hospital proposed?",
+            "Yes/No"
+          ],
+          [
+            "5",
+            "What type of healthcare facility is proposed?",
+            "Text: Primary Health Centre, sub-centre, dispensary, hospital, other"
+          ],
+          [
+            "6",
+            "What is the estimated investment in healthcare infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "Is any community building or public facility proposed?",
+            "Yes/No"
+          ],
+          [
+            "8",
+            "What type of community infrastructure is proposed?",
+            "Text: Community hall, Anganwadi, market, public toilet, playground, other"
+          ],
+          [
+            "9",
+            "What is the estimated investment in community infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What is the annual operation and maintenance cost of the proposed social infrastructure?",
+            "Numeric: ₹ per year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.3. Funding and responsibility"
+      },
+      {
+        "type": "paragraph",
+        "text": "8.3.1. Source of funding"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Who is financing the proposed infrastructure investment?",
+            "Selection: Project proponent, central government, state government, local government, PPP, CSR, other"
+          ],
+          [
+            "2",
+            "What is the total amount contributed by the project proponent?",
+            "Numeric: ₹"
+          ],
+          [
+            "3",
+            "What is the amount contributed by the central government?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the amount contributed by the state government?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the amount contributed by the local government or municipal body?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the amount contributed through CSR funding?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the amount financed through public-private partnership?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the name of the funding agency or financial institution?",
+            "Text"
+          ],
+          [
+            "9",
+            "What is the percentage contribution of each funding source?",
+            "Numeric: %"
+          ],
+          [
+            "10",
+            "Is the funding already approved or proposed?",
+            "Selection: Approved, sanctioned, proposed, under consideration, not confirmed"
+          ],
+          [
+            "11",
+            "What is the documentary reference for the funding approval?",
+            "Text: Sanction order / agreement / DPR reference"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.3.2. Implementation and responsibility"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Which agency is responsible for implementing the proposed infrastructure?",
+            "Text: Agency name"
+          ],
+          [
+            "2",
+            "Which department will supervise the implementation?",
+            "Text: Department name"
+          ],
+          [
+            "3",
+            "What is the proposed commencement date of the infrastructure work?",
+            "Date"
+          ],
+          [
+            "4",
+            "What is the expected completion date?",
+            "Date"
+          ],
+          [
+            "5",
+            "What is the current implementation status?",
+            "Selection: Not started, planning, tendering, under construction, completed, delayed"
+          ],
+          [
+            "6",
+            "What is the percentage of physical progress achieved?",
+            "Numeric: %"
+          ],
+          [
+            "7",
+            "What is the total expenditure incurred to date?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the name of the contractor or implementing organisation?",
+            "Text"
+          ],
+          [
+            "9",
+            "Who will own the infrastructure after completion?",
+            "Text: Government department, local body, proponent, other"
+          ],
+          [
+            "10",
+            "Who will operate and maintain the infrastructure after completion?",
+            "Text: Agency / department"
+          ],
+          [
+            "11",
+            "What is the estimated annual operation and maintenance cost?",
+            "Numeric: ₹ per year"
+          ],
+          [
+            "12",
+            "What is the proposed source of funds for future maintenance?",
+            "Selection/Text: Government budget, user charges, project proponent, CSR, other"
+          ],
+          [
+            "13",
+            "Is there a formal handover or transfer agreement?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "14",
+            "What is the proposed handover date?",
+            "Date"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.4. Existing and planned government schemes"
+      },
+      {
+        "type": "paragraph",
+        "text": "8.4.1. Government schemes and ongoing investments"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Which government development schemes are currently being implemented in the project study area?",
+            "Text: Scheme names"
+          ],
+          [
+            "2",
+            "Which department or agency is implementing each scheme?",
+            "Text"
+          ],
+          [
+            "3",
+            "What is the name of the village or settlement covered under the scheme?",
+            "Text"
+          ],
+          [
+            "4",
+            "What is the approved financial allocation under the scheme?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the actual expenditure incurred under the scheme?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the year of scheme approval?",
+            "Numeric: Year"
+          ],
+          [
+            "7",
+            "What is the current implementation status?",
+            "Selection: Proposed, approved, ongoing, completed, delayed"
+          ],
+          [
+            "8",
+            "How many households are expected to benefit from the scheme?",
+            "Numeric: Number"
+          ],
+          [
+            "9",
+            "How many households have actually received benefits?",
+            "Numeric: Number"
+          ],
+          [
+            "10",
+            "Is any new government infrastructure project planned in the study area?",
+            "Yes/No"
+          ],
+          [
+            "11",
+            "What is the proposed investment in the planned government project?",
+            "Numeric: ₹"
+          ],
+          [
+            "12",
+            "What is the expected completion year?",
+            "Numeric: Year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.4.2. Overlap and coordination with project proposals"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Does the proposed project include infrastructure that is already covered under a government scheme?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the name of the overlapping government scheme?",
+            "Text"
+          ],
+          [
+            "3",
+            "Which infrastructure component is common to both proposals?",
+            "Text: Road, water supply, drainage, school, health centre, etc."
+          ],
+          [
+            "4",
+            "What is the estimated financial value of the overlapping component?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "Is the project infrastructure additional to the existing government scheme or a replacement?",
+            "Selection: Additional, replacement, improvement, shared facility"
+          ],
+          [
+            "6",
+            "Is coordination required between the project proponent and government department?",
+            "Yes/No"
+          ],
+          [
+            "7",
+            "Which department or agency will coordinate the activity?",
+            "Text"
+          ],
+          [
+            "8",
+            "Are there any risks of duplication of expenditure or conflicting implementation schedules?",
+            "Text: Description"
+          ],
+          [
+            "9",
+            "What measures are proposed to avoid duplication and ensure coordination?",
+            "Text: Description"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.5. Economic effects of project and infrastructure investment"
+      },
+      {
+        "type": "paragraph",
+        "text": "8.5.1. Beneficiary villages and households"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "How many villages are expected to benefit from the proposed infrastructure investment?",
+            "Numeric: Number"
+          ],
+          [
+            "2",
+            "What are the names of the beneficiary villages?",
+            "Text: Village names"
+          ],
+          [
+            "3",
+            "What is the total population of the beneficiary villages?",
+            "Numeric: Persons"
+          ],
+          [
+            "4",
+            "How many households are expected to benefit directly?",
+            "Numeric: Number"
+          ],
+          [
+            "5",
+            "How many households are expected to benefit indirectly?",
+            "Numeric: Number"
+          ],
+          [
+            "6",
+            "How many households belong to economically weaker or disadvantaged groups among the beneficiaries?",
+            "Numeric: Number; voluntary and appropriately disaggregated"
+          ],
+          [
+            "7",
+            "What is the nature of the expected benefit to each village?",
+            "Text: Improved road, water supply, sanitation, health, education, etc."
+          ],
+          [
+            "8",
+            "What is the estimated distance between beneficiary villages and the proposed infrastructure?",
+            "Numeric: km"
+          ],
+          [
+            "9",
+            "What is the expected number of people using the infrastructure per day?",
+            "Numeric: Persons/day"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.5.2. Employment and local purchases"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "How many direct employment opportunities will be generated through infrastructure development?",
+            "Numeric: Number of jobs"
+          ],
+          [
+            "2",
+            "How many indirect employment opportunities are expected?",
+            "Numeric: Number of jobs"
+          ],
+          [
+            "3",
+            "How many temporary employment opportunities will be generated during construction?",
+            "Numeric: Number of jobs"
+          ],
+          [
+            "4",
+            "How many permanent employment opportunities will be generated during operation?",
+            "Numeric: Number of jobs"
+          ],
+          [
+            "5",
+            "How many local people are expected to be employed?",
+            "Numeric: Number of persons"
+          ],
+          [
+            "6",
+            "What percentage of the total workforce is expected to be recruited locally?",
+            "Numeric: %"
+          ],
+          [
+            "7",
+            "What is the estimated total wage expenditure on local workers?",
+            "Numeric: ₹ per month / year"
+          ],
+          [
+            "8",
+            "What is the estimated value of materials and services purchased from local businesses?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What percentage of total procurement is expected to come from local suppliers?",
+            "Numeric: %"
+          ],
+          [
+            "10",
+            "What types of materials and services will be purchased locally?",
+            "Text: Construction materials, transport, food, equipment services, etc."
+          ],
+          [
+            "11",
+            "How many local suppliers, contractors and service providers are expected to participate?",
+            "Numeric: Number"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.5.3. Market access and development of new businesses"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Will the proposed project improve connectivity between villages and nearby markets?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the existing travel distance to the nearest market?",
+            "Numeric: km"
+          ],
+          [
+            "3",
+            "What is the expected travel distance after infrastructure development?",
+            "Numeric: km"
+          ],
+          [
+            "4",
+            "What is the existing average travel time to the nearest market?",
+            "Numeric: Minutes"
+          ],
+          [
+            "5",
+            "What is the expected travel time after project implementation?",
+            "Numeric: Minutes"
+          ],
+          [
+            "6",
+            "What is the existing average transportation cost for agricultural or commercial goods?",
+            "Numeric: ₹ per trip / tonne"
+          ],
+          [
+            "7",
+            "What is the expected transportation cost after project implementation?",
+            "Numeric: ₹ per trip / tonne"
+          ],
+          [
+            "8",
+            "How many new businesses or commercial establishments are expected to develop?",
+            "Numeric: Number"
+          ],
+          [
+            "9",
+            "What types of businesses are expected to develop?",
+            "Text: Shops, warehouses, transport services, workshops, eateries, etc."
+          ],
+          [
+            "10",
+            "What is the estimated investment in new local businesses?",
+            "Numeric: ₹"
+          ],
+          [
+            "11",
+            "What is the expected increase in agricultural or commercial market access?",
+            "Text / Numeric: Description, number of markets or additional market reach"
+          ],
+          [
+            "12",
+            "What is the expected change in agricultural product transportation or marketing?",
+            "Text: Description"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "8.5.4. Additional pressure on existing infrastructure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Will the project increase the population or workforce in the surrounding villages?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the expected number of incoming workers or migrant employees?",
+            "Numeric: Persons"
+          ],
+          [
+            "3",
+            "What is the expected additional daily drinking-water demand?",
+            "Numeric: KLD"
+          ],
+          [
+            "4",
+            "What is the expected additional sewage generation?",
+            "Numeric: KLD"
+          ],
+          [
+            "5",
+            "What is the expected additional solid waste generation?",
+            "Numeric: Tonnes/day"
+          ],
+          [
+            "6",
+            "What is the expected additional traffic volume due to the project?",
+            "Numeric: Vehicles/day"
+          ],
+          [
+            "7",
+            "What percentage increase in traffic is expected on existing roads?",
+            "Numeric: %"
+          ],
+          [
+            "8",
+            "Will the project increase demand for schools, healthcare and community facilities?",
+            "Yes/No"
+          ],
+          [
+            "9",
+            "What is the expected additional demand for healthcare facilities?",
+            "Numeric: Patients/day or visits/month"
+          ],
+          [
+            "10",
+            "What is the expected additional demand for school facilities?",
+            "Numeric: Students"
+          ],
+          [
+            "11",
+            "Which existing infrastructure facilities are likely to experience additional pressure?",
+            "Text: Roads, water supply, hospitals, schools, drainage, etc."
+          ],
+          [
+            "12",
+            "What infrastructure augmentation or mitigation measures are proposed?",
+            "Text: Description"
+          ],
+          [
+            "13",
+            "What is the estimated expenditure required for infrastructure augmentation?",
+            "Numeric: ₹"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "title": "Cost of Environmental Mitigation",
+    "sourceHeading": "1.4.10. Cost of Environmental Mitigation",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Note: Recommended data collection and monitoring frequency",
+        "tables": [
+          [
+            [
+              "Environmental component",
+              "Recommended collection / update frequency"
+            ],
+            [
+              "Air pollution control expenditure",
+              "At approval, procurement and installation; annual O&M update"
+            ],
+            [
+              "Water treatment and recycling expenditure",
+              "At approval and commissioning; monthly O&M records and annual cost review"
+            ],
+            [
+              "Noise and vibration measures",
+              "At approval and installation; annual maintenance and monitoring cost update"
+            ],
+            [
+              "Solid and hazardous waste",
+              "At approval; monthly operating records and annual expenditure review"
+            ],
+            [
+              "Soil and land protection",
+              "Before construction; update at each reclamation or restoration stage"
+            ],
+            [
+              "Ecology and greenbelt",
+              "Before implementation; seasonal plantation survival checks and annual expenditure review"
+            ],
+            [
+              "Social and R&R",
+              "Baseline before displacement; monthly expenditure and commitment tracking"
+            ],
+            [
+              "Health and safety",
+              "Before worker mobilisation; monthly expenditure and annual health programme review"
+            ],
+            [
+              "Environmental monitoring and laboratory testing",
+              "At approval; update after each monitoring campaign and annually"
+            ],
+            [
+              "Closure and post-closure",
+              "Closure planning before the relevant project stage; update at closure milestones and each monitoring period"
+            ]
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.1. Air pollution control and management"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the major sources of air pollution identified in the project?",
+            "Text: Boilers, DG sets, crushers, vehicles, material handling, blasting, etc."
+          ],
+          [
+            "2",
+            "What type of dust suppression system is proposed?",
+            "Selection/Text: Water sprinkling, mist cannon, fogging, chemical suppressant, other"
+          ],
+          [
+            "3",
+            "What is the estimated capital cost of the dust suppression system?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the annual operating and maintenance cost of the dust suppression system?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "What type of air pollution control equipment is proposed?",
+            "Selection: Bag filter, ESP, cyclone separator, scrubber, other"
+          ],
+          [
+            "6",
+            "How many air pollution control units will be installed?",
+            "Numeric: Number"
+          ],
+          [
+            "7",
+            "What is the estimated installation cost of filters and scrubbers?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the annual maintenance and replacement cost of filters and scrubbers?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "How many emission stacks are proposed?",
+            "Numeric: Number"
+          ],
+          [
+            "10",
+            "What is the estimated cost of stack construction and installation?",
+            "Numeric: ₹"
+          ],
+          [
+            "11",
+            "What is the estimated cost of continuous or periodic stack emission monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "12",
+            "How many ambient air quality monitoring stations are proposed?",
+            "Numeric: Number"
+          ],
+          [
+            "13",
+            "What is the estimated annual cost of ambient air quality monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "14",
+            "What pollutants will be monitored?",
+            "Multiple selection/Text: PM10, PM2.5, SO₂, NOx, CO, other project-specific pollutants"
+          ],
+          [
+            "15",
+            "What is the total estimated air pollution management expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.2. Water pollution control and management"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the estimated wastewater generation from the project?",
+            "Numeric: KLD"
+          ],
+          [
+            "2",
+            "What type of wastewater treatment facility is proposed?",
+            "Selection: ETP, STP, CETP connection, other"
+          ],
+          [
+            "3",
+            "What is the proposed treatment capacity?",
+            "Numeric: KLD / MLD"
+          ],
+          [
+            "4",
+            "What is the estimated capital cost of the wastewater treatment plant?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the annual operating cost of the wastewater treatment plant?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "6",
+            "What is the estimated annual maintenance cost of the treatment plant?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "7",
+            "What treatment technology is proposed?",
+            "Text: Activated sludge, MBBR, SBR, RO, MEE, other"
+          ],
+          [
+            "8",
+            "What is the estimated cost of sewage treatment facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What is the estimated cost of treated wastewater recycling and reuse facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What percentage of treated wastewater is proposed to be reused?",
+            "Numeric: %"
+          ],
+          [
+            "11",
+            "What is the estimated cost of rainwater harvesting structures?",
+            "Numeric: ₹"
+          ],
+          [
+            "12",
+            "What is the proposed rainwater harvesting capacity?",
+            "Numeric: m³"
+          ],
+          [
+            "13",
+            "What is the annual maintenance cost of rainwater harvesting structures?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "14",
+            "What is the estimated cost of surface-water and groundwater quality monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "15",
+            "What is the total estimated water pollution management expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.3. Noise and vibration management"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the major sources of noise and vibration?",
+            "Text: Machinery, DG sets, vehicles, blasting, compressors, etc."
+          ],
+          [
+            "2",
+            "What type of noise control measures are proposed?",
+            "Selection/Text: Acoustic enclosure, noise barrier, silencers, insulation, other"
+          ],
+          [
+            "3",
+            "How many acoustic enclosures or noise barriers are proposed?",
+            "Numeric: Number"
+          ],
+          [
+            "4",
+            "What is the estimated capital cost of noise barriers and acoustic enclosures?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the annual maintenance cost of noise control measures?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "6",
+            "Is controlled blasting proposed?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "7",
+            "What type of controlled blasting measures are proposed?",
+            "Text: Controlled blast design, vibration control, blast monitoring, other"
+          ],
+          [
+            "8",
+            "What is the estimated expenditure on controlled blasting measures?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "How many noise monitoring locations are proposed?",
+            "Numeric: Number"
+          ],
+          [
+            "10",
+            "What is the annual cost of noise and vibration monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "What is the total estimated noise and vibration management expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.4. Solid and hazardous waste management"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What types of solid waste will be generated?",
+            "Text: Municipal, industrial, construction, process waste, etc."
+          ],
+          [
+            "2",
+            "What is the estimated quantity of solid waste generated?",
+            "Numeric: Tonnes/day or tonnes/year"
+          ],
+          [
+            "3",
+            "What is the estimated capital cost of waste collection and storage facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the annual cost of waste collection and transportation?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "What types of hazardous waste will be generated?",
+            "Text: Used oil, chemical sludge, contaminated containers, etc."
+          ],
+          [
+            "6",
+            "What is the estimated quantity of hazardous waste generated?",
+            "Numeric: Tonnes/year or litres/year"
+          ],
+          [
+            "7",
+            "What is the estimated cost of hazardous waste storage facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the estimated annual cost of hazardous waste treatment and disposal?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "Will waste be treated or recycled within the project premises?",
+            "Yes/No"
+          ],
+          [
+            "10",
+            "What waste treatment or recycling technologies are proposed?",
+            "Text: Composting, recycling, co-processing, incineration, etc."
+          ],
+          [
+            "11",
+            "What is the estimated capital cost of waste treatment and recycling facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "12",
+            "What is the annual operation and maintenance expenditure for waste treatment facilities?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "13",
+            "Which authorised agency will handle hazardous waste disposal?",
+            "Text: Name of authorised facility / operator"
+          ],
+          [
+            "14",
+            "What is the total estimated solid and hazardous waste management expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.5. Soil and land protection"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is topsoil removal expected during project development?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the estimated quantity of topsoil to be removed?",
+            "Numeric: m³"
+          ],
+          [
+            "3",
+            "What is the estimated cost of topsoil excavation and preservation?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the proposed area for topsoil storage?",
+            "Numeric: m² / hectares"
+          ],
+          [
+            "5",
+            "What measures are proposed for soil erosion control?",
+            "Text: Retaining walls, drainage, contour bunding, vegetation, etc."
+          ],
+          [
+            "6",
+            "What is the estimated capital cost of soil erosion control measures?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the annual maintenance cost of erosion control measures?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "Is land reclamation or restoration proposed?",
+            "Yes/No"
+          ],
+          [
+            "9",
+            "What is the total area proposed for reclamation?",
+            "Numeric: hectares"
+          ],
+          [
+            "10",
+            "What is the estimated cost of land reclamation?",
+            "Numeric: ₹/hectare or total ₹"
+          ],
+          [
+            "11",
+            "What is the proposed method of land restoration?",
+            "Text: Backfilling, grading, soil replacement, revegetation, other"
+          ],
+          [
+            "12",
+            "What is the total estimated soil and land protection expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.6. Ecological protection and biodiversity conservation"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the proposed area for greenbelt development?",
+            "Numeric: hectares"
+          ],
+          [
+            "2",
+            "How many trees are proposed to be planted?",
+            "Numeric: Number"
+          ],
+          [
+            "3",
+            "What is the estimated capital cost of greenbelt development?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the annual cost of plantation maintenance?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "Is compensatory afforestation applicable to the project?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "6",
+            "What is the proposed area for compensatory afforestation?",
+            "Numeric: hectares"
+          ],
+          [
+            "7",
+            "What is the estimated expenditure on compensatory afforestation?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "Is a wildlife conservation or biodiversity management plan proposed?",
+            "Yes/No"
+          ],
+          [
+            "9",
+            "What are the major activities included in the conservation plan?",
+            "Text: Habitat protection, species monitoring, rescue facilities, etc."
+          ],
+          [
+            "10",
+            "What is the estimated cost of the wildlife conservation plan?",
+            "Numeric: ₹"
+          ],
+          [
+            "11",
+            "What is the annual expenditure on biodiversity monitoring and conservation?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "12",
+            "What is the estimated cost of ecological monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "13",
+            "What is the total estimated ecological protection expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.7. Social management, R&R and community commitments"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total budget allocated for rehabilitation and resettlement?",
+            "Numeric: ₹"
+          ],
+          [
+            "2",
+            "What is the total compensation budget for affected land and properties?",
+            "Numeric: ₹"
+          ],
+          [
+            "3",
+            "What is the estimated expenditure on livelihood restoration?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "How many affected households will receive rehabilitation or compensation benefits?",
+            "Numeric: Number"
+          ],
+          [
+            "5",
+            "What is the estimated cost of skill development and alternative employment programmes?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the budget allocated for community development activities?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What commitments have been made during the public hearing process?",
+            "Text: Commitment description"
+          ],
+          [
+            "8",
+            "What is the estimated cost of fulfilling each public hearing commitment?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What is the proposed completion timeline for each commitment?",
+            "Date / Duration"
+          ],
+          [
+            "10",
+            "Which agency is responsible for implementing the social management measures?",
+            "Text: Agency name"
+          ],
+          [
+            "11",
+            "What is the estimated annual expenditure on social impact management?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "12",
+            "What is the total estimated social management expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.8. Occupational health, safety and emergency management"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "How many workers will require personal protective equipment (PPE)?",
+            "Numeric: Number"
+          ],
+          [
+            "2",
+            "What types of PPE will be provided?",
+            "Text: Helmet, gloves, safety shoes, respirators, goggles, etc."
+          ],
+          [
+            "3",
+            "What is the estimated annual PPE procurement cost?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "4",
+            "What is the estimated cost of occupational health check-ups?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "How many health check-up camps are proposed annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "6",
+            "What is the estimated cost of first-aid and medical facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "Is an emergency response and disaster management plan prepared?",
+            "Yes/No"
+          ],
+          [
+            "8",
+            "What emergency management facilities are proposed?",
+            "Text: Fire systems, emergency vehicles, alarms, spill kits, etc."
+          ],
+          [
+            "9",
+            "What is the estimated capital cost of emergency management facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What is the annual cost of emergency preparedness and drills?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "How many safety training programmes will be conducted annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "12",
+            "What is the estimated annual cost of safety training?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "13",
+            "What is the total estimated health and safety expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.9. Environmental monitoring, laboratory testing and auditing"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the estimated annual budget for environmental monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "2",
+            "How many ambient air monitoring campaigns are proposed annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "3",
+            "How many surface-water and groundwater monitoring campaigns are proposed annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "4",
+            "How many soil monitoring campaigns are proposed annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "5",
+            "How many noise monitoring campaigns are proposed annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "6",
+            "What is the estimated annual laboratory testing expenditure?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "7",
+            "Which laboratory will undertake environmental testing?",
+            "Text: Laboratory name and accreditation details"
+          ],
+          [
+            "8",
+            "How many environmental management personnel will be employed?",
+            "Numeric: Number"
+          ],
+          [
+            "9",
+            "What is the estimated annual salary expenditure for environmental staff?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "10",
+            "What is the estimated annual environmental audit expenditure?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "How many environmental audits are proposed annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "12",
+            "How many environmental training programmes are proposed annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "13",
+            "What is the estimated annual cost of environmental training?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "14",
+            "What is the total estimated monitoring and auditing expenditure?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.10. Project closure and post-closure restoration"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is a project closure or decommissioning plan required?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "2",
+            "What is the proposed closure period?",
+            "Numeric: Months / years"
+          ],
+          [
+            "3",
+            "What is the estimated capital cost of closure activities?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the estimated cost of dismantling and removal of infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the estimated cost of contaminated land remediation, if required?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the estimated cost of land reclamation and ecological restoration after closure?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the estimated cost of post-closure groundwater and surface-water monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the estimated cost of post-closure air, soil and ecological monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "How many years will post-closure monitoring continue?",
+            "Numeric: Years"
+          ],
+          [
+            "10",
+            "Which agency will be responsible for post-closure monitoring?",
+            "Text: Agency name"
+          ],
+          [
+            "11",
+            "What is the total estimated closure and post-closure expenditure?",
+            "Numeric: ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "9.11. Common financial information to collect for every environmental measure"
+      },
+      {
+        "type": "note",
+        "text": "Note: In addition to the above questions, your software should capture the following information for each individual environmental protection measure. This is important because the same measure may have capital, annual operating, maintenance and replacement costs.",
+        "tables": []
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Common question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the name of the environmental protection measure?",
+            "Text"
+          ],
+          [
+            "2",
+            "Under which environmental component does it fall?",
+            "Selection: Air, water, noise, waste, soil, ecology, social, health and safety, monitoring, closure"
+          ],
+          [
+            "3",
+            "What is the purpose of the measure?",
+            "Text"
+          ],
+          [
+            "4",
+            "What is the estimated capital expenditure?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the annual operating expenditure?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "6",
+            "What is the annual maintenance expenditure?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "7",
+            "What is the estimated replacement expenditure?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the expected useful life of the equipment or facility?",
+            "Numeric: Years"
+          ],
+          [
+            "9",
+            "What is the proposed installation or implementation date?",
+            "Date"
+          ],
+          [
+            "10",
+            "What is the expected completion date?",
+            "Date"
+          ],
+          [
+            "11",
+            "What is the implementing agency or contractor?",
+            "Text"
+          ],
+          [
+            "12",
+            "What is the source of funding?",
+            "Selection: Project proponent, government, CSR, PPP, other"
+          ],
+          [
+            "13",
+            "What is the current implementation status?",
+            "Selection: Proposed, approved, under implementation, completed, operational"
+          ],
+          [
+            "14",
+            "What is the documentary evidence supporting the estimated cost?",
+            "Text/File reference: DPR, quotation, BOQ, EMP, purchase order, invoice"
+          ],
+          [
+            "15",
+            "What is the actual expenditure incurred to date?",
+            "Numeric: ₹"
+          ],
+          [
+            "16",
+            "What is the reason for any difference between approved and actual expenditure?",
+            "Tex"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Cost of Pollution and Resource Degradation",
+    "sourceHeading": "1.4.11 Cost of Pollution and Resource Degradation",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "10.1. Air pollution cost assessment"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.1.1. Dust suppression and air pollution control"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the major sources of air pollution associated with the project?",
+            "Text: Crushing, drilling, blasting, transportation, combustion, industrial processes, etc."
+          ],
+          [
+            "2",
+            "What type of air pollution control measures are proposed?",
+            "Text: Water sprinkling, fogging, dust collectors, filters, scrubbers, etc."
+          ],
+          [
+            "3",
+            "What is the total capital investment in dust suppression systems?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the annual expenditure on water sprinkling and dust suppression?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "What is the number of dust suppression systems installed?",
+            "Numeric: Number"
+          ],
+          [
+            "6",
+            "What is the quantity of water consumed for dust suppression?",
+            "Numeric: KLD or m³/year"
+          ],
+          [
+            "7",
+            "What is the annual electricity consumption of air pollution control equipment?",
+            "Numeric: kWh/year"
+          ],
+          [
+            "8",
+            "What is the annual maintenance cost of air pollution control equipment?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "What is the estimated cost of filter replacement?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "10",
+            "What is the estimated cost of scrubber installation and operation?",
+            "Numeric: Capital ₹ and annual ₹/year"
+          ],
+          [
+            "11",
+            "How many industrial stacks require monitoring?",
+            "Numeric: Number"
+          ],
+          [
+            "12",
+            "What is the annual cost of stack emission monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "13",
+            "How many ambient air quality monitoring stations are proposed?",
+            "Numeric: Number"
+          ],
+          [
+            "14",
+            "What is the annual cost of ambient air quality monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "15",
+            "What is the estimated annual cost of air pollution control and management?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.1.2. Economic cost of air pollution and damage"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the major air pollutants expected from the project?",
+            "Text: PM10, PM2.5, SO₂, NOx, CO, etc."
+          ],
+          [
+            "2",
+            "What is the estimated annual emission of each pollutant?",
+            "Numeric: kg/year or tonnes/year"
+          ],
+          [
+            "3",
+            "What is the baseline concentration of PM10 and PM2.5 in the study area?",
+            "Numeric: µg/m³"
+          ],
+          [
+            "4",
+            "What is the predicted concentration of pollutants after project implementation?",
+            "Numeric: µg/m³"
+          ],
+          [
+            "5",
+            "What is the estimated area or population exposed to project-related air pollution?",
+            "Numeric: km² / persons"
+          ],
+          [
+            "6",
+            "What is the estimated annual expenditure on additional healthcare associated with air pollution, where attributable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "7",
+            "What is the estimated economic loss due to reduced agricultural productivity associated with air pollution, where attributable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the estimated cost of cleaning or repairing buildings and infrastructure affected by dust deposition?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "What is the method used to estimate the economic damage caused by air pollution?",
+            "Selection/Text: Damage function, health-cost assessment, crop-loss assessment, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.2. Water pollution and water resource degradation cost"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.2.1. Wastewater and sewage treatment"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the sources of wastewater generated by the project?",
+            "Text: Industrial process, domestic sewage, cooling, washing, runoff, etc."
+          ],
+          [
+            "2",
+            "What is the total wastewater generation?",
+            "Numeric: KLD"
+          ],
+          [
+            "3",
+            "What is the proposed wastewater treatment capacity?",
+            "Numeric: KLD or MLD"
+          ],
+          [
+            "4",
+            "What is the capital cost of the effluent treatment plant (ETP)?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the annual operation and maintenance cost of the ETP?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "6",
+            "What is the capital cost of the sewage treatment plant (STP)?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the annual operation and maintenance cost of the STP?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the annual cost of chemicals used for wastewater treatment?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "What is the annual electricity cost of wastewater treatment?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "10",
+            "What is the annual cost of sludge handling and disposal?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "What is the percentage of treated wastewater reused?",
+            "Numeric: %"
+          ],
+          [
+            "12",
+            "What is the estimated investment in wastewater recycling and reuse systems?",
+            "Numeric: ₹"
+          ],
+          [
+            "13",
+            "What is the annual cost of rainwater harvesting and groundwater recharge systems?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "14",
+            "What is the annual expenditure on water quality monitoring?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.2.2. Cost of water pollution and resource degradation"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the surface-water bodies located within the project study area?",
+            "Text: Rivers, lakes, ponds, reservoirs, streams, etc."
+          ],
+          [
+            "2",
+            "What is the baseline water quality of the affected water bodies?",
+            "Numeric: pH, BOD, COD, TDS, DO, heavy metals, etc."
+          ],
+          [
+            "3",
+            "What is the predicted change in water quality due to project activities?",
+            "Numeric: Parameter-wise concentration and units"
+          ],
+          [
+            "4",
+            "What is the estimated volume of water expected to be contaminated or affected?",
+            "Numeric: m³/day or m³/year"
+          ],
+          [
+            "5",
+            "What is the estimated cost of restoring polluted surface-water resources?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the estimated cost of groundwater remediation, if required?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the estimated annual cost of providing alternative drinking water to affected households?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the estimated economic loss to agriculture due to reduced irrigation-water availability or quality?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "What is the estimated economic loss to fisheries or aquatic-resource users?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "10",
+            "What is the estimated cost of restoring affected water bodies and aquatic habitats?",
+            "Numeric: ₹"
+          ],
+          [
+            "11",
+            "What is the estimated loss of groundwater availability due to project abstraction or depletion?",
+            "Numeric: m³/year"
+          ],
+          [
+            "12",
+            "What valuation method is used to estimate water resource degradation?",
+            "Selection/Text: Replacement cost, restoration cost, avoided cost, productivity loss, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.3. Noise and vibration pollution cost assessment"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.3.1. Noise and vibration control expenditure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the major sources of noise and vibration from the project?",
+            "Text: Machinery, generators, vehicles, drilling, blasting, construction, etc."
+          ],
+          [
+            "2",
+            "What is the baseline ambient noise level in the study area?",
+            "Numeric: dB(A)"
+          ],
+          [
+            "3",
+            "What is the predicted noise level during construction and operation?",
+            "Numeric: dB(A)"
+          ],
+          [
+            "4",
+            "How many noise barriers are proposed to be installed?",
+            "Numeric: Number"
+          ],
+          [
+            "5",
+            "What is the total length of noise barriers?",
+            "Numeric: Metres"
+          ],
+          [
+            "6",
+            "What is the capital cost of noise barriers?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the capital cost of acoustic enclosures and silencers?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the annual maintenance cost of noise-control equipment?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "What is the annual cost of noise and vibration monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "10",
+            "Is controlled blasting proposed?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "11",
+            "What is the estimated annual expenditure on controlled blasting and vibration-control measures?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "12",
+            "How many noise-sensitive locations require monitoring?",
+            "Numeric: Number"
+          ],
+          [
+            "13",
+            "What is the estimated total annual expenditure on noise and vibration management?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.3.2. Economic cost of noise and vibration impacts"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "How many residential properties are expected to experience project-related noise impacts?",
+            "Numeric: Number"
+          ],
+          [
+            "2",
+            "How many schools, hospitals and other sensitive receptors are located in the affected area?",
+            "Numeric: Number"
+          ],
+          [
+            "3",
+            "What is the estimated cost of repairing structures affected by project-related vibration?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the estimated economic loss due to disturbance to livestock or other noise-sensitive activities?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "What is the estimated expenditure on additional protective measures for affected receptors?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What method is used to estimate the economic impact of noise and vibration?",
+            "Text/Selection: Repair cost, replacement cost, productivity loss, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.4. Solid and hazardous waste management cost"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.4.1. Waste collection, storage, treatment and disposal"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the different categories of waste generated by the project?",
+            "Text: Municipal solid waste, industrial waste, hazardous waste, biomedical waste, e-waste, construction and demolition waste, etc."
+          ],
+          [
+            "2",
+            "What is the estimated quantity of solid waste generated?",
+            "Numeric: Tonnes/day or tonnes/year"
+          ],
+          [
+            "3",
+            "What is the estimated quantity of hazardous waste generated?",
+            "Numeric: Tonnes/year"
+          ],
+          [
+            "4",
+            "What is the estimated quantity of waste requiring off-site disposal?",
+            "Numeric: Tonnes/year"
+          ],
+          [
+            "5",
+            "What is the capital cost of waste collection and segregation facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the capital cost of temporary waste storage facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the annual cost of waste collection and transportation?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the annual cost of hazardous waste treatment and disposal?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "What is the annual cost of sending hazardous waste to an authorised TSDF or other authorised facility?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "10",
+            "What is the annual cost of solid waste recycling and recovery?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "What is the capital investment in waste treatment or processing equipment?",
+            "Numeric: ₹"
+          ],
+          [
+            "12",
+            "What is the annual maintenance cost of waste treatment equipment?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "13",
+            "What is the estimated annual expenditure on waste management?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.4.2. Cost of waste-related environmental degradation"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is there any existing waste disposal site or contaminated land within the project study area?",
+            "Yes/No"
+          ],
+          [
+            "2",
+            "What is the estimated area of land affected by waste disposal or contamination?",
+            "Numeric: Hectares"
+          ],
+          [
+            "3",
+            "What is the estimated cost of contaminated soil remediation?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the estimated cost of cleaning up waste-contaminated water bodies?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the estimated cost of removing and safely disposing of legacy waste?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the estimated economic loss due to loss of land productivity caused by waste contamination?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "7",
+            "What is the estimated cost of restoring the affected waste disposal site?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the proposed method of waste-related damage valuation?",
+            "Selection/Text: Remediation cost, replacement cost, land productivity loss, avoided cost, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.5. Soil and land degradation cost assessment"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.5.1. Soil protection and land restoration expenditure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total area of land expected to be disturbed by the project?",
+            "Numeric: Hectares"
+          ],
+          [
+            "2",
+            "What is the area of agricultural land expected to be affected?",
+            "Numeric: Hectares"
+          ],
+          [
+            "3",
+            "What is the area of forest, barren or other land expected to be affected?",
+            "Numeric: Hectares"
+          ],
+          [
+            "4",
+            "What is the estimated quantity of topsoil to be removed and preserved?",
+            "Numeric: m³ or tonnes"
+          ],
+          [
+            "5",
+            "What is the estimated cost of topsoil removal, storage and preservation?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the estimated cost of soil erosion control measures?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the estimated cost of slope stabilisation and sediment control?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the estimated cost of contaminated soil treatment, if required?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What is the estimated cost of land reclamation and restoration?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What is the estimated annual maintenance cost of restored land?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "What is the total area proposed for reclamation or rehabilitation?",
+            "Numeric: Hectares"
+          ],
+          [
+            "12",
+            "What is the estimated cost of restoring each hectare of disturbed land?",
+            "Numeric: ₹/hectare"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.5.2. Economic cost of soil degradation and land productivity loss"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the baseline soil fertility status of the affected land?",
+            "Text/Numeric: Soil type, pH, EC, organic carbon, N, P and K"
+          ],
+          [
+            "2",
+            "What changes in soil quality are predicted due to project activities?",
+            "Text/Numeric: Parameter-wise changes"
+          ],
+          [
+            "3",
+            "What is the area expected to experience soil erosion?",
+            "Numeric: Hectares"
+          ],
+          [
+            "4",
+            "What is the estimated annual soil loss from the affected area?",
+            "Numeric: Tonnes/hectare/year"
+          ],
+          [
+            "5",
+            "What is the baseline annual agricultural production from the affected land?",
+            "Numeric: Tonnes/year"
+          ],
+          [
+            "6",
+            "What is the predicted reduction in agricultural production due to soil degradation?",
+            "Numeric: Tonnes/year"
+          ],
+          [
+            "7",
+            "What is the estimated monetary value of agricultural production loss?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the estimated cost of restoring soil fertility?",
+            "Numeric: ₹/hectare"
+          ],
+          [
+            "9",
+            "What is the estimated loss of land value due to degradation, if assessed?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What method is used to estimate the economic cost of soil and land degradation?",
+            "Selection/Text: Restoration cost, productivity loss, replacement cost, land valuation, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.6. Ecology and biodiversity conservation cost"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.6.1. Ecological protection and conservation expenditure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total area of greenbelt proposed for development?",
+            "Numeric: Hectares"
+          ],
+          [
+            "2",
+            "How many trees are proposed for plantation?",
+            "Numeric: Number"
+          ],
+          [
+            "3",
+            "What is the capital cost of greenbelt development?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the annual cost of plantation maintenance and survival monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "Is compensatory afforestation applicable to the project?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "6",
+            "What is the area proposed for compensatory afforestation?",
+            "Numeric: Hectares"
+          ],
+          [
+            "7",
+            "What is the estimated cost of compensatory afforestation?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "Is a wildlife conservation or management plan required?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "9",
+            "What is the estimated budget for wildlife conservation measures?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What is the estimated cost of habitat restoration?",
+            "Numeric: ₹"
+          ],
+          [
+            "11",
+            "What is the estimated expenditure on biodiversity monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "12",
+            "What is the estimated expenditure on ecological awareness and conservation activities?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.6.2. Cost of ecological and biodiversity degradation"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total area of natural habitat expected to be affected?",
+            "Numeric: Hectares"
+          ],
+          [
+            "2",
+            "What type of habitat is expected to be affected?",
+            "Text: Forest, grassland, wetland, riverine habitat, agricultural ecosystem, etc."
+          ],
+          [
+            "3",
+            "How many tree species are expected to be affected?",
+            "Numeric: Number"
+          ],
+          [
+            "4",
+            "What is the estimated number of trees likely to be removed?",
+            "Numeric: Number"
+          ],
+          [
+            "5",
+            "What is the number of threatened or protected species recorded in the study area?",
+            "Numeric: Number; provide species list"
+          ],
+          [
+            "6",
+            "What is the estimated cost of restoring affected habitats?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the estimated economic loss from reduced ecosystem services, if quantified?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the estimated loss of forest products, fodder, fuelwood or other ecosystem resources?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "What is the estimated cost of compensating or restoring lost ecosystem services?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What valuation method is used for biodiversity and ecosystem degradation?",
+            "Selection/Text: Restoration cost, replacement cost, benefit transfer, ecosystem-service valuation, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Note: Avoid treating plantation expenditure as equivalent to the ecological value of a natural forest or habitat. Record habitat loss, ecological restoration and compensatory measures separately."
+      },
+      {
+        "type": "paragraph",
+        "text": "10.7. Social impact and livelihood restoration cost"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.7.1. Rehabilitation, resettlement and social commitments"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total budget allocated for rehabilitation and resettlement?",
+            "Numeric: ₹"
+          ],
+          [
+            "2",
+            "What is the total compensation amount proposed for affected landowners?",
+            "Numeric: ₹"
+          ],
+          [
+            "3",
+            "What is the total compensation amount proposed for affected structures?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the estimated cost of relocation and resettlement facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the estimated cost of livelihood restoration programmes?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the estimated budget for skill development and alternative employment?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the estimated budget for community development activities?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the estimated expenditure on public hearing commitments?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What is the number of public hearing commitments involving financial expenditure?",
+            "Numeric: Number"
+          ],
+          [
+            "10",
+            "What is the estimated annual cost of implementing social mitigation measures?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.7.2. Economic losses to affected communities"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "How many households are expected to experience loss of land or property?",
+            "Numeric: Households"
+          ],
+          [
+            "2",
+            "How many households are expected to experience loss of livelihood or employment?",
+            "Numeric: Households"
+          ],
+          [
+            "3",
+            "What is the estimated annual income loss of affected households?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "4",
+            "What is the estimated cost of restoring affected agricultural or allied livelihoods?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the estimated loss of income from common property resources?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "6",
+            "What is the estimated cost of restoring access to community resources?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the estimated cost of providing alternative public facilities to affected communities?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the estimated cost of implementing unresolved public hearing commitments?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "How many affected households have received compensation or livelihood restoration assistance?",
+            "Numeric: Households"
+          ],
+          [
+            "10",
+            "What percentage of affected households have restored their pre-project income levels?",
+            "Numeric: %; based on verified household follow-up"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.8. Health and safety cost assessment"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.8.1. Occupational health and safety expenditure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "How many workers are expected to be employed during construction and operation?",
+            "Numeric: Number"
+          ],
+          [
+            "2",
+            "What is the total annual expenditure on personal protective equipment (PPE)?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "3",
+            "What is the capital cost of occupational health and safety facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the annual expenditure on workers' medical examinations?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "How many workers undergo periodic health check-ups?",
+            "Numeric: Number/year"
+          ],
+          [
+            "6",
+            "What is the annual expenditure on occupational health monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "7",
+            "What is the estimated cost of first-aid and emergency medical facilities?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the estimated cost of fire protection and emergency response equipment?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What is the estimated expenditure on disaster management and emergency preparedness?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "10",
+            "What is the annual expenditure on worker safety training?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "What is the estimated annual expenditure on occupational health and safety management?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.8.2. Health-related economic damage"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What are the potential project-related health risks identified in the EIA?",
+            "Text: Respiratory exposure, noise, contaminated water, occupational injuries, etc."
+          ],
+          [
+            "2",
+            "What is the number of reported occupational accidents and injuries?",
+            "Numeric: Number/year"
+          ],
+          [
+            "3",
+            "What is the number of reported occupational illness cases?",
+            "Numeric: Number/year"
+          ],
+          [
+            "4",
+            "What is the estimated expenditure on medical treatment associated with project-related health impacts?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "What is the estimated number of project-affected community members requiring additional medical care?",
+            "Numeric: Persons/year"
+          ],
+          [
+            "6",
+            "What is the estimated economic loss due to workdays lost from occupational illness or injury?",
+            "Numeric: Person-days/year and ₹/year"
+          ],
+          [
+            "7",
+            "What is the method used to estimate health-related economic costs?",
+            "Selection/Text: Healthcare expenditure, productivity loss, human capital approach, other"
+          ]
+        ]
+      },
+      {
+        "type": "note",
+        "text": "Note: costs should only be attributed to the project where there is adequate evidence of a project-related contribution. General community disease prevalence should not automatically be treated as project-caused damage.",
+        "tables": []
+      },
+      {
+        "type": "paragraph",
+        "text": "10.9. Environmental monitoring, laboratory testing and audit costs"
+      },
+      {
+        "type": "paragraph",
+        "text": "10.9.1. Environmental monitoring expenditure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total annual budget allocated for environmental monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "2",
+            "How many environmental monitoring stations are proposed?",
+            "Numeric: Number"
+          ],
+          [
+            "3",
+            "What is the annual cost of ambient air quality monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "4",
+            "What is the annual cost of surface-water and groundwater monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "What is the annual cost of wastewater quality testing?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "6",
+            "What is the annual cost of soil quality testing?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "7",
+            "What is the annual cost of noise and vibration monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the annual cost of biodiversity and ecological monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "9",
+            "What is the estimated cost per laboratory sample?",
+            "Numeric: ₹/sample"
+          ],
+          [
+            "10",
+            "How many environmental samples are expected to be analysed annually?",
+            "Numeric: Samples/year"
+          ],
+          [
+            "11",
+            "What is the annual expenditure on environmental audits?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "12",
+            "What is the annual expenditure on environmental staff and consultants?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "13",
+            "What is the annual expenditure on environmental training and capacity building?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "14",
+            "What is the total annual environmental monitoring and compliance expenditure?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.9.2. Environmental compliance and audit information"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Which environmental monitoring activities are mandatory under the applicable Environmental Clearance conditions?",
+            "Text: Monitoring requirements"
+          ],
+          [
+            "2",
+            "How many environmental compliance audits are conducted annually?",
+            "Numeric: Number/year"
+          ],
+          [
+            "3",
+            "What is the cost of each environmental audit?",
+            "Numeric: ₹/audit"
+          ],
+          [
+            "4",
+            "Is an external environmental auditor appointed?",
+            "Yes/No"
+          ],
+          [
+            "5",
+            "What is the name of the environmental monitoring laboratory?",
+            "Text"
+          ],
+          [
+            "6",
+            "Is the laboratory NABL accredited for the relevant testing scope?",
+            "Yes/No/Not verified"
+          ],
+          [
+            "7",
+            "What is the annual cost of maintaining environmental monitoring equipment?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "8",
+            "What is the estimated cost of addressing environmental non-compliance or corrective actions?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.10. Environmental closure and post-closure restoration cost"
+      },
+      {
+        "type": "paragraph",
+        "text": "This module is particularly relevant to mining, quarrying, industrial projects, waste management facilities, infrastructure projects and other activities that require site restoration."
+      },
+      {
+        "type": "paragraph",
+        "text": "10.10.1. Closure and restoration expenditure"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "Is an environmental closure or decommissioning plan required for the project?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "2",
+            "What is the proposed project closure or decommissioning year?",
+            "Numeric: Year"
+          ],
+          [
+            "3",
+            "What is the estimated total closure expenditure?",
+            "Numeric: ₹"
+          ],
+          [
+            "4",
+            "What is the estimated cost of dismantling project infrastructure?",
+            "Numeric: ₹"
+          ],
+          [
+            "5",
+            "What is the estimated cost of removing and disposing of residual waste and hazardous materials?",
+            "Numeric: ₹"
+          ],
+          [
+            "6",
+            "What is the estimated cost of contaminated land remediation?",
+            "Numeric: ₹"
+          ],
+          [
+            "7",
+            "What is the estimated cost of land reclamation and ecological restoration?",
+            "Numeric: ₹"
+          ],
+          [
+            "8",
+            "What is the estimated cost of restoring drainage and water resources?",
+            "Numeric: ₹"
+          ],
+          [
+            "9",
+            "What is the estimated cost of plantation and vegetation restoration?",
+            "Numeric: ₹"
+          ],
+          [
+            "10",
+            "What is the estimated annual cost of post-closure environmental monitoring?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "For how many years will post-closure monitoring be conducted?",
+            "Numeric: Years"
+          ],
+          [
+            "12",
+            "What is the total estimated post-closure monitoring expenditure?",
+            "Numeric: ₹"
+          ],
+          [
+            "13",
+            "What is the proposed source of funding for closure and restoration?",
+            "Text/Selection: Project proponent, closure fund, financial guarantee, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "10.10.2. Post- closure environmental performance"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the total area proposed for ecological restoration after closure?",
+            "Numeric: Hectares"
+          ],
+          [
+            "2",
+            "What percentage of disturbed land is expected to be restored?",
+            "Numeric: %"
+          ],
+          [
+            "3",
+            "What are the proposed post-closure land-use conditions?",
+            "Text: Forest, agriculture, green space, water body, other"
+          ],
+          [
+            "4",
+            "What is the expected groundwater restoration or monitoring requirement?",
+            "Text/Numeric: Monitoring parameters and frequency"
+          ],
+          [
+            "5",
+            "What is the expected time required for ecological restoration?",
+            "Numeric: Months/years"
+          ],
+          [
+            "6",
+            "What indicators will be used to verify successful restoration?",
+            "Text: Vegetation survival, soil quality, water quality, habitat recovery, etc."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Government Revenue",
+    "sourceHeading": "1.4.12 Government Revenue",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "text": "11.1. Taxes and statutory duties"
+      },
+      {
+        "type": "paragraph",
+        "text": "11.1.1. Goods and Services Tax (GST)"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "1",
+            "What is the GST registration number of the project proponent?",
+            "Text: GSTIN"
+          ],
+          [
+            "2",
+            "What is the name of the GST-registered project entity?",
+            "Text: Legal entity name"
+          ],
+          [
+            "3",
+            "What is the estimated annual value of taxable goods and services purchased for the project?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "4",
+            "What is the estimated annual GST paid on project inputs?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "5",
+            "What is the estimated annual value of taxable goods and services sold by the project?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "6",
+            "What is the estimated annual GST collected on project outputs?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "7",
+            "What GST rate applies to the major goods and services purchased by the project?",
+            "Numeric: %"
+          ],
+          [
+            "8",
+            "What GST rate applies to the major goods and services supplied by the project?",
+            "Numeric: %"
+          ],
+          [
+            "9",
+            "What is the estimated Central GST (CGST) liability?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "10",
+            "What is the estimated State GST (SGST) liability?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "11",
+            "What is the estimated Integrated GST (IGST) liability?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "12",
+            "What is the estimated input tax credit claimed by the project?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "13",
+            "What is the estimated net GST payable after eligible input tax credit?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "14",
+            "What is the annual GST payment made to the government?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "15",
+            "What is the source of GST information?",
+            "Selection: GST returns, audited accounts, tax estimates, DPR, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Note :Additional information to collect: Record the nature of transactions, place of supply, applicable tax rate, tax period and tax payment status. Do not treat all GST paid on inputs as net additional government revenue, because eligible input tax credit may be claimed."
+      },
+      {
+        "type": "paragraph",
+        "text": "11.1.2. Corporate income tax"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "16",
+            "What is the legal constitution of the project-owning entity?",
+            "Selection: Private limited company, public limited company, partnership, LLP, proprietorship, government entity, other"
+          ],
+          [
+            "17",
+            "What is the estimated annual taxable income of the project-owning entity?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "18",
+            "What is the applicable corporate income tax rate?",
+            "Numeric: %"
+          ],
+          [
+            "19",
+            "What is the estimated annual corporate income tax liability?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "20",
+            "What is the estimated surcharge and cess payable, where applicable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "21",
+            "What is the estimated total corporate income tax payable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "22",
+            "What is the actual corporate income tax paid during the latest financial year?",
+            "Numeric: ₹"
+          ],
+          [
+            "23",
+            "What is the financial year of the reported tax payment?",
+            "Text: e.g. 2025–26"
+          ],
+          [
+            "24",
+            "Is the corporate income tax information available from audited financial statements or tax records?",
+            "Selection: Audited financial statements, tax return, management estimate, unavailable"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Note:  For companies, assess the tax liability at the legal entity level. Where a company operates several projects, do not attribute its entire corporate tax payment to one project without a defensible allocation method."
+      },
+      {
+        "type": "paragraph",
+        "text": "11.1.3. Electricity duty, excise and customs duties"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "25",
+            "What is the estimated annual electricity consumption of the project?",
+            "Numeric: kWh/year"
+          ],
+          [
+            "26",
+            "What is the applicable electricity duty rate?",
+            "Numeric: % or ₹/unit"
+          ],
+          [
+            "27",
+            "What is the estimated annual electricity duty payable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "28",
+            "Which government authority collects the electricity duty?",
+            "Text: State authority / applicable agency"
+          ],
+          [
+            "29",
+            "Does the project manufacture or use goods subject to central excise duty?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "30",
+            "What is the estimated annual central excise duty payable, if applicable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "31",
+            "Does the project import machinery, equipment or raw materials?",
+            "Yes/No"
+          ],
+          [
+            "32",
+            "What is the estimated annual customs assessable value of imported goods?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "33",
+            "What is the applicable customs duty rate?",
+            "Numeric: %"
+          ],
+          [
+            "34",
+            "What is the estimated annual customs duty payable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "35",
+            "What other statutory taxes or duties are applicable to the project?",
+            "Text: Tax name and description"
+          ],
+          [
+            "36",
+            "What is the estimated annual payment of other applicable taxes and duties?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "11.2. Royalties and natural resource charges"
+      },
+      {
+        "type": "paragraph",
+        "text": "Note: This section is particularly important for mining, quarrying, mineral processing and projects involving the extraction or commercial use of natural resources."
+      },
+      {
+        "type": "paragraph",
+        "text": "11.2.1. Mineral royalty, auction premium and dead rent"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "37",
+            "Is the project involved in mineral extraction or mining activities?",
+            "Yes/No"
+          ],
+          [
+            "38",
+            "What type of mineral is extracted or proposed to be extracted?",
+            "Text: Limestone, coal, iron ore, manganese, sand, bauxite, etc."
+          ],
+          [
+            "39",
+            "What is the name and location of the mining lease?",
+            "Text: Lease name, village, district"
+          ],
+          [
+            "40",
+            "What is the total approved mining lease area?",
+            "Numeric: Hectares"
+          ],
+          [
+            "41",
+            "What is the approved annual mineral production capacity?",
+            "Numeric: Tonnes/year"
+          ],
+          [
+            "42",
+            "What is the actual annual mineral production?",
+            "Numeric: Tonnes/year"
+          ],
+          [
+            "43",
+            "What is the applicable mineral royalty rate?",
+            "Numeric: ₹/tonne or applicable percentage"
+          ],
+          [
+            "44",
+            "What is the estimated annual mineral royalty payable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "45",
+            "What is the actual mineral royalty paid during the latest financial year?",
+            "Numeric: ₹"
+          ],
+          [
+            "46",
+            "Is the mineral lease subject to an auction premium?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "47",
+            "What is the applicable auction premium rate?",
+            "Numeric: % or applicable contractual basis"
+          ],
+          [
+            "48",
+            "What is the estimated annual auction premium payable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "49",
+            "What is the actual auction premium paid during the latest financial year?",
+            "Numeric: ₹"
+          ],
+          [
+            "50",
+            "Is dead rent applicable to the mining lease?",
+            "Yes/No"
+          ],
+          [
+            "51",
+            "What is the applicable dead rent rate?",
+            "Numeric: ₹/hectare/year or applicable rate"
+          ],
+          [
+            "52",
+            "What is the estimated annual dead rent payable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "53",
+            "What is the actual dead rent paid during the latest financial year?",
+            "Numeric: ₹"
+          ],
+          [
+            "54",
+            "What is the total annual payment towards mineral royalty, auction premium and dead rent?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "55",
+            "Which government department or authority receives these payments?",
+            "Text: State mining department / other competent authority"
+          ],
+          [
+            "56",
+            "What is the documentary evidence of royalty and lease payments?",
+            "Text: Challan, payment receipt, lease agreement, production return, etc."
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "11.2.2. District Mineral Foundation (DMF) contribution"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "57",
+            "Is the project subject to District Mineral Foundation contribution?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "58",
+            "What is the applicable DMF contribution rate?",
+            "Numeric: % of applicable royalty or statutory basis"
+          ],
+          [
+            "59",
+            "What is the estimated annual DMF contribution?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "60",
+            "What is the actual DMF contribution paid during the latest financial year?",
+            "Numeric: ₹"
+          ],
+          [
+            "61",
+            "Which District Mineral Foundation receives the contribution?",
+            "Text: District name"
+          ],
+          [
+            "62",
+            "What is the total cumulative DMF contribution made by the project?",
+            "Numeric: ₹"
+          ],
+          [
+            "63",
+            "Are any DMF-funded development activities being implemented in the affected villages?",
+            "Yes/No"
+          ],
+          [
+            "64",
+            "What is the estimated amount allocated to DMF-funded activities in the project-affected area?",
+            "Numeric: ₹"
+          ],
+          [
+            "65",
+            "What types of activities are funded through DMF?",
+            "Text: Drinking water, healthcare, education, sanitation, livelihoods, etc."
+          ],
+          [
+            "66",
+            "How many villages or households have benefited from DMF-funded activities?",
+            "Numeric: Villages / households"
+          ],
+          [
+            "67",
+            "Which agency is responsible for implementing the DMF-funded activities?",
+            "Text: Agency name"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "11.2.3. National Mineral Exploration and Development-related contribution (NMET)"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "68",
+            "Is the project subject to contribution to the National Mineral Exploration Trust (NMET)?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "69",
+            "What is the applicable NMET contribution rate?",
+            "Numeric: % of applicable royalty or statutory basis"
+          ],
+          [
+            "70",
+            "What is the estimated annual NMET contribution?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "71",
+            "What is the actual NMET contribution paid during the latest financial year?",
+            "Numeric: ₹"
+          ],
+          [
+            "72",
+            "What is the total cumulative NMET contribution made by the project?",
+            "Numeric: ₹"
+          ],
+          [
+            "73",
+            "What is the documentary reference for NMET payment?",
+            "Text: Payment challan / return / receipt"
+          ],
+          [
+            "74",
+            "What is the total annual contribution towards DMF and NMET?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the current applicable statutory contribution rates and calculation basis for the particular mineral and lease. Do not assume that all projects are liable for these contributions."
+      },
+      {
+        "type": "paragraph",
+        "text": "11.3. Government fees and local revenue"
+      },
+      {
+        "type": "paragraph",
+        "text": "11.3.1. Stamp duty and registration charges"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "75",
+            "Has the project acquired or purchased any land or property?",
+            "Yes/No"
+          ],
+          [
+            "76",
+            "What is the total value of land and property transactions undertaken for the project?",
+            "Numeric: ₹"
+          ],
+          [
+            "77",
+            "What is the applicable stamp duty rate?",
+            "Numeric: %"
+          ],
+          [
+            "78",
+            "What is the total stamp duty paid on project-related transactions?",
+            "Numeric: ₹"
+          ],
+          [
+            "79",
+            "What is the total registration fee paid?",
+            "Numeric: ₹"
+          ],
+          [
+            "80",
+            "How many land or property documents have been registered?",
+            "Numeric: Number"
+          ],
+          [
+            "81",
+            "What is the total annual or cumulative revenue paid towards stamp duty and registration?",
+            "Numeric: ₹"
+          ],
+          [
+            "82",
+            "Which registration office received the payment?",
+            "Text: Sub-Registrar Office / district"
+          ],
+          [
+            "83",
+            "What is the documentary reference for stamp duty and registration payments?",
+            "Text: Registration receipt / deed reference"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "11.3.2. Consent, licence and permit fees"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "84",
+            "Has the project obtained Consent to Establish (CTE) from the relevant Pollution Control Board?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "85",
+            "What is the application or consent fee paid for CTE?",
+            "Numeric: ₹"
+          ],
+          [
+            "86",
+            "Has the project obtained Consent to Operate (CTO)?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "87",
+            "What is the application or consent fee paid for CTO?",
+            "Numeric: ₹"
+          ],
+          [
+            "88",
+            "What is the total amount paid towards environmental clearances, permissions and statutory approvals where fees apply?",
+            "Numeric: ₹"
+          ],
+          [
+            "89",
+            "What other environmental licences or authorisations are required?",
+            "Text: Waste authorisation, groundwater permission, forest clearance-related fee, etc."
+          ],
+          [
+            "90",
+            "What is the fee paid for each authorisation or permission?",
+            "Numeric: ₹ per authorisation"
+          ],
+          [
+            "91",
+            "Has the project obtained building or construction permission?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "92",
+            "What is the total building permission or development approval fee paid?",
+            "Numeric: ₹"
+          ],
+          [
+            "93",
+            "Has the project obtained a factory licence or other applicable operating licence?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "94",
+            "What is the total licence fee paid?",
+            "Numeric: ₹"
+          ],
+          [
+            "95",
+            "What is the total annual expenditure on renewal of licences and statutory permissions?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "96",
+            "Which government authority received the fees?",
+            "Text: Authority / department name"
+          ],
+          [
+            "97",
+            "What is the date and reference number of the payment?",
+            "Date and text"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "11.3.3. Water charges, lease rent and resource-use charges"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "98",
+            "Does the project obtain water from a government or public water supply source?",
+            "Yes/No"
+          ],
+          [
+            "99",
+            "What is the quantity of water obtained from the government source?",
+            "Numeric: KLD or m³/year"
+          ],
+          [
+            "100",
+            "What is the applicable water supply charge?",
+            "Numeric: ₹/kL"
+          ],
+          [
+            "101",
+            "What is the total annual water charge paid to the government or water supply authority?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "102",
+            "Does the project obtain groundwater extraction permission from a competent authority?",
+            "Yes/No/Not applicable"
+          ],
+          [
+            "103",
+            "What is the estimated annual groundwater abstraction charge, if applicable?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "104",
+            "Does the project use government-owned land or property on lease?",
+            "Yes/No"
+          ],
+          [
+            "105",
+            "What is the total leased government land area?",
+            "Numeric: Hectares"
+          ],
+          [
+            "106",
+            "What is the annual lease rent paid to the government?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "107",
+            "Does the project use any government-owned quarry, riverbed, sand or other natural resource under a permit or lease?",
+            "Yes/No"
+          ],
+          [
+            "108",
+            "What is the annual resource-use fee or charge paid?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "109",
+            "Does the project pay tolls or access charges to government authorities?",
+            "Yes/No"
+          ],
+          [
+            "110",
+            "What is the estimated annual toll or access charge paid?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "111",
+            "Does the project pay any other local government charges?",
+            "Yes/No"
+          ],
+          [
+            "112",
+            "What are the types and amounts of other local charges paid?",
+            "Text and numeric: Charge name and ₹"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "11.3.4. Local body taxes and municipal revenue"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "113",
+            "Is the project located within a Municipal Corporation, Municipal Council, Nagar Panchayat or Gram Panchayat jurisdiction?",
+            "Selection: Local body type"
+          ],
+          [
+            "114",
+            "What is the name of the local governing body?",
+            "Text: Name of local body"
+          ],
+          [
+            "115",
+            "Does the project pay property tax to the local body?",
+            "Yes/No"
+          ],
+          [
+            "116",
+            "What is the annual property tax paid?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "117",
+            "Does the project pay any local business or trade licence fee?",
+            "Yes/No"
+          ],
+          [
+            "118",
+            "What is the annual trade licence fee paid?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "119",
+            "Does the project pay local water supply, drainage or sanitation charges?",
+            "Yes/No"
+          ],
+          [
+            "120",
+            "What is the annual amount paid towards these services?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "121",
+            "Does the project pay any local development or infrastructure charges?",
+            "Yes/No"
+          ],
+          [
+            "122",
+            "What is the total amount paid towards local development charges?",
+            "Numeric: ₹"
+          ],
+          [
+            "123",
+            "Does the project generate any other revenue for the Gram Panchayat or urban local body?",
+            "Yes/No"
+          ],
+          [
+            "124",
+            "What is the nature and amount of this revenue?",
+            "Text and numeric: Revenue type and ₹"
+          ],
+          [
+            "125",
+            "What is the total annual revenue received by the local body from the project?",
+            "Numeric: ₹/year"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "11.4. Additional government revenue generated through local economic activities"
+      },
+      {
+        "type": "paragraph",
+        "text": "This section assesses government revenue generated indirectly through local employment, businesses, procurement and economic development associated with the project."
+      },
+      {
+        "type": "paragraph",
+        "text": "11.4.1. Revenue from local employment and businesses"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "126",
+            "How many local people are expected to be employed by the project?",
+            "Numeric: Persons"
+          ],
+          [
+            "127",
+            "What is the estimated annual wage expenditure on local employees?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "128",
+            "How many local contractors and suppliers are expected to receive project contracts?",
+            "Numeric: Number"
+          ],
+          [
+            "129",
+            "What is the estimated annual procurement value from local suppliers?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "130",
+            "How many new businesses are expected to be established due to the project?",
+            "Numeric: Number"
+          ],
+          [
+            "131",
+            "What is the estimated annual turnover of these new businesses?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "132",
+            "What is the estimated GST liability of these local businesses?",
+            "Numeric: ₹/year; estimated separately from project GST"
+          ],
+          [
+            "133",
+            "What is the estimated additional local body tax revenue from new businesses?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "134",
+            "What is the estimated additional stamp duty and registration revenue from project-induced property transactions?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "135",
+            "What is the estimated additional government revenue attributable to project-induced economic activities?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "136",
+            "What methodology is used to estimate project-induced government revenue?",
+            "Text/Selection: Survey, financial records, tax records, economic modelling, other"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "11.4.2. Revenue from project-related transportation and commercial activities"
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "No.",
+            "Data collection question",
+            "Expected answer / data type"
+          ],
+          [
+            "137",
+            "How many commercial vehicles are expected to operate for the project?",
+            "Numeric: Number"
+          ],
+          [
+            "138",
+            "What is the estimated annual project-related vehicle movement?",
+            "Numeric: Vehicle trips/year"
+          ],
+          [
+            "139",
+            "What is the estimated annual toll payment associated with project transportation?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "140",
+            "What is the estimated number of new transport and logistics businesses associated with the project?",
+            "Numeric: Number"
+          ],
+          [
+            "141",
+            "What is the estimated annual licence and registration revenue from these businesses?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "142",
+            "What is the estimated additional revenue from local market and commercial activities?",
+            "Numeric: ₹/year"
+          ],
+          [
+            "143",
+            "What is the source of evidence for these estimates?",
+            "Text: Transport records, business survey, tax records, economic assessment"
+          ]
+        ]
+      }
+    ]
+  }
+]

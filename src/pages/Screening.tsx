@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ClipboardCheck, Leaf, Search, RotateCcw, ShieldCheck, AlertTriangle } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, Leaf, Search, RotateCcw, AlertTriangle } from "lucide-react";
 import { Link } from "react-router-dom";
 
 type Activity = { id: string; name: string; group: string; hint: string; all?: boolean };
@@ -133,12 +133,11 @@ function evaluate(id:string, raw:string):Result {
 export default function Screening() {
   const [selectedProject,setSelectedProject]=useState("");
   const [capacity,setCapacity]=useState("");
-  const [nearSensitive,setNearSensitive]=useState(false);
   const [result,setResult]=useState<Result|null>(null);
   const selected=activities.find(a=>a.id===selectedProject);
   const grouped=useMemo(()=>groups.map(group=>({group,items:activities.filter(a=>a.group===group)})),[]);
-  const handleSubmit=(e:React.FormEvent)=>{e.preventDefault();if(!selectedProject)return;const r=evaluate(selectedProject,capacity);if(nearSensitive&&r.category==="B"){r.category="A";r.title="EIA / Prior Environmental Clearance REQUIRED — Category A";r.reason+=" The General Condition applies because the 10 km location checkbox is selected.";r.conditions=[...r.conditions,GC];}setResult(r);};
-  const reset=()=>{setSelectedProject("");setCapacity("");setNearSensitive(false);setResult(null);};
+  const handleSubmit=(e:React.FormEvent)=>{e.preventDefault();if(!selectedProject)return;setResult(evaluate(selectedProject,capacity));};
+  const reset=()=>{setSelectedProject("");setCapacity("");setResult(null);};
   const resultClass=result?.category==="NONE"?"result-none":result?.category==="CHECK"?"result-check":"";
   return <div className="page-wrapper">
     <header className="screening-header"><Link to="/" className="back-link"><ArrowLeft size={19}/>Back to Home</Link><div className="screening-logo"><Leaf size={24}/><span>EIA PORTAL</span></div></header>
@@ -157,7 +156,6 @@ export default function Screening() {
             <input id="capacity" type="text" inputMode="decimal" placeholder={selected?.all?"Not required for this activity (optional)":"Example: 50 ha, 500 MW, 250000 tonnes/annum"} value={capacity} onChange={e=>{setCapacity(e.target.value);setResult(null);}} required={!selected?.all}/>
             <small>{selected?`Expected input: ${selected.hint}`:"Enter the numeric value followed by its unit. The unit must match the selected activity."}</small>
           </div>
-          <div className="gc-check"><label><input type="checkbox" checked={nearSensitive} onChange={e=>{setNearSensitive(e.target.checked);setResult(null);}}/><span>Located wholly/partly within 10 km of a Protected Area, Critically Polluted Area, Notified Eco-sensitive Area, or inter-State/international boundary?</span></label><small>General Condition: if selected, a Category B result is upgraded to Category A.</small></div>
           <button type="submit" className="submit-button"><Search size={20}/>Check EIA Applicability</button>
         </form>
         {result&&<div className={`result-box ${resultClass}`}>
@@ -166,7 +164,6 @@ export default function Screening() {
         </div>}
         <button type="button" className="reset-button" onClick={reset}><RotateCcw size={16}/>Reset Form</button>
       </div>
-      <div className="screening-note"><ShieldCheck size={19}/><p><strong>Important:</strong> This is an indicative screening tool based on the schedule and thresholds supplied by you. Some activities also depend on fuel type, industrial-area location, process type, project configuration or other facts that cannot be determined from capacity alone. For those activities, add the requested qualifier in the same capacity box as shown in the hint. Verify every result against the current official notification, amendments and competent authority requirements before making a compliance decision.</p></div>
     </main>
     <footer className="footer screening-footer"><div><h3>EIA PORTAL</h3><p>Environmental Assessment & Project Screening</p></div><span>© 2026 EIA Portal. All rights reserved.</span></footer>
   </div>;

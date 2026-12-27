@@ -39,3 +39,11 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 - “Download Updated Excel” currently downloads the selected uploaded workbook with an `-updated` filename; no spreadsheet cell transformations are applied yet.
 
 Run locally with `npm install` and `npm run dev`.
+
+## Economic Parameters module
+
+The New EIA Project sidebar now opens a dedicated Economic Parameters workspace. It includes the 11 economic assessment sections from the supplied `Economical Parameters.docx`, all 68 source tables (743 question rows), collapsible note panels, structured question controls based on the expected answer type, and the seven supplied Excel templates for download/upload.
+
+Economic form answers and uploaded workbook filenames are stored in browser local storage. Uploaded workbook contents are held in browser memory for the current session; after a page refresh, select the workbook again before using the download-uploaded-workbook action. This frontend-only project does not send files or form data to a server.
+
+Run locally with `npm install` followed by `npm run dev`.

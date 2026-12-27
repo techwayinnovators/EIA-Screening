@@ -2,12 +2,12 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
-  FileText,
   Factory,
   Leaf,
   Users,
   Wallet,
-  Upload,
+  Archive,
+  Download,
   CheckCircle,
   ArrowRight,
   ArrowLeft,
@@ -24,8 +24,6 @@ import {
   ChevronRight,
   ClipboardList,
   Clock,
-  Plus,
-  Trash2,
 } from "lucide-react";
 
 /* =====================================================
@@ -854,12 +852,11 @@ const industrialSubSections: SectionConfig[] = [
 ===================================================== */
 
 const mainSections = [
-  { id: "basic", title: "Project Basic Information", icon: FileText },
-  { id: "industrial", title: "Industrial Project & Production Process", icon: Factory },
+  { id: "industrial", title: "Industrial Project and Production Process Analysis", icon: Factory },
   { id: "environmental", title: "Environmental Parameters", icon: Leaf },
   { id: "social", title: "Social Parameters", icon: Users },
-  { id: "economic", title: "Economic Parameters", icon: Wallet },
-  { id: "documents", title: "Document Upload", icon: Upload },
+  { id: "economic", title: "Economical Parameters", icon: Wallet },
+  { id: "downloads", title: "Excel Template Downloads", icon: Download },
   { id: "review", title: "Review & Submit", icon: CheckCircle },
 ];
 
@@ -904,32 +901,84 @@ const readRows = (
    COMPONENT
 ===================================================== */
 
+const socialFields = [
+  { key: "population", label: "Population and demographic profile", hint: "Population, households, age and gender distribution in the study area." },
+  { key: "settlements", label: "Settlements and affected villages", hint: "Village names, distance from project site and affected households." },
+  { key: "livelihood", label: "Livelihood and occupational profile", hint: "Primary and secondary occupations, workers and livelihood dependence." },
+  { key: "education", label: "Education and literacy", hint: "Schools, colleges, literacy levels and access to education." },
+  { key: "health", label: "Healthcare and public health facilities", hint: "Hospitals, PHCs, clinics, health access and prevalent concerns." },
+  { key: "amenities", label: "Basic amenities and public services", hint: "Drinking water, sanitation, electricity, roads and public services." },
+  { key: "vulnerable", label: "Vulnerable groups and social profile", hint: "SC/ST communities, women-headed households, elderly and other vulnerable groups, where relevant." },
+  { key: "land", label: "Land acquisition and resettlement", hint: "Land requirements, affected families, compensation and rehabilitation measures, where applicable." },
+  { key: "consultation", label: "Community consultation and concerns", hint: "Stakeholder feedback, concerns raised and proposed responses." },
+  { key: "impact", label: "Social impacts and management measures", hint: "Positive and adverse impacts, mitigation, community development and monitoring." },
+];
+
+function SocialParameters() {
+  const [values, setValues] = useState<Record<string, string>>(() => {
+    try { return JSON.parse(localStorage.getItem("eiaSocialParameters") || "{}"); } catch { return {}; }
+  });
+  const [active, setActive] = useState(socialFields[0].key);
+  const save = () => { localStorage.setItem("eiaSocialParameters", JSON.stringify(values)); alert("Social parameters saved."); };
+  const current = socialFields.find((f) => f.key === active)!;
+  return <section className="eia-form-card social-workspace">
+    <div className="social-section-list">{socialFields.map((f) => <button type="button" key={f.key} className={active===f.key?"social-section active":"social-section"} onClick={()=>setActive(f.key)}>{f.label}<ChevronRight size={16}/></button>)}</div>
+    <div className="social-editor"><h3>{current.label}</h3><p>{current.hint}</p><label htmlFor={`social-${active}`}>Assessment details</label><textarea id={`social-${active}`} rows={9} value={values[active] || ""} onChange={(e)=>setValues(v=>({...v,[active]:e.target.value}))} placeholder="Enter baseline findings, survey observations and relevant references..."/><div className="eia-action-row"><button type="button" className="eia-primary-button" onClick={save}><Save size={16}/> Save Entries</button><button type="button" className="eia-secondary-button" onClick={()=>setActive(socialFields[Math.min(socialFields.findIndex(f=>f.key===active)+1,socialFields.length-1)].key)}>Next Section <ArrowRight size={16}/></button></div></div>
+  </section>;
+}
+
+function ProjectReview({onNavigate}:{onNavigate:(id:string)=>void}) {
+  const [submittedAt, setSubmittedAt] = useState<string>(() => localStorage.getItem("eiaProjectSubmittedAt") || "");
+  const checks = [
+    {label:"Industrial Project and Production Process Analysis",key:"industrial"},
+    {label:"Environmental Parameters",key:"environmental"},
+    {label:"Social Parameters",key:"social"},
+    {label:"Economical Parameters",key:"economic"},
+  ];
+  const submitProject = () => {
+    const timestamp = new Date().toISOString();
+    const submission = {
+      submittedAt: timestamp,
+      industrial: Object.keys(localStorage).filter((key) => key.startsWith("industrialSection_") || key.startsWith("industrialRows_")),
+      environmental: localStorage.getItem("eiaEnvironmentalParameters") || "",
+      social: localStorage.getItem("eiaSocialParameters") || "",
+      economical: localStorage.getItem("eiaEconomicParameters") || "",
+    };
+    localStorage.setItem("eiaProjectSubmission", JSON.stringify(submission));
+    localStorage.setItem("eiaProjectSubmittedAt", timestamp);
+    setSubmittedAt(timestamp);
+  };
+  return <section className="eia-form-card">
+    <h3>Project Review</h3>
+    <p>Open each assessment section to review the information before final submission.</p>
+    <div className="eia-review-list">{checks.map(c=><div className="eia-review-row" key={c.key}><span>{c.label}</span><button type="button" className="eia-secondary-button" onClick={()=>onNavigate(c.key)}>Review Section <ArrowRight size={15}/></button></div>)}</div>
+    <div className="eia-final-submit-panel">
+      <div><h3>Final Submission</h3><p>Save a final submission record for this project in this browser.</p>{submittedAt && <small className="eia-submit-success">Submission recorded: {new Date(submittedAt).toLocaleString()}</small>}</div>
+      <button type="button" className="eia-primary-button" onClick={submitProject}><CheckCircle size={17}/> {submittedAt ? "Update Final Submission" : "Submit Project"}</button>
+    </div>
+    <p className="eia-review-note">This version records the submission locally in the browser. Server-side submission and authority filing require backend integration.</p>
+  </section>;
+}
+
+function TemplateDownloadPanel() {
+  const packs = [
+    {title:"Project Identification & Classification",detail:"Complete the project identification form in the Industrial Assessment workspace. No Excel template pack was supplied for this section.",href:"",empty:true},
+    {title:"Environmental Parameters",detail:"Download the original Excel template folder supplied for all environmental assessment sections.",href:"/template-downloads/Environmental-Parameters-Templates.zip"},
+    {title:"Social Parameters",detail:"Download the original Excel template folder supplied for all social assessment sections.",href:"/template-downloads/Social-Parameters-Templates.zip"},
+    {title:"Economical Parameters",detail:"Download the original Excel template folder supplied for all economic assessment sections.",href:"/template-downloads/Economical-Parameters-Templates.zip"},
+  ];
+  return <section className="eia-template-panel">
+    <div className="eia-template-panel-heading"><div><span className="eia-eyebrow">ASSESSMENT RESOURCES</span><h3>Excel Template Downloads</h3><p>Download the supplied template ZIP packages for each assessment area.</p></div><Archive size={25}/></div>
+    <div className="eia-template-grid">{packs.map((pack)=><article className="eia-template-card" key={pack.title}><h4>{pack.title}</h4><p>{pack.detail}</p>{pack.empty ? <span className="eia-template-unavailable">No Excel templates supplied</span> : <a className="eia-primary-button eia-template-download" href={pack.href} download><Archive size={16}/> Download ZIP</a>}</article>)}</div>
+  </section>;
+}
+
 export default function NewEiaProject() {
   const navigate = useNavigate();
-  const [activeSection, setActiveSection] = useState("basic");
+  const [activeSection, setActiveSection] = useState("industrial");
 
   const [selectedIndustrialSection, setSelectedIndustrialSection] =
     useState("1");
-
-  /* BASIC INFORMATION */
-
-  const initialBasic = {
-    projectName: "",
-    proponentName: "",
-    projectType: "",
-    projectCategory: "",
-    location: "",
-    state: "",
-    district: "",
-    taluka: "",
-    village: "",
-    projectArea: "",
-    projectCost: "",
-  };
-
-  const [basicData, setBasicData] = useState(() =>
-    readStorage("basicProjectData", initialBasic)
-  );
 
   /* INDUSTRIAL SECTION DATA */
 
@@ -1032,28 +1081,6 @@ export default function NewEiaProject() {
   /* =====================================================
      HANDLERS
   ===================================================== */
-
-  const handleBasicChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = event.target;
-
-    setBasicData((previous) => ({
-      ...previous,
-      [name]: value,
-    }));
-  };
-
-  const saveBasic = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    localStorage.setItem(
-      "basicProjectData",
-      JSON.stringify(basicData)
-    );
-
-    alert("Project Basic Information saved successfully!");
-  };
 
   const handleFieldChange = (
     sectionId: string,
@@ -1172,9 +1199,9 @@ export default function NewEiaProject() {
     });
   };
 
-  const saveDraft = (section: SectionConfig) => {
+  const saveSectionProgress = (section: SectionConfig) => {
     saveSection(section);
-    alert(`${section.title} draft saved successfully!`);
+    alert(`${section.title} saved successfully.`);
   };
 
   const goToNextSection = (section: SectionConfig) => {
@@ -1279,6 +1306,9 @@ export default function NewEiaProject() {
       <header className="eia-header">
         <div className="eia-header-content">
           <div>
+            <button type="button" className="eia-home-back" onClick={() => navigate("/")}>
+              <ArrowLeft size={16} /> Back to Home
+            </button>
             <span className="eia-header-label">
               ENVIRONMENTAL ASSESSMENT
             </span>
@@ -1290,25 +1320,16 @@ export default function NewEiaProject() {
             </p>
           </div>
 
-          <div className="eia-header-status">
-            <span className="eia-status-dot"></span>
-            Draft Project
-          </div>
         </div>
       </header>
 
       {/* MAIN LAYOUT */}
 
-      <div
-        className={`eia-layout ${
-          activeSection === "industrial" ? "industrial-mode" : ""
-        }`}
-      >
+      <div className="eia-layout">
 
         {/* MAIN SIDEBAR */}
 
-        {activeSection !== "industrial" && (
-          <aside className="eia-sidebar">
+        <aside className="eia-sidebar">
 
             <div className="eia-sidebar-heading">
               <ClipboardList size={19} />
@@ -1328,7 +1349,7 @@ export default function NewEiaProject() {
                         ? "eia-nav active"
                         : "eia-nav"
                     }
-                    onClick={() => section.id === "environmental" ? navigate("/new-project/environmental-parameters") : setActiveSection(section.id)}
+                    onClick={() => section.id === "industrial" ? navigate("/new-project/industrial-project") : section.id === "environmental" ? navigate("/new-project/environmental-parameters") : section.id === "economic" ? navigate("/new-project/economic-parameters") : section.id === "social" ? navigate("/new-project/social-parameters") : setActiveSection(section.id)}
                   >
                     <span className="eia-nav-icon">
                       <Icon size={18} />
@@ -1360,8 +1381,7 @@ export default function NewEiaProject() {
               </div>
             </div>
 
-          </aside>
-        )}
+        </aside>
 
         {/* MAIN CONTENT */}
 
@@ -1385,558 +1405,27 @@ export default function NewEiaProject() {
             </div>
           </div>
 
-          {/* BASIC INFORMATION */}
-
-          {activeSection === "basic" && (
-            <form
-              onSubmit={saveBasic}
-              className="eia-basic-form"
-            >
-              <div className="industrial-form-card">
-
-                <div className="industrial-form-card-heading">
-                  <div className="industrial-form-card-icon">
-                    <Building2 size={20} />
-                  </div>
-
-                  <div>
-                    <h4>Project Information</h4>
-                    <p>
-                      Enter the basic identification details of your project.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="eia-form-grid">
-
-                  <div className="eia-field">
-                    <label>Project Name <span>*</span></label>
-                    <input
-                      name="projectName"
-                      value={basicData.projectName}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter project name"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Project Proponent Name <span>*</span></label>
-                    <input
-                      name="proponentName"
-                      value={basicData.proponentName}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter proponent name"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Project Type <span>*</span></label>
-                    <select
-                      name="projectType"
-                      value={basicData.projectType}
-                      onChange={handleBasicChange}
-                      required
-                    >
-                      <option value="">Select project type</option>
-                      <option value="Greenfield">Greenfield</option>
-                      <option value="Brownfield">Brownfield</option>
-                      <option value="Expansion">Expansion</option>
-                      <option value="Modernization">Modernization</option>
-                    </select>
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Project Category <span>*</span></label>
-                    <select
-                      name="projectCategory"
-                      value={basicData.projectCategory}
-                      onChange={handleBasicChange}
-                      required
-                    >
-                      <option value="">Select category</option>
-                      <option value="Category A">Category A</option>
-                      <option value="Category B1">Category B1</option>
-                      <option value="Category B2">Category B2</option>
-                      <option value="Not Sure">Not Sure</option>
-                    </select>
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Project Location <span>*</span></label>
-                    <input
-                      name="location"
-                      value={basicData.location}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter project address"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>State <span>*</span></label>
-                    <select
-                      name="state"
-                      value={basicData.state}
-                      onChange={handleBasicChange}
-                      required
-                    >
-                      <option value="">Select state</option>
-                      <option value="Maharashtra">Maharashtra</option>
-                      <option value="Gujarat">Gujarat</option>
-                      <option value="Madhya Pradesh">Madhya Pradesh</option>
-                      <option value="Goa">Goa</option>
-                      <option value="Karnataka">Karnataka</option>
-                    </select>
-                  </div>
-
-                  <div className="eia-field">
-                    <label>District <span>*</span></label>
-                    <input
-                      name="district"
-                      value={basicData.district}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter district"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Taluka</label>
-                    <input
-                      name="taluka"
-                      value={basicData.taluka}
-                      onChange={handleBasicChange}
-                      placeholder="Enter taluka"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Village</label>
-                    <input
-                      name="village"
-                      value={basicData.village}
-                      onChange={handleBasicChange}
-                      placeholder="Enter village"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Total Project Area (Ha) <span>*</span></label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="any"
-                      name="projectArea"
-                      value={basicData.projectArea}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter area"
-                    />
-                  </div>
-
-                  <div className="eia-field">
-                    <label>Estimated Project Cost (₹) <span>*</span></label>
-                    <input
-                      type="number"
-                      min="0"
-                      step="any"
-                      name="projectCost"
-                      value={basicData.projectCost}
-                      onChange={handleBasicChange}
-                      required
-                      placeholder="Enter project cost"
-                    />
-                  </div>
-
-                </div>
-              </div>
-
-              <div className="eia-form-actions">
-                <button type="submit" className="eia-save-button">
-                  Save & Continue
-                  <ArrowRight size={18} />
-                </button>
-              </div>
-            </form>
-          )}
+          {activeSection === "downloads" && <TemplateDownloadPanel />}
 
           {/* INDUSTRIAL SECTION */}
 
           {activeSection === "industrial" && (
-            <div className="industrial-view">
-
-              <button
-                type="button"
-                className="industrial-back-button"
-                onClick={() => setActiveSection("basic")}
-              >
-                <ArrowLeft size={17} />
-                Back to Project Sections
-              </button>
-
-              <div className="industrial-workspace">
-
-                {/* INDUSTRIAL NAVIGATION */}
-
-                <aside className="industrial-navigation">
-
-                  <div className="industrial-navigation-heading">
-                    <span>INDUSTRIAL ASSESSMENT</span>
-                    <h3>Assessment Details</h3>
-                    <p>
-                      Select a section to enter its information.
-                    </p>
-                  </div>
-
-                  <div className="industrial-navigation-list">
-                    {industrialSubSections.map((section) => {
-                      const Icon = section.icon;
-
-                      const isActive =
-                        selectedIndustrialSection === section.id;
-
-                      return (
-                        <button
-                          type="button"
-                          key={section.id}
-                          className={
-                            isActive
-                              ? "industrial-nav-item active"
-                              : "industrial-nav-item"
-                          }
-                          onClick={() =>
-                            setSelectedIndustrialSection(section.id)
-                          }
-                        >
-                          <span className="industrial-nav-icon">
-                            <Icon size={18} />
-                          </span>
-
-                          <span className="industrial-nav-label">
-                            {section.title}
-                          </span>
-
-                          {isActive && <ChevronRight size={16} />}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                </aside>
-
-                {/* INDUSTRIAL FORM */}
-
-                <div className="industrial-form-workspace">
-
-                  <div className="industrial-form-topbar">
-                    <div>
-                      <span className="industrial-form-eyebrow">
-                        INDUSTRIAL PROJECT DETAILS
-                      </span>
-
-                      <h3>{currentSection?.title}</h3>
-
-                      <p>{currentSection?.description}</p>
-                    </div>
-
-                    <div className="industrial-form-status">
-                      <span className="eia-status-dot"></span>
-                      In Progress
-                    </div>
-                  </div>
-
-                  {currentSection && (
-                    <form
-                      key={currentSection.id}
-                      onSubmit={(event) =>
-                        saveIndustrialSection(event, currentSection)
-                      }
-                      className="industrial-data-form"
-                    >
-
-                      {/* STANDARD FIELDS */}
-
-                      {currentSection.fields.length > 0 && (
-                        <div className="industrial-form-card">
-
-                          <div className="industrial-form-card-heading">
-                            <div className="industrial-form-card-icon">
-                              <currentSection.icon size={20} />
-                            </div>
-
-                            <div>
-                              <h4>{currentSection.title}</h4>
-                              <p>
-                                Enter the required information for this assessment.
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="eia-form-grid">
-                            {currentSection.fields.map((field) =>
-                              renderField(
-                                field,
-                                sectionData[currentSection.id]?.[field.name] || "",
-                                (value) =>
-                                  handleFieldChange(
-                                    currentSection.id,
-                                    field.name,
-                                    value
-                                  ),
-                                currentSection.id
-                              )
-                            )}
-                          </div>
-
-                        </div>
-                      )}
-
-                      {/* REPEATABLE GROUPS */}
-
-                      {currentSection.groups?.map((item) => {
-                        const key = `${currentSection.id}_${item.key}`;
-
-                        const rows = groupData[key] || [];
-
-                        return (
-                          <div
-                            className="industrial-form-card"
-                            key={key}
-                          >
-
-                            <div className="industrial-form-card-heading">
-                              <div className="industrial-form-card-icon">
-                                <Package size={20} />
-                              </div>
-
-                              <div>
-                                <h4>{item.title}</h4>
-                                <p>{item.description}</p>
-                              </div>
-                            </div>
-
-                            {rows.map((row, index) => (
-                              <div
-                                className="raw-material-card"
-                                key={`${key}_${index}`}
-                              >
-
-                                <div className="raw-material-card-heading">
-                                  <div>
-                                    <h4>
-                                      {item.title} {index + 1}
-                                    </h4>
-                                    <p>
-                                      Enter the details below.
-                                    </p>
-                                  </div>
-
-                                  <button
-                                    type="button"
-                                    className="raw-material-remove"
-                                    disabled={rows.length === 1}
-                                    onClick={() =>
-                                      removeGroupRow(key, index)
-                                    }
-                                  >
-                                    <Trash2 size={16} />
-                                    Remove
-                                  </button>
-                                </div>
-
-                                <div className="eia-form-grid">
-                                  {item.fields.map((field) =>
-                                    renderField(
-                                      field,
-                                      row[field.name] || "",
-                                      (value) =>
-                                        handleGroupChange(
-                                          key,
-                                          index,
-                                          field.name,
-                                          value
-                                        ),
-                                      `${key}_${index}`
-                                    )
-                                  )}
-                                </div>
-
-                              </div>
-                            ))}
-
-                            <button
-                              type="button"
-                              className="raw-material-add-button"
-                              onClick={() =>
-                                addGroupRow(key, item.fields)
-                              }
-                            >
-                              <Plus size={18} />
-                              Add Another Entry
-                            </button>
-
-                          </div>
-                        );
-                      })}
-
-                      {/* PROCESS FLOW FILE UPLOAD */}
-
-                      {currentSection.id === "3" && (
-                        <div className="industrial-form-card">
-
-                          <div className="industrial-form-card-heading">
-                            <div className="industrial-form-card-icon">
-                              <Upload size={20} />
-                            </div>
-
-                            <div>
-                              <h4>Process Flow Diagram Upload</h4>
-                              <p>
-                                Upload the process flow diagram for reference.
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="manufacturing-upload-area">
-                            <Upload size={35} />
-
-                            <h4>Upload Process Flow Diagram</h4>
-
-                            <p>PDF, PNG or JPG files are accepted.</p>
-
-                            <input
-                              type="file"
-                              className="manufacturing-file-input"
-                              accept=".pdf,.png,.jpg,.jpeg"
-                              onChange={(event) => {
-                                const file = event.target.files?.[0];
-
-                                if (!file) return;
-
-                                const allowed = [
-                                  "application/pdf",
-                                  "image/png",
-                                  "image/jpeg",
-                                ];
-
-                                if (!allowed.includes(file.type)) {
-                                  alert("Please select a PDF, PNG or JPG file.");
-                                  event.target.value = "";
-                                  return;
-                                }
-
-                                handleFieldChange(
-                                  "3",
-                                  "processFlowDiagram",
-                                  file.name
-                                );
-                              }}
-                            />
-
-                            {sectionData["3"]?.processFlowDiagram && (
-                              <div className="manufacturing-file-name">
-                                <FileText size={18} />
-                                <span>
-                                  {sectionData["3"].processFlowDiagram}
-                                </span>
-                                <CheckCircle size={18} />
-                              </div>
-                            )}
-
-                            <p className="manufacturing-upload-note">
-                              Only the file name is saved in browser storage.
-                              Actual file storage needs browser file storage
-                              or backend integration.
-                            </p>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* ACTIONS */}
-
-                      <div className="industrial-form-actions">
-
-                        <button
-                          type="button"
-                          className="industrial-draft-button"
-                          onClick={() => saveDraft(currentSection)}
-                        >
-                          <Save size={17} />
-                          Save Draft
-                        </button>
-
-                        <button
-                          type="submit"
-                          className="eia-save-button"
-                          onClick={() => {
-                            // Form validation runs before submit.
-                          }}
-                        >
-                          Save & Continue
-                          <ArrowRight size={18} />
-                        </button>
-
-                      </div>
-
-                      {/* PREVIOUS / NEXT */}
-
-                      <div className="industrial-form-actions">
-
-                        <button
-                          type="button"
-                          className="industrial-draft-button"
-                          disabled={currentSection.id === "1"}
-                          onClick={() => {
-                            const index =
-                              industrialSubSections.findIndex(
-                                (item) => item.id === currentSection.id
-                              );
-
-                            if (index > 0) {
-                              setSelectedIndustrialSection(
-                                industrialSubSections[index - 1].id
-                              );
-                            }
-                          }}
-                        >
-                          <ArrowLeft size={17} />
-                          Previous Section
-                        </button>
-
-                        <button
-                          type="button"
-                          className="eia-save-button"
-                          onClick={() => goToNextSection(currentSection)}
-                        >
-                          Next Section
-                          <ArrowRight size={18} />
-                        </button>
-
-                      </div>
-
-                    </form>
-                  )}
-
-                </div>
+            <section className="industrial-launch-card">
+              <div className="industrial-launch-icon"><Factory size={30} /></div>
+              <div>
+                <span className="industrial-launch-kicker">INDUSTRIAL ASSESSMENT</span>
+                <h3>Industrial Project and Production Process Analysis</h3>
+                <p>Complete project identification, raw materials, manufacturing process, products, utilities, emissions, waste, machinery, logistics and material-energy balance in a dedicated assessment workspace.</p>
+                <button type="button" className="eia-save-button" onClick={() => navigate("/new-project/industrial-project")}>Open Industrial Assessment <ArrowRight size={17} /></button>
               </div>
-            </div>
+            </section>
           )}
 
-          {/* OTHER MAIN SECTIONS */}
+          {/* SOCIAL PARAMETERS */}
+          {activeSection === "social" && <SocialParameters />}
 
-          {activeSection !== "basic" &&
-            activeSection !== "industrial" && (
-              <div className="eia-form-card">
-                <h3>Section Under Development</h3>
-
-                <p>
-                  This section will be developed after completion of the
-                  Industrial Project & Production Process assessment.
-                </p>
-              </div>
-            )}
+          {/* REVIEW AND SUBMIT */}
+          {activeSection === "review" && <ProjectReview onNavigate={(id) => id === "social" ? navigate("/new-project/social-parameters") : id === "industrial" ? navigate("/new-project/industrial-project") : id === "environmental" ? navigate("/new-project/environmental-parameters") : id === "economic" ? navigate("/new-project/economic-parameters") : setActiveSection(id)} />}
 
         </main>
       </div>

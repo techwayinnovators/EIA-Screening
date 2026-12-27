@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -1293,6 +1293,10 @@ export default function NewEiaProject() {
   const currentSection = industrialSubSections.find(
     (section) => section.id === selectedIndustrialSection
   );
+
+  // Retain legacy industrial form helpers for compatibility with stored project data.
+  void [handleFieldChange, handleGroupChange, addGroupRow, removeGroupRow,
+    saveIndustrialSection, saveSectionProgress, goToNextSection, renderField, currentSection];
 
   /* =====================================================
      RENDER

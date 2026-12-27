@@ -273,7 +273,6 @@ export default function EnvironmentalParameters() {
   const [active, setActive] = useState("meteorology");
   const [draftMessage, setDraftMessage] = useState("");
   const [expandedNotes, setExpandedNotes] = useState<Record<string, boolean>>({});
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({});
   const [files, setFiles] = useState<Record<string, File>>({});
   const [mapFiles, setMapFiles] = useState<Record<string, string>>(() => {
     const saved: Record<string, string> = {};

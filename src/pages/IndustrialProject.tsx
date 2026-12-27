@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Building2, CheckCircle2, ChevronRight, FileText, Package, Plus, Save, Trash2, Upload, Cog, Droplets, Factory, Recycle, Scale, Truck, Wind, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, CheckCircle2, ChevronRight, Package, Plus, Save, Trash2, Upload, Cog, Droplets, Factory, Recycle, Scale, Truck, Wind, Zap } from "lucide-react";
 import "../styles/industrial-project.css";
 
 type FieldType = "text" | "number" | "textarea" | "select" | "date";
@@ -11,7 +11,6 @@ type FormValues = Record<string, string>;
 type GroupValues = Record<string, FormValues[]>;
 const createEmptyRow = (fields: FieldConfig[]): FormValues => Object.fromEntries(fields.map((field) => [field.name, ""]));
 const text = (name: string, label: string, required = false): FieldConfig => ({ name, label, type: "text", required });
-const number = (name: string, label: string, required = false): FieldConfig => ({ name, label, type: "number", required });
 const textarea = (name: string, label: string, required = false): FieldConfig => ({ name, label, type: "textarea", required });
 const select = (name: string, label: string, options: string[], required = false, multiple = false): FieldConfig => ({ name, label, type: "select", options, required, multiple });
 const group = (key: string, title: string, description: string, fields: FieldConfig[]): GroupConfig => ({ key, title, description, fields });

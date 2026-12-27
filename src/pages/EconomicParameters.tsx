@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft, Wallet, Users, BriefcaseBusiness, Sprout, Wheat, Droplets,
+  ArrowLeft, Wallet, Users, BriefcaseBusiness, Sprout, Droplets,
   Store, MapPinned, Building2, ShieldCheck, Factory, Landmark, FileSpreadsheet,
   Download, Upload, CheckCircle2, Eye, EyeOff, ChevronRight, FileText,
 } from "lucide-react";

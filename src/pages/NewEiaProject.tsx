@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -24,6 +24,7 @@ import {
   ChevronRight,
   ClipboardList,
   Clock,
+  Upload,
 } from "lucide-react";
 
 /* =====================================================
@@ -961,16 +962,30 @@ function ProjectReview({onNavigate}:{onNavigate:(id:string)=>void}) {
 }
 
 function TemplateDownloadPanel() {
+  const dprInput = useRef<HTMLInputElement | null>(null);
+  const [dprName, setDprName] = useState(() => localStorage.getItem("eiaDprUploadName") || "");
   const packs = [
     {title:"Project Identification & Classification",detail:"Complete the project identification form in the Industrial Assessment workspace. No Excel template pack was supplied for this section.",href:"",empty:true},
     {title:"Environmental Parameters",detail:"Download the original Excel template folder supplied for all environmental assessment sections.",href:"/template-downloads/Environmental-Parameters-Templates.zip"},
     {title:"Social Parameters",detail:"Download the original Excel template folder supplied for all social assessment sections.",href:"/template-downloads/Social-Parameters-Templates.zip"},
     {title:"Economical Parameters",detail:"Download the original Excel template folder supplied for all economic assessment sections.",href:"/template-downloads/Economical-Parameters-Templates.zip"},
   ];
-  return <section className="eia-template-panel">
-    <div className="eia-template-panel-heading"><div><span className="eia-eyebrow">ASSESSMENT RESOURCES</span><h3>Excel Template Downloads</h3><p>Download the supplied template ZIP packages for each assessment area.</p></div><Archive size={25}/></div>
-    <div className="eia-template-grid">{packs.map((pack)=><article className="eia-template-card" key={pack.title}><h4>{pack.title}</h4><p>{pack.detail}</p>{pack.empty ? <span className="eia-template-unavailable">No Excel templates supplied</span> : <a className="eia-primary-button eia-template-download" href={pack.href} download><Archive size={16}/> Download ZIP</a>}</article>)}</div>
-  </section>;
+  return <>
+    <section className="eia-template-panel">
+      <div className="eia-template-panel-heading"><div><span className="eia-eyebrow">ASSESSMENT RESOURCES</span><h3>Excel Template Downloads</h3><p>Download the supplied template ZIP packages for each assessment area.</p></div><Archive size={25}/></div>
+      <div className="eia-template-grid">{packs.map((pack)=><article className="eia-template-card" key={pack.title}><h4>{pack.title}</h4><p>{pack.detail}</p>{pack.empty ? <span className="eia-template-unavailable">No Excel templates supplied</span> : <a className="eia-primary-button eia-template-download" href={pack.href} download><Archive size={16}/> Download ZIP</a>}</article>)}</div>
+    </section>
+
+    <section className="eia-template-panel eia-dpr-upload-panel">
+      <div className="eia-template-panel-heading"><div><span className="eia-eyebrow">PROJECT DOCUMENTS</span><h3>Upload DPR (Detailed Project Report)</h3><p>Upload the project DPR separately from the Excel template downloads.</p></div><Upload size={25}/></div>
+      <div className="eia-dpr-upload-content">
+        <p>Attach the project DPR document for reference during the EIA assessment. Accepted formats: PDF, DOC and DOCX.</p>
+        <input ref={dprInput} type="file" accept=".pdf,.doc,.docx" hidden onChange={(event)=>{const file=event.target.files?.[0]; if(file){setDprName(file.name);localStorage.setItem("eiaDprUploadName",file.name);}}}/>
+        <button type="button" className="eia-primary-button eia-template-download" onClick={()=>dprInput.current?.click()}><Upload size={16}/> {dprName ? "Replace DPR" : "Upload DPR"}</button>
+        {dprName && <p className="eia-template-unavailable">Selected file: {dprName}</p>}
+      </div>
+    </section>
+  </>;
 }
 
 export default function NewEiaProject() {

@@ -43,7 +43,8 @@ function fieldKind(expected: string): "yesno" | "multiselect" | "select" | "date
   if (e.includes("selection")) return "select";
   if (e.includes("date")) return "date";
   if (e.includes("numeric") || e.includes("number of") || e.includes("numeric:")) return "number";
-  if (e.includes("text") || e.includes("description")) return "textarea";
+  if (e.includes("description") || e.includes("textarea")) return "textarea";
+  if (e.includes("text")) return "text";
   return "text";
 }
 
@@ -82,6 +83,7 @@ export default function EconomicParameters() {
   const [active, setActive] = useState(sections[0]?.id || "1");
   const [answers, setAnswers] = useState<Record<string, string>>(() => safeRead("eiaEconomicAnswers", {}));
   const [expandedNotes, setExpandedNotes] = useState<Record<string, boolean>>({});
+  const [repeatCounts, setRepeatCounts] = useState<Record<string, number>>(() => safeRead("eiaEconomicRepeatCounts", {}));
     const [uploadedFiles, setUploadedFiles] = useState<Record<string, File>>({});
   const [savedFileNames, setSavedFileNames] = useState<Record<string, string>>(() => safeRead("eiaEconomicFileNames", {}));
   const fileInputs = useRef<Record<string, HTMLInputElement | null>>({});
@@ -115,16 +117,66 @@ export default function EconomicParameters() {
     document.body.appendChild(a); a.click(); a.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  const setRepeat = (key: string, count: number) => setRepeatCounts((previous) => {
+    const next = { ...previous, [key]: count };
+    localStorage.setItem("eiaEconomicRepeatCounts", JSON.stringify(next));
+    return next;
+  });
+  const repeatCount = (key: string) => Math.max(1, repeatCounts[key] || 1);
+  const renderFieldRow = (row: string[], id: string, numberLabel?: string) => {
+    const question = row[1] || "Enter information";
+    const expected = row[2] || "Text";
+    return <div className="eco-question" key={id}><div className="eco-question-copy"><span className="eco-question-number">{numberLabel || row[0]}</span><label htmlFor={id}>{question}</label><small>{expected}</small></div><div className="eco-answer"><InputForQuestion id={id} expected={expected} value={answers[id] || ""} onChange={(v) => updateAnswer(id, v)} /></div></div>;
+  };
+  const renderExtraTextField = (key: string, label: string, placeholder = "Enter text") => {
+    const id = `${key}-value`;
+    return <div className="eco-question"><div className="eco-question-copy"><span className="eco-question-number">+</span><label htmlFor={id}>{label}</label></div><div className="eco-answer"><input id={id} type="text" value={answers[id] || ""} placeholder={placeholder} onChange={(e) => updateAnswer(id, e.target.value)} /></div></div>;
+  };
+  const addMoreButton = (key: string, label = "Add More") => <div className="eco-add-more-wrap"><button type="button" className="eco-button eco-button-outline" onClick={() => setRepeat(key, repeatCount(key) + 1)}>＋ {label}</button></div>;
+  const renderRepeatTable = (rows: string[][], blockIndex: number, key: string, topField?: { label: string; expected?: string }, propertyId = false) => {
+    const count = repeatCount(key);
+    return <>{Array.from({ length: count }, (_, entry) => <section className="eco-form-card eco-repeat-card" key={`${key}-${entry}`}><div className="eco-form-card-heading"><FileText size={17} /><span>{count > 1 ? `Entry ${entry + 1}` : "Data collection questions"}</span></div><div className="eco-question-list">
+      {propertyId && renderFieldRow(["ID", "Property ID", "Text: Enter property identification number"], `${current.id}-${blockIndex}-${entry}-property-id`, "ID")}
+      {topField && renderFieldRow(["Title", topField.label, topField.expected || "Text: Enter name or title"], `${current.id}-${blockIndex}-${entry}-top-field`, "Title")}
+      {rows.map((row, i) => renderFieldRow(row, `${current.id}-${blockIndex}-${entry}-${i}`, row[0]))}
+    </div></section>)}{addMoreButton(key)}</>;
+  };
   const renderTable = (block: Extract<Block, { type: "table" }>, blockIndex: number) => {
     const rows = block.rows.slice(1).filter((row) => row.length >= 2 && row.some((cell) => cell.trim()));
     if (!rows.length) return null;
     const isQuestionTable = /question/i.test(block.rows[0]?.[1] || "") || /common question/i.test(block.rows[0]?.[1] || "");
     if (!isQuestionTable) return <div className="eco-table-wrap" key={`table-${blockIndex}`}><table className="eco-reference-table"><thead><tr>{block.rows[0].map((h, i) => <th key={i}>{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
-    return <section className="eco-form-card" key={`table-${blockIndex}`}><div className="eco-form-card-heading"><FileText size={17} /><span>{block.rows[0][1] || "Data collection questions"}</span><small>{rows.length} questions</small></div><div className="eco-question-list">{rows.map((row, i) => {
-      const no = row[0] || String(i + 1); const question = row[1] || "Enter information"; const expected = row[2] || "Text";
-      const id = `${current.id}-${blockIndex}-${i}`;
-      return <div className="eco-question" key={id}><div className="eco-question-copy"><span className="eco-question-number">{no}</span><label htmlFor={id}>{question}</label><small>{expected}</small></div><div className="eco-answer"><InputForQuestion id={id} expected={expected} value={answers[id] || ""} onChange={(v) => updateAnswer(id, v)} /></div></div>;
-    })}</div></section>;
+
+    // Land and property: repeatable property records with a Property ID for each record.
+    if (current.id === "7" && [10, 12].includes(blockIndex)) return renderRepeatTable(rows, blockIndex, `7-${blockIndex}-properties`, undefined, true);
+    // Location and accessibility: independent repeatable records for each named location.
+    if (current.id === "7" && blockIndex === 15) {
+      const groups = [
+        { key: "parcel-project", title: "Land parcel and the proposed project site", fields: [["1.1", "Name of land parcel", "Text: Land parcel name"], ["1.2", "What is the distance between the land parcel and the proposed project site?", "Text: Distance"]] },
+        { key: "parcel-road", title: "Land parcel and the nearest public road", fields: [["2.1", "Name of Nearest Public Road", "Text: Road name"], ["2.2", "What is the distance between the land parcel and the nearest public road?", "Text: Distance"]] },
+        { key: "parcel-town", title: "Land parcel and the nearest town", fields: [["3.1", "Name of Nearest Town", "Text: Town name"], ["3.2", "What is the distance between the land parcel and the nearest town?", "Text: Distance"]] },
+        { key: "parcel-market", title: "Land parcel and the nearest market", fields: [["4.1", "Name of Nearest Market", "Text: Market name"], ["4.2", "What is the distance between the land parcel and the nearest market?", "Text: Distance"]] },
+      ];
+      return <>{groups.map((group) => <div className="eco-custom-group" key={group.key}><h5 className="eco-custom-group-title">{group.title}</h5>{Array.from({ length: repeatCount(group.key) }, (_, entry) => <section className="eco-form-card" key={`${group.key}-${entry}`}><div className="eco-question-list">{group.fields.map((field) => renderFieldRow(field, `7-15-${group.key}-${entry}-${field[0]}`, field[0]))}</div></section>)}{addMoreButton(group.key)}</div>)}<h5 className="eco-custom-group-title">What type of road provides access to the property?</h5><section className="eco-form-card"><div className="eco-question-list">{renderFieldRow(rows.find(r => r[0] === "5") || ["5", "What type of road provides access to the property?", "Text"], "7-15-road-access", "5")}{renderFieldRow(["5.1", "Name of Road", "Text: Road name"], "7-15-road-name", "5.1")}{rows.filter(r => Number(r[0]) > 5).map((row,i)=>renderFieldRow(row,`7-15-extra-${i}`,row[0]))}</div></section></>;
+    }
+    if (current.id === "7" && blockIndex === 17) return <>{renderRepeatTable(rows, blockIndex, "7-17-plots", { label: "Plot No.", expected: "Text: Plot number" })}</>;
+    if (current.id === "7" && blockIndex === 19) {
+      return <section className="eco-form-card"><div className="eco-form-card-heading"><FileText size={17}/><span>Legal and ownership status</span></div><div className="eco-question-list">{rows.map((row,i)=>renderFieldRow(row,`${current.id}-${blockIndex}-${i}`,row[0]))}<div className="eco-question"><div className="eco-question-copy"><span className="eco-question-number">2.1</span><label htmlFor="ownership-document-upload">Upload ownership document</label><small>PDF, DOC, DOCX or image file</small></div><div className="eco-answer"><input id="ownership-document-upload" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" onChange={(e)=>{const f=e.target.files?.[0]; if(f) updateAnswer("7-19-ownership-document",f.name);}}/><small>{answers["7-19-ownership-document"] || "No document selected"}</small></div></div></div></section>;
+    }
+    // Additional title fields and repeatable entries requested for infrastructure and pollution sections.
+    if (current.id === "8" && blockIndex === 11) return renderRepeatTable(rows, blockIndex, "8-11-water-infrastructure", { label: "Name of drinking-water supply infrastructure", expected: "Text: Infrastructure name" });
+    if (current.id === "8" && blockIndex === 15) return <section className="eco-form-card"><div className="eco-question-list">{renderExtraTextField("8-15-school-infrastructure", "Name of proposed construction or improvement of schools")}{rows.map((row,i)=>renderFieldRow(row,`${current.id}-${blockIndex}-${i}`,row[0]))}</div></section>;
+    if (current.id === "8" && blockIndex === 18) return renderRepeatTable(rows, blockIndex, "8-18-funding", { label: "Name of the source of funding", expected: "Text: Funding source" });
+    if (current.id === "10" && blockIndex === 9) return renderRepeatTable(rows, blockIndex, "10-9-water-body", { label: "Water Body Name", expected: "Text: Name of water body" });
+    if (current.id === "10" && blockIndex === 12) return renderRepeatTable(rows, blockIndex, "10-12-noise-sources");
+    // Irrigation source: the source name is repeatable while the irrigation availability remains single-select.
+    if (current.id === "7" && blockIndex === 3) {
+      return <section className="eco-form-card"><div className="eco-form-card-heading"><FileText size={17}/><span>Land classification and area</span></div><div className="eco-question-list">{rows.filter((row)=>row[0] !== "8.1").map((row,i)=>renderFieldRow(row,`${current.id}-${blockIndex}-${i}`,row[0]))}{Array.from({length:repeatCount("7-irrigation-sources")},(_,i)=>renderFieldRow([`8.1${i ? `.${i+1}` : ""}`,"Name of irrigation source","Text: Irrigation source name"],`7-irrigation-source-${i}`,"8.1"))}{addMoreButton("7-irrigation-sources","Add Irrigation Source")}</div></section>;
+    }
+    if (current.id === "10" && blockIndex === 24) {
+      return <section className="eco-form-card"><div className="eco-form-card-heading"><FileText size={17}/><span>{block.rows[0][1] || "Data collection questions"}</span></div><div className="eco-question-list">{rows.map((row,i)=>renderFieldRow(row,`${current.id}-${blockIndex}-${i}`,row[0]))}</div></section>;
+    }
+    return <section className="eco-form-card" key={`table-${blockIndex}`}><div className="eco-form-card-heading"><FileText size={17} /><span>{block.rows[0][1] || "Data collection questions"}</span><small>{rows.length} questions</small></div><div className="eco-question-list">{rows.map((row, i) => renderFieldRow(row, `${current.id}-${blockIndex}-${i}`, row[0]))}</div></section>;
   };
 
   return <div className="eco-page">

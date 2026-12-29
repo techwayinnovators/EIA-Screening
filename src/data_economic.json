@@ -165,17 +165,27 @@
           [
             "4",
             "What is the present land-use category?",
-            "Selection: Irrigated, rainfed, barren, residential, commercial, industrial, other"
+            "Multiple selection: Irrigated, rainfed, barren, residential, commercial, industrial, other"
           ],
           [
             "5",
             "What is the ownership status of the land?",
-            "Selection: Private, government, community, leased, disputed, other"
+            "Multiple selection: Private, government, community, leased, disputed, other"
           ],
           [
             "6",
             "Is the land currently used for agricultural purposes?",
             "Yes/No"
+          ],
+          [
+            "6.1",
+            "Area of agricultural land",
+            "Numeric: sq. metres (m²)"
+          ],
+          [
+            "6.2",
+            "What is the percentage of agricultural land?",
+            "Numeric: %"
           ],
           [
             "7",
@@ -186,6 +196,11 @@
             "8",
             "Is irrigation available on the land?",
             "Selection: Canal, well, borewell, river, tank, rainfed, other"
+          ],
+          [
+            "8.1",
+            "Name of irrigation source",
+            "Text: Irrigation source name"
           ],
           [
             "9",
@@ -566,7 +581,7 @@
           [
             "2",
             "What is the type of ownership document available?",
-            "Selection: 7/12 extract, property card, registered sale deed, lease deed, allotment order, other"
+            "Multiple selection: 7/12 extract, property card, registered sale deed, lease deed, allotment order, other"
           ],
           [
             "3",
@@ -2912,7 +2927,7 @@
           [
             "2",
             "What is the baseline water quality of the affected water bodies?",
-            "Numeric: pH, BOD, COD, TDS, DO, heavy metals, etc."
+            "Text: Describe the water pollution or resource degradation cost"
           ],
           [
             "3",
@@ -2984,8 +2999,8 @@
           ],
           [
             "1",
-            "What are the major sources of noise and vibration from the project?",
-            "Text: Machinery, generators, vehicles, drilling, blasting, construction, etc."
+            "What are the sources of noise and vibration from the project?",
+            "Text: Sources of noise and vibration"
           ],
           [
             "2",
@@ -3323,7 +3338,7 @@
           [
             "1",
             "What is the baseline soil fertility status of the affected land?",
-            "Text/Numeric: Soil type, pH, EC, organic carbon, N, P and K"
+            "Text: Describe the economic cost / soil degradation impact"
           ],
           [
             "2",

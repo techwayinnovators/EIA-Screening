@@ -11,7 +11,6 @@ import {
   CheckCircle,
   ArrowRight,
   ArrowLeft,
-  Save,
   ChevronRight,
   ClipboardList,
   Clock,

@@ -25,6 +25,8 @@ type Draft = {
 
 const STORAGE_KEY = "eiaDraftedProjects";
 
+const PDF_PATH = "/Drafted_EIA_Report.pdf";
+
 export default function DraftedEiaProject() {
   const navigate = useNavigate();
 
@@ -45,7 +47,6 @@ export default function DraftedEiaProject() {
   }, []);
 
   const editDraft = (draft: Draft) => {
-    // Restore all saved project information.
     Object.entries(draft.storage).forEach(([key, value]) => {
       localStorage.setItem(key, value);
     });
@@ -79,7 +80,6 @@ export default function DraftedEiaProject() {
       {/* HEADER */}
 
       <header className="draft-header">
-
         <div className="draft-header-inner">
 
           <button
@@ -102,7 +102,6 @@ export default function DraftedEiaProject() {
           </p>
 
         </div>
-
       </header>
 
       {/* MAIN CONTENT */}
@@ -179,6 +178,7 @@ export default function DraftedEiaProject() {
 
                     <td>
                       <div className="draft-project-name">
+
                         <span className="draft-project-icon">
                           <Building2 size={20} />
                         </span>
@@ -187,6 +187,7 @@ export default function DraftedEiaProject() {
                           <strong>{draft.projectName}</strong>
                           <small>EIA Project</small>
                         </div>
+
                       </div>
                     </td>
 
@@ -222,15 +223,16 @@ export default function DraftedEiaProject() {
                           Edit
                         </button>
 
+                        {/* DOWNLOAD EIA REPORT PDF */}
+
                         <a
-                          title="Download PDF"
-                          className="draft-action download disabled"
-                          href="#"
-                          onClick={(event) => event.preventDefault()}
-                          aria-disabled="true"
+                          title="Download EIA Report PDF"
+                          className="draft-action download"
+                          href={PDF_PATH}
+                          download="Drafted_EIA_Report.pdf"
                         >
                           <Download size={17} />
-                          PDF Pending
+                          Download PDF
                         </a>
 
                         <button

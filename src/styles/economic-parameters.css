@@ -1,0 +1,68 @@
+/* Economic Parameters — aligned with the Environmental Parameters visual system */
+.eco-page{min-height:100vh;background:#f5f8f6;color:#20352b;padding:26px clamp(16px,3vw,42px) 48px;font-family:'DM Sans',sans-serif}
+.eco-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;background:#fff;border:1px solid #e2ebe5;border-radius:18px;padding:25px 30px;margin-bottom:22px}
+.eco-back{display:inline-flex;align-items:center;gap:7px;color:#176347;font-size:12px;font-weight:700;margin-bottom:16px;text-decoration:none}
+.eco-eyebrow{display:block;color:#398064;font-size:10px;font-weight:800;letter-spacing:1.5px;margin-bottom:6px}
+.eco-header h1{font:800 29px Manrope,sans-serif;letter-spacing:-.7px;margin:8px 0 5px;color:#20352b}
+.eco-header p,.eco-section-heading p{color:#728078;font-size:13px;line-height:1.6;margin:0}
+.eco-header-badge{display:flex;align-items:center;gap:8px;background:#eaf5ed;color:#176347;border:1px solid #d8e9dc;border-radius:30px;padding:9px 13px;font-size:11px;font-weight:750;white-space:nowrap}
+.eco-layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;max-width:1600px;margin:0 auto;align-items:start}
+.eco-sidebar,.eco-main{background:#fff;border:1px solid #e2ebe5;border-radius:17px;min-width:0}
+.eco-sidebar{padding:17px;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto}
+.eco-sidebar-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;padding:4px 5px 15px;border-bottom:1px solid #edf1ee;color:#285c45}
+.eco-sidebar nav{display:grid;gap:5px;margin-top:12px}
+.eco-nav{width:100%;display:grid;grid-template-columns:18px 22px minmax(0,1fr) 16px;align-items:center;gap:8px;text-align:left;border:0;background:transparent;border-radius:9px;padding:10px 8px;color:#5b6e63;cursor:pointer;font:600 11px 'DM Sans',sans-serif;line-height:1.4}
+.eco-nav:hover{background:#f3f8f4;color:#245d42}.eco-nav.active{background:#eaf5ed;color:#155c40;font-weight:800}
+.eco-nav-index{font-size:9px;color:#9aa99f;font-weight:800}.eco-nav.active .eco-nav-index{color:#398064}.eco-nav-arrow{margin-left:auto;color:#398064}
+.eco-sidebar-foot{border-top:1px solid #edf1ee;margin-top:13px;padding:14px 5px 2px;color:#8a9890;font-size:10px}
+.eco-main{padding:27px}
+.eco-section-heading{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid #edf1ee}
+.eco-heading-icon{width:48px;height:48px;display:grid;place-items:center;background:#eaf5ed;color:#176347;border-radius:13px;flex-shrink:0}
+.eco-section-heading h2{font:800 22px Manrope,sans-serif;color:#264a37;margin:4px 0}
+.eco-note-card{background:#f1f7f2;border:1px solid #dcebe0;border-left:4px solid #438c65;border-radius:12px;padding:15px 17px;margin-bottom:17px;color:#315a43}
+.eco-note-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.eco-note-head>div{display:grid;gap:4px}
+.eco-note-kicker{font-size:9px;letter-spacing:1px;font-weight:800;color:#54836a}.eco-note-head strong{font-size:13px;color:#285c45}
+.eco-note-head button{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfe1d4;background:#fff;color:#176347;border-radius:8px;padding:7px 10px;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.eco-note-head button:hover{background:#e8f3eb;border-color:#9fc9ad}
+.eco-note-card p{margin:12px 0 2px;color:#4d6658;font-size:12px;line-height:1.75;white-space:pre-line}
+.eco-note-content{margin-top:13px;display:grid;gap:8px}.eco-note-content p{margin:0;color:#405c4a;font-size:12px;line-height:1.7;white-space:normal}
+.eco-note-line{display:grid;gap:3px;margin-top:5px;padding-bottom:4px}.eco-note-line>strong{display:block;color:#205d42;font-size:12px;font-weight:850;line-height:1.5}.eco-note-line p{color:#4d6658}
+.eco-formula-line{padding:8px 11px;border-left:3px solid #5b9b73;border-radius:0 7px 7px 0;background:#eaf5ed;color:#28583e!important;font-weight:650}
+.eco-description{margin:15px 0;color:#526b5b;font-size:13px;line-height:1.65;font-weight:600}
+.eco-numbered-heading{display:flex;align-items:flex-start;gap:10px;color:#285c45;font-family:Manrope,sans-serif;line-height:1.45}
+.eco-numbered-heading .eco-heading-number{flex:0 0 auto;color:#398064;font-weight:850}
+.eco-depth-1{font-size:19px;font-weight:850;margin:24px 0 13px;padding:0 0 10px;border-bottom:2px solid #e3eee6}
+.eco-depth-2{font-size:15px;font-weight:800;margin:19px 0 10px;padding:0 0 8px;border-bottom:1px solid #e8efe9}
+.eco-depth-3{font-size:13px;font-weight:750;margin:15px 0 8px;color:#3d7052}
+.eco-form-card,.eco-template-card{background:#fff;border:1px solid #e5ece7;border-radius:13px;margin:0 0 18px;overflow:hidden}
+.eco-form-card-heading{display:flex;align-items:center;gap:9px;padding:14px 17px;background:#f4f8f4;border-bottom:1px solid #e7eee8;color:#285c45;font-weight:800;font-size:12px}
+.eco-form-card-heading small{margin-left:auto;color:#829188;font-size:10px;font-weight:600}
+.eco-question-list{padding:4px 17px}.eco-question{display:grid;grid-template-columns:minmax(230px,1fr) minmax(220px,.9fr);gap:20px;padding:14px 0;border-bottom:1px solid #edf1ee;align-items:center}.eco-question:last-child{border-bottom:0}
+.eco-question-copy{display:grid;grid-template-columns:27px 1fr;column-gap:8px;align-items:start}
+.eco-question-number{grid-row:span 2;width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:#edf6ef;color:#398064;font-size:10px;font-weight:800}
+.eco-question-copy label{font-size:12px;line-height:1.5;font-weight:700;color:#385544}.eco-question-copy small{grid-column:2;color:#839188;font-size:10px;line-height:1.45;margin-top:4px}
+.eco-answer input:not([type=radio]):not([type=checkbox]),.eco-answer select,.eco-answer textarea{width:100%;box-sizing:border-box;border:1px solid #dce7df;border-radius:8px;padding:10px 11px;background:#fff;color:#263b2e;font:12px 'DM Sans',sans-serif;outline:none}
+.eco-answer input:focus,.eco-answer select:focus,.eco-answer textarea:focus{border-color:#5c9b76;box-shadow:0 0 0 3px #eaf5ed}.eco-answer textarea{resize:vertical;min-height:74px}
+.eco-radio-group,.eco-check-grid{display:flex;flex-wrap:wrap;gap:10px}.eco-radio-group label,.eco-check-grid label{display:inline-flex;align-items:center;gap:6px;color:#4d6658;font-size:11px}
+.eco-table-wrap{overflow-x:auto;background:#fff;border:1px solid #e2ebe5;border-radius:10px;margin:12px 0 18px}
+.eco-reference-table{border-collapse:collapse;width:100%;font-size:12px}.eco-reference-table th{background:#edf6ef;color:#285c45;text-align:left;padding:11px;border-bottom:1px solid #dcebe0}.eco-reference-table td{padding:10px 11px;border-bottom:1px solid #edf1ee;color:#526b5b;vertical-align:top}
+.eco-template-card{padding:0}.eco-template-head{display:flex;justify-content:space-between;gap:15px;padding:17px;background:#f4f8f4;border-bottom:1px solid #e7eee8}
+.eco-template-head h3{display:flex;align-items:center;gap:8px;margin:0 0 5px;color:#285c45;font:800 14px Manrope,sans-serif}.eco-template-head p{margin:0;color:#74857a;font-size:11px;line-height:1.6;max-width:700px}
+.eco-template-head>span{align-self:flex-start;background:#eaf5ed;color:#398064;padding:6px 9px;border-radius:20px;font-size:10px;white-space:nowrap}
+.eco-upload-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid #edf1ee}.eco-upload-row:last-child{border-bottom:0}
+.eco-template-name{display:grid;gap:4px;flex:1;min-width:180px}.eco-template-name strong{font-size:12px;color:#385544}.eco-template-name small{font-size:10px;color:#8a968e}
+.eco-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:7px;padding:9px 11px;text-decoration:none;font:700 10px 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;border:1px solid transparent}
+.eco-button-light{background:#f2f7f3;border-color:#e2ece4;color:#376d50}.eco-button-primary{background:#176347;border-color:#176347;color:#fff}.eco-button-primary:hover{background:#104d36}.eco-button-outline{background:#fff;border-color:#dce7df;color:#4e6b59}.eco-button:disabled{opacity:.42;cursor:not-allowed}.eco-uploaded{display:flex;align-items:center;gap:5px;width:100%;padding-left:3px;color:#238052;font-size:10px}
+.eco-workflow-actions{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:25px 0 5px;padding:16px 0;border-top:1px solid #e5eee7}.eco-workflow-actions button{display:inline-flex;align-items:center;gap:7px}.eco-workflow-actions button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:1200px){.eco-layout{grid-template-columns:255px minmax(0,1fr)}.eco-question{grid-template-columns:minmax(180px,1fr) minmax(180px,.9fr)}}
+@media(max-width:820px){.eco-page{padding:12px}.eco-header{padding:20px;align-items:flex-start;flex-direction:column}.eco-header h1{font-size:24px}.eco-layout{grid-template-columns:1fr}.eco-sidebar{position:static;max-height:none}.eco-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.eco-main{padding:17px}.eco-section-heading h2{font-size:18px}.eco-question{grid-template-columns:1fr;gap:10px}.eco-template-head{display:block}.eco-template-head>span{display:inline-block;margin-top:10px}}
+@media(max-width:480px){.eco-sidebar nav{grid-template-columns:1fr}.eco-question-list{padding:4px 12px}.eco-upload-row{align-items:stretch}.eco-template-name{flex-basis:100%}.eco-button{flex:1}.eco-note-card{padding:13px}.eco-section-heading{align-items:flex-start}.eco-workflow-actions{flex-wrap:wrap}.eco-workflow-actions button{flex:1;justify-content:center}.eco-depth-1{font-size:17px}.eco-depth-2{font-size:14px}}
+
+/* Repaired ODF status dropdown */
+.social-odf-card .social-odf-select{display:block;width:100%;min-height:44px;box-sizing:border-box;padding:10px 42px 10px 13px;border:1px solid #cbded0;border-radius:9px;background-color:#fff;color:#254b36;font:600 13px 'DM Sans',sans-serif;line-height:1.4;appearance:auto;cursor:pointer;outline:none}
+.social-odf-card .social-odf-select:focus{border-color:#438c65;box-shadow:0 0 0 3px #eaf5ed}
+.social-odf-card .eco-answer{min-width:0;width:100%}
+.social-odf-card .eco-question{grid-template-columns:minmax(180px,1fr) minmax(220px,1fr)}
+@media(max-width:820px){.social-odf-card .eco-question{grid-template-columns:1fr}}
+
+.eco-add-more-wrap{display:flex;justify-content:flex-end;margin:-6px 0 20px}.eco-repeat-card{border-color:#d8e8dc}.eco-custom-group-title{margin:18px 0 9px;color:#285c45;font-size:14px;font-weight:800}.eco-repeat-card+.eco-repeat-card{margin-top:12px}

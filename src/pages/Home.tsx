@@ -151,14 +151,10 @@ import {
               ABOUT THE PORTAL
             </span>
   
-            <h2>Making Environmental Screening Simpler</h2>
+            <h2>Making Environmental Impact Assessment Simple</h2>
   
             <p>
-              This portal is designed to provide an initial
-              screening of industrial projects based on
-              predefined environmental assessment criteria.
-              It aims to make project screening more accessible
-              and organized.
+              This portal is designed by Mr. Nilesh Shejwal and Dr. Satish Patil, Dr. Babasaheb Ambedkar Marathwada University, Chhatrapati Sambhajinagar. The Portal is a centralized digital platform designed to collect, store, manage, process, and analyse environmental, social, and economic data required for Environmental Impact Assessment studies. It aims to streamline EIA data management, facilitate systematic impact assessment, and support informed decision-making for sustainable project development.
             </p>
           </div>
   

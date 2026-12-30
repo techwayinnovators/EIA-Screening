@@ -1,0 +1,218 @@
+[
+  {
+    "id": "1",
+    "title": "Population and Demographic Characteristics",
+    "sourceHeading": "1.3.1 Population and Demographic Characteristics",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Recommendation: Use two datasets. Secondary data: Official Census, District Census Handbook, District Statistical Handbook and government records. Primary data: household-wise and village-wise information collected by the EIA survey team.\n\nMethodological clarification: Population and demographic characteristics do not generally require three-month or seasonal monitoring like ambient air quality. Census information follows official statistical releases; primary household surveys are conducted during the EIA baseline study. Follow the approved ToR, Environmental Clearance conditions and EMP for project-specific follow-up.\n\nStudy area and data sources: The study area is often a 10 km radius around the site, divided into core and buffer zones, subject to the project ToR. Use Census of India village-level data, NFHS and district statistical handbooks, supplemented by household surveys and focus group discussions.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "2",
+    "title": "Household Characteristics",
+    "sourceHeading": "1.3.2 Household Characteristics",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Sampling tip: Cover all directly affected households where possible. For surrounding villages, use stratified random sampling across distance zones, occupations and social groups. Record the sample size and method. Obtain informed consent and protect personal information.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "3",
+    "title": "Literacy and Educational Status",
+    "sourceHeading": "1.3.3 Literacy and Educational Status",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Recommendation: Assess potential project impacts on educational facilities and opportunities, and identify measures to improve access and minimise adverse effects during construction and operation.\n\nData sources: Census of India, UDISE+ school data, NFHS, district statistical handbooks and household survey.\n\nProject linkage: Check whether noise, dust, traffic, unsafe access or relocation may affect schools, and whether incoming workers may strain school capacity. Findings can guide local hiring, skill training and CSR measures.\n\nFormula: Literacy Rate (%) = Literate population aged 7+ ÷ Total population aged 7+ × 100.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "4",
+    "title": "Occupational Distribution",
+    "sourceHeading": "1.3.4 Occupational Distribution",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Important: The 3-to-less-than-6-month and less-than-3-month breakdowns are additional survey fields. Do not present them as separate official Census headline categories unless the relevant Census table supports them.\n\nFormulas:\nWork participation rate (%) = (Main + marginal workers) ÷ Total population × 100\nCategory share (%) = Workers in that category ÷ Total workers × 100.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "5",
+    "title": "Community Health",
+    "sourceHeading": "1.3.5 Community Health",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Methodological point: A 14-day recall period may be used for acute symptoms and a 12-month recall period for selected diagnosed or chronic conditions. These are suggested survey-design choices, not universal regulatory requirements. For seasonal diseases, supplement the household survey with historical monthly health records and seasonal validation where available.\n\nData sources: PHC and CHC records (ideally 3–5 years), NFHS, HMIS, IDSP/IHIP disease surveillance, district health office and household survey. Use anonymous records; this workbook is not a clinical diagnostic record.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "title": "Drinking Water Assessment",
+    "sourceHeading": "1.3.6 Drinking Water Assessment",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Reference: The 55 litres per capita per day (LPCD) benchmark is a rural Jal Jeevan Mission service-level reference; do not treat it as a universal standard for all urban and rural projects.\n\nSampling: Collect surface-water and groundwater samples from core and buffer zones, upstream/downstream or up-gradient/down-gradient. Use an accredited laboratory and follow the season and frequency specified in the ToR.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "title": "Sanitation and Hygiene",
+    "sourceHeading": "1.3.7 Sanitation and Hygiene",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Important ODF Plus assessment:\nThe workbook keeps two records separately:\nOfficial status: ODF Plus category verified from government records.\nField status: Actual toilet usage, solid waste management, liquid waste management and village cleanliness.\n\nData sources: Household survey, field observation, Gram Panchayat records, SBM(G) data and NFHS.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "title": "Housing Condition",
+    "sourceHeading": "1.3.8 Housing Condition",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Recommendation: Assess housing typology, structural condition, construction materials, household space, ownership and access to basic amenities. Identify structures vulnerable to acquisition, displacement, dust, noise, vibration, blasting or flooding. Maintain pre-project photographs, GPS records and structural condition records, and monitor damage complaints and additional housing demand.\n\nData sources: Census Houselisting and Housing tables, Gram Panchayat records, household survey and field observation.\n\nFormula: Share of house type (%) = Houses of that type ÷ Total surveyed houses × 100.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "title": "Public Infrastructure",
+    "sourceHeading": "1.3.9 Public Infrastructure",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Assess the availability, accessibility, physical condition, capacity and operational status of education, healthcare, water, sanitation, transport, energy, financial and community infrastructure. Identify facilities likely to be acquired, damaged, relocated or subjected to additional demand. Plan augmentation, restoration and mitigation, with monitoring of service capacity and accessibility.\n\nData sources: District Census Handbook Village Directory, Gram Panchayat records and field visits. Verify older Census information against current field conditions.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Vulnerable Population Groups",
+    "sourceHeading": "1.3.10 Vulnerable Population Groups",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Where land acquisition or forest diversion is involved, check applicability of the RFCTLARR Act, 2013, Forest Rights Act, 2006 and PESA in Scheduled Areas.\n\nMethods: Household survey, separate focus groups with women and tribal communities, and key-informant interviews. Protect individual identities and sensitive information.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Scheduled Castes and Scheduled Tribes",
+    "sourceHeading": "1.3.11 Scheduled Castes and Scheduled Tribes",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Data sources: Census Primary Census Abstract, District Census Handbook, tribal and social welfare departments, Gram Panchayat records and household surveys.\n\nFormulas:\nSC (%) = SC population ÷ Total population × 100\nST (%) = ST population ÷ Total population × 100.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "title": "Indigenous and Traditional Communities Status (if applicable)",
+    "sourceHeading": "1.3.12 Indigenous and Traditional Communities Status (if applicable)",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Methods: Participatory resource mapping, focus groups, key-informant interviews and household surveys. Obtain community permission and do not publish sensitive sacred-site locations without agreement.\n\nStudy duration: Traditional livelihoods and resource dependence are seasonal. Consider a 12-month seasonal calendar or repeated visits covering relevant seasons, including forest produce collection, grazing, fishing, festivals and migration.\n\nLegal and consultation checks: Verify applicable PESA Gram Sabha processes, Forest Rights Act claims and RFCTLARR safeguards. Assess IFC Performance Standard 7 only where relevant to the project and its financing; FPIC is not a blanket statutory requirement for every Indian EIA.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Cultural and Archaeological Heritage",
+    "sourceHeading": "1.3.13 Cultural and Archaeological Heritage",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Legal check: Under the Ancient Monuments and Archaeological Sites and Remains Act, 1958 (as amended), protected monuments of national importance have a prohibited area of 100 m and a further regulated area of 200 m, subject to applicable permissions and current rules. Check state-protected sites and project-specific restrictions.\n\nData sources: Archaeological Survey of India, National Monuments Authority, State Archaeology Department, district gazetteers, field surveys and local consultation.\n\nMitigation: Avoid sites where possible, establish applicable buffers, control vibration and implement a chance-find procedure: stop work, secure the area and inform the authorities.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "title": "Religious and Community Places",
+    "sourceHeading": "1.3.14 Religious and Community Places",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Study-duration note: A single field visit may identify places but may not represent actual use. Validate festival attendance, fairs, processions and seasonal gathering patterns during relevant periods. Use a 12-month event calendar where seasonal variation is important.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "15",
+    "title": "Land Acquisition and Displacement",
+    "sourceHeading": "1.3.15 Land Acquisition and Displacement",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Legal check (RFCTLARR Act, 2013): An affected family may include people whose livelihood is directly or indirectly affected, not only property owners. Verify applicable consent thresholds, Social Impact Assessment requirements, exemptions and state rules for the specific project and acquisition route.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "16",
+    "title": "Resettlement and Rehabilitation",
+    "sourceHeading": "1.3.16 Resettlement and Rehabilitation",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Legal reference: The Second Schedule of the RFCTLARR Act sets out family entitlements and the Third Schedule lists amenities required at resettlement areas. Verify applicable state rules and any project/company commitments that provide higher benefits.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "17",
+    "title": "Livelihood Dependency on Natural Resources",
+    "sourceHeading": "1.3.17 Livelihood Dependency on Natural Resources",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Methods: Household survey, participatory resource mapping, seasonal calendars and focus group discussions. Cover more than one season where possible.\n\nFormula: Income dependency (%) = Income from natural resources ÷ Total household income × 100.",
+        "tables": []
+      }
+    ]
+  },
+  {
+    "id": "18",
+    "title": "Gender-related Impact",
+    "sourceHeading": "1.3.18 Gender-related Impact",
+    "blocks": [
+      {
+        "type": "note",
+        "text": "Note: Anaemia, maternal health and violence-related information require particular care. Use coded records and restricted access. Do not diagnose clinical conditions through ordinary household surveys or include sensitive incident details in publicly circulated EIA datasets.\n\nFormula: Female work participation rate (%) = Female workers ÷ Total female population × 100.",
+        "tables": []
+      }
+    ]
+  }
+]

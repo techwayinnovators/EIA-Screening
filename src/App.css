@@ -1341,3 +1341,53 @@
     flex-direction: column;
   }
 }
+
+
+/* New EIA Project: keep the main section navigation visible for every module */
+.eia-layout { grid-template-columns: 265px minmax(0, 1fr); }
+.eia-layout.industrial-mode { grid-template-columns: 265px minmax(0, 1fr); width: 100%; }
+.eia-layout.industrial-mode .eia-content { width: 100%; max-width: 100%; }
+.social-workspace { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.7fr); gap: 22px; }
+.social-section-list { display: flex; flex-direction: column; gap: 7px; }
+.social-section { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:12px 13px; border:1px solid #e5ece7; border-radius:9px; background:#fff; color:#53665b; text-align:left; font:600 12px "DM Sans",sans-serif; cursor:pointer; }
+.social-section.active,.social-section:hover { background:#eaf4ed; border-color:#cfe2d4; color:#145c43; }
+.social-editor { min-width:0; }
+.social-editor h3,.eia-form-card h3 { color:#174f3b; margin:0 0 8px; }
+.social-editor p,.eia-form-card > p { color:#6c7b72; font-size:13px; line-height:1.6; }
+.social-editor label { display:block; margin:18px 0 8px; color:#34483c; font-size:12px; font-weight:700; }
+.social-editor textarea { width:100%; box-sizing:border-box; padding:13px; border:1px solid #dce7df; border-radius:9px; resize:vertical; font:13px "DM Sans",sans-serif; color:#26372d; }
+.eia-action-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.eia-primary-button,.eia-secondary-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:8px; font:700 12px "DM Sans",sans-serif; cursor:pointer; }
+.eia-primary-button { color:#fff; background:#176044; border:1px solid #176044; }
+.eia-secondary-button { color:#176044; background:#f4f8f5; border:1px solid #d8e7dc; }
+.eia-document-list,.eia-review-list { display:flex; flex-direction:column; gap:10px; margin:18px 0; }
+.eia-document-row,.eia-review-row { display:grid; grid-template-columns:minmax(180px,1fr) minmax(180px,1fr); gap:12px; align-items:center; padding:13px; border:1px solid #e5ece7; border-radius:9px; color:#405348; font-size:12px; }
+.eia-document-row input { max-width:100%; font-size:11px; }
+.eia-document-row small { grid-column:2; color:#738278; }
+.eia-review-row { grid-template-columns:1fr auto; }
+.eia-review-note { padding:12px; background:#f4f8f5; border-radius:8px; }
+@media(max-width:900px){ .eia-layout,.eia-layout.industrial-mode{grid-template-columns:1fr;} .social-workspace{grid-template-columns:1fr;} .eia-sidebar{position:static;} .eia-sidebar-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:560px){ .eia-sidebar-list{grid-template-columns:1fr;} .eia-document-row{grid-template-columns:1fr;} .eia-document-row small{grid-column:1;} .eia-review-row{grid-template-columns:1fr;} }
+
+
+/* Assessment template ZIP downloads and final project submission */
+.eia-template-panel { margin: 0 0 22px; padding: 20px; border: 1px solid #dce9df; border-radius: 14px; background: linear-gradient(135deg,#f5faf6 0%,#ffffff 78%); }
+.eia-template-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; color:#176044; }
+.eia-template-panel-heading h3 { margin:5px 0 4px; color:#174f3b; font-size:18px; }
+.eia-template-panel-heading p { margin:0; color:#6c7b72; font-size:12px; line-height:1.55; }
+.eia-template-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.eia-template-card { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:15px; border:1px solid #e1ebe4; border-radius:10px; background:#fff; }
+.eia-template-card h4 { margin:0 0 7px; color:#24563f; font-size:13px; line-height:1.45; }
+.eia-template-card p { flex:1; margin:0 0 13px; color:#6b7a70; font-size:11px; line-height:1.55; }
+.eia-template-download { text-decoration:none; }
+.eia-template-unavailable { display:inline-flex; padding:8px 10px; border-radius:7px; background:#f4f6f4; color:#68756c; font-size:11px; font-weight:700; }
+.eia-dpr-upload-panel { margin-top: 18px; }
+.eia-dpr-upload-content { display:flex; align-items:center; flex-wrap:wrap; gap:14px; margin-top:16px; padding:16px; border:1px dashed #cbded0; border-radius:10px; background:#fff; }
+.eia-dpr-upload-content > p:first-child { flex:1 1 280px; margin:0; color:#617267; font-size:12px; line-height:1.6; }
+.eia-dpr-upload-content .eia-template-unavailable { flex-basis:100%; width:fit-content; }
+.eia-final-submit-panel { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-top:22px; padding:18px; border:1px solid #d6e7db; border-radius:11px; background:#f5faf6; }
+.eia-final-submit-panel h3 { margin:0 0 5px; color:#174f3b; }
+.eia-final-submit-panel p { margin:0; color:#6c7b72; font-size:12px; }
+.eia-submit-success { display:block; margin-top:8px; color:#176044; font-weight:700; }
+@media(max-width:650px){ .eia-template-grid{grid-template-columns:1fr;} .eia-final-submit-panel{align-items:stretch;flex-direction:column;} .eia-final-submit-panel .eia-primary-button{width:100%;} }
+

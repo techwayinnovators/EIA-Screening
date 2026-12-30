@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import {
   ArrowLeft, CloudSun, Wind, Droplets, Mountain, Volume2, Layers3, Trees,
   Waves, Recycle, Truck, Thermometer, Upload, Download, FileSpreadsheet,
-  Map, CheckCircle2, Info, Leaf, FileText, MapPinned,
+  Map, CheckCircle2, Info, Leaf, FileText, MapPinned, Eye,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import "../styles/environmental-parameters.css";
@@ -12,9 +12,9 @@ type TextItem = { id: string; title: string; placeholder?: string };
 type MapItem = { id: string; title: string; description?: string };
 type ContentGroup = { title: string; notes?: string[]; textFields?: TextItem[]; maps?: MapItem[] };
 type Section = {
-  id: string; title: string; description: string; icon: typeof CloudSun;
+  id: string; title: string; description: string; icon: typeof CloudSun; parameters?: string[];
   notes?: string[]; excel?: UploadItem[]; textFields?: TextItem[]; maps?: MapItem[];
-  extraText?: TextItem[]; groups?: ContentGroup[];
+  groups?: ContentGroup[];
 };
 
 const sections: Section[] = [
@@ -26,28 +26,25 @@ const sections: Section[] = [
       'Standard radius: 10 km. Multiple EIA reports clearly state that the study area is a 10 km radius around the project site.',
     ],
     excel: [
-      { id: "temperature", title: "Temperature", unit: "°C", template: "temperature-template.xlsx" },
-      { id: "relative-humidity", title: "Relative Humidity", unit: "%", template: "relative-humidity-template.xlsx" },
-      { id: "wind-speed", title: "Wind Speed", unit: "m/s", template: "wind-speed-template.xlsx" },
-      { id: "wind-direction", title: "Wind Direction", unit: "degrees", template: "wind-direction-template.xlsx" },
-      { id: "rainfall", title: "Rainfall", unit: "mm", template: "rainfall-template.xlsx" },
-      { id: "atmospheric-pressure", title: "Atmospheric Pressure", unit: "hPa", template: "atmospheric-pressure-template.xlsx" },
-      { id: "solar-radiation", title: "Solar Radiation", unit: "W/m²", template: "solar-radiation-template.xlsx" },
+      { id: "temperature", title: "Temperature", unit: "°C", template: "environmental/meteorology-temperature.xlsx" },
+      { id: "relative-humidity", title: "Relative Humidity", unit: "%", template: "environmental/meteorology-relative-humidity.xlsx" },
+      { id: "wind-speed", title: "Wind Speed", unit: "m/s", template: "environmental/meteorology-wind-speed.xlsx" },
+      { id: "wind-direction", title: "Wind Direction", unit: "Degrees (°) / Cardinal direction", template: "environmental/meteorology-wind-direction.xlsx" },
+      { id: "rainfall", title: "Rainfall", unit: "mm", template: "environmental/meteorology-rainfall.xlsx" },
+      { id: "atmospheric-pressure", title: "Atmospheric Pressure", unit: "hPa", template: "environmental/meteorology-atmospheric-pressure.xlsx" },
+      { id: "solar-radiation", title: "Solar Radiation", unit: "W/m²", template: "environmental/meteorology-solar-radiation.xlsx" },
     ],
-    extraText: [{ id: "meteorology-remarks", title: "Additional monitoring details / remarks", placeholder: "Enter monitoring station locations, instrument details, observations or other relevant notes..." }],
-    maps: [{ id: "meteorology-study-area", title: "Project boundary / 10 km study-area map", description: "Attach the project boundary or study-area map." }],
   },
   {
     id: "air", title: "Ambient Air Quality", description: "Ambient air pollutant monitoring and laboratory results.", icon: Wind,
+    parameters: ["PM₁₀", "PM₂.₅", "SO₂", "NO₂", "CO₂", "Ozone", "Ammonia", "Lead", "Benzo(a)pyrene", "Arsenic", "Nickel"],
     notes: [
       'Baseline duration: One season (excluding monsoon) is the most common requirement. A "season" refers to summer (March-May), post-monsoon (October-December), or winter (December-February). Some project TORs explicitly state "one complete season except monsoon".',
       'Monitoring frequency: Twice per week, 24 hours continuous, lasting for the entire season (typically 12 weeks, yielding approximately 24 observations per location). Some TORs require submission of raw data for all stations over 12 weeks, including minimum, maximum, average, and 98th percentile values.',
       'Standard radius: 10 km is the most commonly cited study radius.',
       'Number of locations: Typically, minimum 5-8 locations. Some TORs require "minimum 6 locations", "8 locations", or "minimum 5 locations". Location selection must consider predominant wind direction, population zones, and sensitive receptors (including protected forests).',
     ],
-    excel: [{ id: "ambient-air-quality", title: "Ambient Air Quality Monitoring Data", template: "ambient-air-quality-template.xlsx", description: "Include station-wise raw data and minimum, maximum, average and 98th percentile values." }],
-    extraText: [{ id: "air-stations", title: "Monitoring stations / laboratory details", placeholder: "Enter station IDs, locations, coordinates, sampling dates, laboratory details and observations..." }],
-    maps: [{ id: "air-monitoring-map", title: "Air quality monitoring locations map", description: "Attach KML/KMZ or shapefile showing monitoring stations." }],
+    excel: [{ id: "ambient-air-quality", title: "Ambient Air Quality Monitoring Data", template: "environmental/ambient-air-quality.xlsx", description: "Include station-wise raw data and minimum, maximum, average and 98th percentile values." }],
   },
   {
     id: "water", title: "Water Environment", description: "Surface water, groundwater and water quality characteristics.", icon: Droplets,
@@ -57,15 +54,13 @@ const sections: Section[] = [
       'Baseline Duration: One Season (3 months), Avoiding monsoon; River valley projects may require three Seasons.',
     ],
     excel: [
-      { id: "water-physical", title: "Physical Parameters", template: "water-physical-template.xlsx" },
-      { id: "water-chemical", title: "Chemical Parameters", template: "water-chemical-template.xlsx" },
-      { id: "water-nutrients", title: "Nutrients", template: "water-nutrients-template.xlsx" },
-      { id: "water-heavy-metals", title: "Heavy Metals", template: "water-heavy-metals-template.xlsx" },
-      { id: "water-microbiological", title: "Microbiological Parameters", template: "water-microbiological-template.xlsx" },
-      { id: "water-characteristics", title: "Groundwater and Surface-water Characteristics", template: "water-characteristics-template.xlsx" },
+      { id: "water-physical", title: "Physical Parameters", template: "environmental/water-environment.xlsx" },
+      { id: "water-chemical", title: "Chemical Parameters", template: "environmental/water-environment.xlsx" },
+      { id: "water-nutrients", title: "Nutrients", template: "environmental/water-environment.xlsx" },
+      { id: "water-heavy-metals", title: "Heavy Metals", template: "environmental/water-environment.xlsx" },
+      { id: "water-microbiological", title: "Microbiological Parameters", template: "environmental/water-environment.xlsx" },
+      { id: "water-characteristics", title: "Groundwater and Surface-water Characteristics", template: "environmental/water-environment.xlsx" },
     ],
-    extraText: [{ id: "water-details", title: "Sampling locations / water source details", placeholder: "Enter groundwater and surface-water source details, sampling locations, coordinates and observations..." }],
-    maps: [{ id: "water-sampling-map", title: "Water sampling locations map", description: "Attach KML/KMZ or shapefile for groundwater and surface-water sampling points." }],
   },
   {
     id: "soil", title: "Soil Environment", description: "Soil sampling, physical and chemical characteristics.", icon: Mountain,
@@ -75,9 +70,7 @@ const sections: Section[] = [
       'Baseline duration: once during the study period, typically selecting one season avoiding the monsoon (summer/post-monsoon/winter). Unlike air quality (which requires twice-weekly monitoring), soil quality baseline data generally only requires one sampling campaign.',
       'Construction/operation phase monitoring: According to the EMP (Environmental Management Plan), soil monitoring frequency is typically once every six months or twice per year (pre-monsoon and post-monsoon). Some highway projects require once per season (excluding monsoon) for 3 years during construction phase.',
     ],
-    excel: [{ id: "soil-data", title: "Soil Environment Monitoring Data", template: "soil-environment-template.xlsx", description: "Record sampling point, depth, physical and chemical test results." }],
-    extraText: [{ id: "soil-details", title: "Soil sampling and laboratory details", placeholder: "Enter sampling point IDs, depths, soil types, coordinates and laboratory observations..." }],
-    maps: [{ id: "soil-sampling-map", title: "Soil sampling locations map", description: "Attach KML/KMZ or shapefile showing soil sampling points." }],
+    excel: [{ id: "soil-data", title: "Soil Environment Monitoring Data", template: "environmental/soil-environment.xlsx", description: "Record sampling point, depth, physical and chemical test results." }],
   },
   {
     id: "noise", title: "Noise and Vibration", description: "Ambient noise levels and vibration monitoring.", icon: Volume2,
@@ -87,12 +80,11 @@ const sections: Section[] = [
       'Study radius: 10 km is the standard study area radius. Noise monitoring locations are distributed within this radius, but the actual number of points is determined by project type and TOR.',
       'Baseline duration: one season (3 months, avoiding the monsoon). Multiple EIA documents explicitly state that primary data collection is conducted for "one season except rainy season". Some project TORs only require one month of baseline monitoring (avoiding the monsoon).',
     ],
-    excel: [{ id: "noise-data", title: "Noise and Vibration Monitoring Data", template: "noise-vibration-template.xlsx" }],
-    extraText: [{ id: "noise-details", title: "Monitoring locations / equipment / observations", placeholder: "Enter monitoring locations, day/night readings, equipment details and vibration observations..." }],
-    maps: [{ id: "noise-map", title: "Noise and vibration monitoring locations map", description: "Attach KML/KMZ or shapefile showing monitoring locations and sensitive receptors." }],
+    excel: [{ id: "noise-data", title: "Noise and Vibration Monitoring Data", template: "environmental/noise-vibration.xlsx" }],
   },
   {
     id: "geology", title: "Geology and Hydrogeology", description: "Geological setting, aquifers and groundwater conditions.", icon: Layers3,
+    excel: [{ id: "geology-data", title: "Geology and Hydrogeology Data Collection", template: "environmental/geology-hydrogeology.xlsx", description: "Record regional geology, engineering geology, mineral resources, aquifer characteristics and groundwater levels." }],
     groups: [
       {
         title: "1. Regional and Site Geology",
@@ -159,37 +151,31 @@ const sections: Section[] = [
   },
   {
     id: "land", title: "Land Use and Land Cover", description: "Land use classification and spatial distribution.", icon: Map,
+    excel: [{ id: "lulc-data", title: "Land Use and Land Cover Data Collection", template: "environmental/land-use-land-cover.xlsx", description: "Record classification, project-site land use, spatial statistics and sensitive areas." }],
     groups: [
       {
-        title: "Note: Standard Study Radius",
+        title: "Standard Study Radius and Classification",
         notes: [
+          "Note: Standard Study Radius",
           "10 km radius: baseline LULC study for most projects.",
           "25 km radius: when the project is located near ecologically sensitive areas.",
           "2 km radius: some township projects only require land environment description within 2 km.",
+          "1. Land Use/Land Cover Classification (based on NRSC classification system)",
+          "Classification is typically conducted at Level I/II, with core categories.",
         ],
       },
       {
-        title: "Core Parameters to Study",
-        notes: ["Land Use/Land Cover Classification is based on the NRSC classification system. Classification is typically conducted at Level I/II."],
-      },
-      {
-        title: "1. Land Use/Land Cover Classification",
-        maps: [
-          { id: "lulc-builtup", title: "Built-up land: settlements, industrial areas, commercial areas, transportation facilities" },
-          { id: "lulc-agriculture", title: "Agricultural land: cropland, fallow land, plantations" },
-          { id: "lulc-forest", title: "Forest land: forest, scrub forest, forest plantations" },
-          { id: "lulc-wasteland", title: "Wasteland: scrubland, barren land, mining/industrial wasteland" },
-          { id: "lulc-wetlands", title: "Wetlands: inland wetlands, coastal wetlands" },
-          { id: "lulc-waterbodies", title: "Water bodies: rivers/streams, canals, ponds, reservoirs" },
-        ],
-      },
-      {
-        title: "2. Project Site Land Use Breakdown",
+        title: "Project Site Land Use Breakdown",
         notes: ["Must list in detail the land use composition of the project site (identified/acquired), including government/private land, agricultural land, forest land, wasteland, water bodies, settlements, etc."],
         maps: [{ id: "lulc-site-breakdown", title: "Project site land use breakdown" }],
       },
       {
-        title: "3. Spatial Distribution and Area Statistics",
+        title: "Spatial Distribution and Area Statistics",
+        notes: [
+          "Area (hectares or km²) and percentage of each land use category within the study area.",
+          "Land use map (core zone + buffer zone).",
+          "Pie chart or bar chart of land use structure.",
+        ],
         maps: [
           { id: "lulc-area-statistics", title: "Area (hectares or km²) and percentage of each land use category within the study area" },
           { id: "lulc-map", title: "Land use map (core zone + buffer zone)" },
@@ -197,7 +183,7 @@ const sections: Section[] = [
         ],
       },
       {
-        title: "4. Sensitive Areas and Restricted Land",
+        title: "Sensitive Areas and Restricted Land",
         maps: [
           { id: "lulc-forest-sensitive", title: "Whether involving forest land (if >40 ha, high-resolution satellite image delineation required)" },
           { id: "lulc-protected", title: "Distance from national parks, sanctuaries, biosphere reserves, and wildlife migration corridors within 10 km" },
@@ -214,9 +200,7 @@ const sections: Section[] = [
       'Study Duration: 3 months (one season).', 'Study Area Radius: 10 km (standard).',
       'Baseline Study Season: Winter / Summer / Post-Monsoon / Monsoon.', 'Sampling Grid Method: 5 km × 5 km, 25% random.',
     ],
-    excel: [{ id: "terrestrial-data", title: "Terrestrial Ecology Survey Data", template: "terrestrial-ecology-template.xlsx" }],
-    extraText: [{ id: "terrestrial-details", title: "Flora, fauna and habitat observations", placeholder: "Enter species lists, habitat descriptions, sampling locations and field observations..." }],
-    maps: [{ id: "terrestrial-map", title: "Terrestrial ecology sampling / habitat map" }],
+    excel: [{ id: "terrestrial-data", title: "Terrestrial Ecology Survey Data", template: "environmental/terrestrial-ecology.xlsx" }],
   },
   {
     id: "aquatic", title: "Aquatic Ecology", description: "Aquatic habitats, species and ecological observations.", icon: Waves,
@@ -225,9 +209,7 @@ const sections: Section[] = [
       'Operation phase: aquatic ecology (phytoplankton, zooplankton, benthos, fish composition) monitoring 3 times per year (pre-monsoon, monsoon, post-monsoon).',
       'Water quality monitoring: twice per year (pre-monsoon and post-monsoon) or once per year.',
     ],
-    excel: [{ id: "aquatic-data", title: "Aquatic Ecology Survey Data", template: "aquatic-ecology-template.xlsx" }],
-    extraText: [{ id: "aquatic-details", title: "Aquatic species / habitat observations", placeholder: "Enter phytoplankton, zooplankton, benthos, fish composition and habitat observations..." }],
-    maps: [{ id: "aquatic-map", title: "Aquatic ecology sampling locations map" }],
+    excel: [{ id: "aquatic-data", title: "Aquatic Ecology Survey Data", template: "environmental/aquatic-ecology.xlsx" }],
   },
   {
     id: "forest", title: "Forest and Biodiversity", description: "Forest areas, biodiversity and sensitive ecological features.", icon: Leaf,
@@ -239,9 +221,7 @@ const sections: Section[] = [
       'Buffer zone subdivision: The 10 km buffer zone can be further divided into 0–2 km, 2–5 km, 5–7 km, 7–10 km sub-zones (B1–B4).',
       'River valley projects: The study area includes not only the 10 km radius of the dam site and powerhouse, but also the catchment area up to the dam/barrage, the submergence area, and the downstream 10 km from the reservoir tail.',
     ],
-    excel: [{ id: "forest-data", title: "Forest and Biodiversity Survey Data", template: "forest-biodiversity-template.xlsx" }],
-    extraText: [{ id: "forest-details", title: "Forest / biodiversity observations", placeholder: "Enter forest type, flora and fauna, species status, habitat and survey observations..." }],
-    maps: [{ id: "forest-map", title: "Forest cover / biodiversity / sensitive habitat map" }],
+    excel: [{ id: "forest-data", title: "Forest and Biodiversity Survey Data", template: "environmental/forest-biodiversity.xlsx" }],
   },
   {
     id: "waste", title: "Waste Generation and Management", description: "Waste streams, quantities, handling and disposal.", icon: Recycle,
@@ -250,11 +230,11 @@ const sections: Section[] = [
       'Radius: No independent waste study radius. It follows the overall EIA study area (typically 10 km). For example, in a regional integrated solid waste management project in Rewa, Madhya Pradesh, the EIA study area was explicitly defined as 10 km radius from the project site, with field data collection conducted from October to December 2017 (post-monsoon season). However, the core spatial focus of waste assessment is: project site (waste generation points, storage areas, treatment facilities); disposal/receiving sites (landfill, incineration plant, recycler locations); and transport routes (impact of waste transport vehicles on surrounding air and roads).',
     ],
     textFields: [{ id: "waste-details", title: "Waste generation, handling and management details", placeholder: "Describe waste type, quantity, source, storage, treatment, disposal and receiving facilities..." }],
-    excel: [{ id: "waste-data", title: "Waste Generation and Management Data", template: "waste-management-template.xlsx" }],
-    maps: [{ id: "waste-map", title: "Waste generation / storage / treatment / disposal locations map" }],
+    excel: [{ id: "waste-data", title: "Waste Generation and Management Data", template: "environmental/waste-management.xlsx" }],
   },
   {
     id: "traffic", title: "Traffic and Transportation", description: "Traffic counts, road network and transportation baseline.", icon: Truck,
+    excel: [{ id: "traffic-data", title: "Traffic and Transportation Survey Data", template: "environmental/traffic-transportation.xlsx", description: "Record classified traffic counts, road inventory and level of service." }],
     notes: [
       'For the "Traffic and Transportation" component in Indian EIA, there is no unified mandatory baseline monitoring duration or fixed radius. It belongs to project engineering analysis and traffic impact assessment, with the core being traffic volume surveys (typically 7 days or 24-hour continuous counts) and road level of service (LOS) analysis. The study radius varies by project type, commonly 2 km, 5 km, or 10 km, determined by project-specific Terms of Reference (TOR).',
       'Traffic volume survey duration: The most common is 7 consecutive days of continuous traffic volume assessment. Some projects use 24-hour continuous counts (counted hourly and recorded by vehicle category).',
@@ -264,7 +244,6 @@ const sections: Section[] = [
       { id: "traffic-counts", title: "Traffic volume survey data", placeholder: "Enter survey dates, hourly counts, vehicle categories, direction-wise counts and peak-hour traffic..." },
       { id: "traffic-los", title: "Road network and Level of Service (LOS) analysis", placeholder: "Enter road width, road condition, junction details, capacity and LOS findings..." },
     ],
-    maps: [{ id: "traffic-map", title: "Traffic survey locations / access roads map" }],
   },
   {
     id: "climate", title: "Climate Change and Greenhouse Gas Emission", description: "Climate risks, energy profile and greenhouse gas emissions.", icon: Thermometer,
@@ -278,15 +257,22 @@ const sections: Section[] = [
       { id: "climate-risk", title: "Climate risk and resilience assessment", placeholder: "Describe climate hazards, vulnerability, adaptation and resilience measures..." },
       { id: "ghg-inventory", title: "Greenhouse gas inventory / carbon footprint", placeholder: "Enter fuel, electricity, process emissions, material consumption and emission calculations..." },
     ],
-    excel: [{ id: "climate-data", title: "Climate Change and GHG Data", template: "climate-ghg-template.xlsx" }],
-    maps: [{ id: "climate-map", title: "Climate risk / flood-prone area map" }],
+    excel: [{ id: "climate-data", title: "Climate Change and GHG Data", template: "environmental/climate-ghg.xlsx" }],
   },
 ];
 
 const readStored = (key: string) => localStorage.getItem(key) || "";
 
+function FormattedEnvironmentalNote({ text }: { text: string }) {
+  const match = text.match(/^([^:]{2,70}:)\s*(.*)$/s);
+  if (match) return <li><strong className="env-note-inline-heading">{match[1]}</strong>{match[2] && <span> {match[2]}</span>}</li>;
+  return <li>{text}</li>;
+}
+
 export default function EnvironmentalParameters() {
   const [active, setActive] = useState("meteorology");
+  const [draftMessage, setDraftMessage] = useState("");
+  const [expandedNotes, setExpandedNotes] = useState<Record<string, boolean>>({});
   const [files, setFiles] = useState<Record<string, File>>({});
   const [mapFiles, setMapFiles] = useState<Record<string, string>>(() => {
     const saved: Record<string, string> = {};
@@ -299,7 +285,7 @@ export default function EnvironmentalParameters() {
   const [textValues, setTextValues] = useState<Record<string, string>>(() => {
     const saved: Record<string, string> = {};
     sections.forEach((section) => {
-      [...(section.textFields || []), ...(section.extraText || []), ...(section.groups || []).flatMap((group) => group.textFields || [])]
+      [...(section.textFields || []), ...(section.groups || []).flatMap((group) => group.textFields || [])]
         .forEach((field) => { saved[field.id] = readStored(`eiaText_${field.id}`); });
     });
     return saved;
@@ -312,6 +298,37 @@ export default function EnvironmentalParameters() {
   const fileInputs = useRef<Record<string, HTMLInputElement | null>>({});
   const mapInputs = useRef<Record<string, HTMLInputElement | null>>({});
   const current = useMemo(() => sections.find((section) => section.id === active) || sections[0], [active]);
+
+  const renderCollapsibleNote = (key: string, title: string, notes: string[], footer?: string) => {
+    const isExpanded = Boolean(expandedNotes[key]);
+    return (
+      <section className={`env-note-card ${isExpanded ? "is-expanded" : "is-collapsed"}`} key={key}>
+        <div className="env-note-title">
+          <Info size={19} />
+          <strong>{title}</strong>
+          <button
+            type="button"
+            className="env-note-toggle"
+            aria-expanded={isExpanded}
+            aria-label="View note"
+            title="View note"
+            onClick={() => setExpandedNotes((previous) => ({ ...previous, [key]: !previous[key] }))}
+          >
+            <Eye size={17} />
+            <span>View note</span>
+          </button>
+        </div>
+        {isExpanded ? (
+          <>
+            <ul>{notes.map((note, index) => <FormattedEnvironmentalNote key={index} text={note} />)}</ul>
+            {footer && <small>{footer}</small>}
+          </>
+        ) : (
+          <p className="env-note-summary">Note is minimized. Click <Eye size={13} /> <b>View note</b> to read the complete guidance.</p>
+        )}
+      </section>
+    );
+  };
 
   const handleExcel = (id: string) => (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -376,7 +393,7 @@ export default function EnvironmentalParameters() {
   return (
     <div className="env-page">
       <header className="env-header">
-        <div><Link to="/new-project" className="env-back"><ArrowLeft size={16} /> Back to New EIA Project</Link><span className="env-eyebrow">NEW EIA PROJECT / BASELINE STUDY</span><h1>Environmental Parameters</h1><p>Complete all 13 environmental baseline sections and attach supporting data, spreadsheets and maps.</p></div>
+        <div><Link to="/new-project" className="env-back"><ArrowLeft size={16} /> Back to New EIA Project</Link><span className="env-eyebrow">NEW EIA PROJECT / BASELINE STUDY</span><h1>Environmental Parameters</h1><p>Enter baseline findings and upload the relevant Excel data for each section.</p></div>
         <span className="env-draft"><span /> Project workspace</span>
       </header>
       <div className="env-layout">
@@ -388,34 +405,36 @@ export default function EnvironmentalParameters() {
         <main className="env-main">
           <div className="env-section-heading"><div className="env-section-icon"><current.icon size={23} /></div><div><span className="env-eyebrow">BASELINE ENVIRONMENTAL STUDY</span><h2>{current.title}</h2><p>{current.description}</p></div></div>
 
-          {current.notes && <section className="env-note-card"><div className="env-note-title"><Info size={19} /><strong>Notes and monitoring guidance</strong></div><ul>{current.notes.map((note, index) => <li key={index}>{note}</li>)}</ul><small>Use the project-specific approved Terms of Reference (ToR) and applicable authority requirements to confirm the final scope.</small></section>}
+          {current.notes && renderCollapsibleNote(`section-${current.id}`, "Notes and monitoring guidance", current.notes, "Use the project-specific approved Terms of Reference (ToR) and applicable authority requirements to confirm the final scope.")}
+          {current.parameters && <section className="env-card env-pollutants"><div className="env-card-head"><div><h3>Parameters to be monitored</h3><p>Include all listed pollutants in the sampling and laboratory analysis schedule.</p></div></div><div className="env-chip-list">{current.parameters.map((item) => <span className="env-chip" key={item}>{item}</span>)}</div></section>}
           {current.id === "geology" && <h3 className="env-major-heading">Geology</h3>}
           {current.id === "geology" && current.groups?.map((group, index) => (
             <section className="env-card env-group-card" key={`${group.title}-${index}`}>
-              <h3 className={group.title === "Hydrogeology" ? "env-group-heading env-hydro-heading" : "env-group-heading"}>{group.title}</h3>
-              {group.notes && <div className="env-group-note"><ul>{group.notes.map((note, noteIndex) => <li key={noteIndex}>{note}</li>)}</ul></div>}
+              <h3 className="env-group-heading">{group.title}</h3>
+              {group.notes && (group.title === "Hydrogeology" ? renderCollapsibleNote(`geology-hydro-${index}`, "Hydrogeology note", group.notes) : <div className="env-group-note"><ul>{group.notes.map((note, noteIndex) => <FormattedEnvironmentalNote key={noteIndex} text={note} />)}</ul></div>)}
               {group.textFields && <div className="env-fields-grid">{group.textFields.map(renderTextField)}</div>}
               {group.maps && <div className="env-map-list">{group.maps.map(renderMap)}</div>}
             </section>
           ))}
           {current.id === "land" && current.groups?.map((group, index) => (
             <section className="env-card env-group-card" key={`${group.title}-${index}`}>
-              <h3 className={group.title === "Hydrogeology" ? "env-group-heading env-hydro-heading" : "env-group-heading"}>{group.title}</h3>
-              {group.notes && <div className="env-group-note"><ul>{group.notes.map((note, noteIndex) => <li key={noteIndex}>{note}</li>)}</ul></div>}
-              {group.maps && <div className="env-map-list">{group.maps.map(renderMap)}</div>}
+              <h3 className="env-group-heading">{group.title}</h3>
+              {index === 0 && group.notes ? renderCollapsibleNote("land-standard-radius", "View note", group.notes) : <>
+                {group.notes && <div className="env-group-note"><ul>{group.notes.map((note, noteIndex) => <FormattedEnvironmentalNote key={noteIndex} text={note} />)}</ul></div>}
+                {group.maps && <div className="env-map-list">{group.maps.map(renderMap)}</div>}
+              </>}
             </section>
           ))}
 
-          {!current.groups && current.excel && <section className="env-card"><div className="env-card-head"><div><h3><FileSpreadsheet size={17} /> Data / Excel Upload</h3><p>Download the relevant template, enter the observations, and upload the completed Excel workbook. Use “Download Updated Excel” to download the uploaded workbook.</p></div><span className="env-count">{current.excel.length} {current.excel.length === 1 ? "file" : "files"}</span></div><div className="env-parameter-list">{current.excel.map(renderExcel)}</div></section>}
+          {current.excel && <section className="env-card"><div className="env-card-head"><div><h3><FileSpreadsheet size={17} /> Data / Excel Upload</h3><p>Download the template, complete the data and upload the workbook.</p></div><span className="env-count">{current.excel.length} {current.excel.length === 1 ? "file" : "files"}</span></div><div className="env-parameter-list">{current.excel.map(renderExcel)}</div></section>}
 
-          {!current.groups && current.textFields && current.textFields.length > 0 && <section className="env-card"><div className="env-card-head"><div><h3><FileText size={17} /> Text Details</h3><p>Enter the required descriptions, measurements, findings and supporting information below each item.</p></div></div><div className="env-fields-grid">{current.textFields.map(renderTextField)}</div></section>}
+          {!current.groups && current.textFields && current.textFields.length > 0 && <section className="env-card"><div className="env-card-head"><div><h3><FileText size={17} /> Text Details</h3><p>Enter the relevant project information.</p></div></div><div className="env-fields-grid">{current.textFields.map(renderTextField)}</div></section>}
 
           {!current.groups && current.maps && current.maps.length > 0 && <section className="env-card"><div className="env-card-head"><div><h3><MapPinned size={17} /> KML / GIS Map Attachments</h3><p>Attach the spatial file corresponding to each map, location or land-use category listed below.</p></div><span className="env-count">{current.maps.length} map items</span></div><div className="env-map-list">{current.maps.map(renderMap)}</div></section>}
 
-          {!current.groups && current.extraText && <section className="env-card"><div className="env-card-head"><div><h3><FileText size={17} /> Additional Information</h3><p>Use the text box for supporting details or observations not covered above.</p></div></div>{current.extraText.map(renderTextField)}</section>}
-
-          {!current.groups && !current.excel && !current.textFields && !current.maps && !current.extraText && <div className="env-placeholder"><div className="env-placeholder-icon"><current.icon size={30} /></div><h3>{current.title}</h3><p>There are no additional fields configured for this section yet.</p></div>}
-          <div className="env-footer-hint"><CheckCircle2 size={15} /> Your text entries and uploaded file names are saved in this browser on this device.</div>
+          {!current.groups && !current.excel && !current.textFields && !current.maps && <div className="env-placeholder"><div className="env-placeholder-icon"><current.icon size={30} /></div><h3>{current.title}</h3><p>There are no additional fields configured for this section yet.</p></div>}
+          <div className="env-workflow"><button type="button" className="env-button env-button-outline" disabled={sections.findIndex(x => x.id === active) === 0} onClick={() => setActive(sections[Math.max(0, sections.findIndex(x => x.id === active)-1)].id)}>Previous</button><span role="status">{draftMessage}</span><button type="button" className="env-button env-button-light" onClick={() => { sections.forEach(section => { [...(section.textFields || []), ...(section.groups || []).flatMap(group => group.textFields || [])].forEach(field => localStorage.setItem(`eiaText_${field.id}`, textValues[field.id] || "")); section.excel?.forEach(item => localStorage.setItem(`eiaExcel_${item.id}`, savedNames[item.id] || "")); }); setDraftMessage("Entries saved on this device"); window.setTimeout(() => setDraftMessage(""), 2500); }}>Save Entries</button><button type="button" className="env-button env-button-primary" disabled={sections.findIndex(x => x.id === active) === sections.length-1} onClick={() => setActive(sections[Math.min(sections.length-1, sections.findIndex(x => x.id === active)+1)].id)}>Continue</button></div>
+          <div className="env-footer-hint"><CheckCircle2 size={15} /> Your entries are saved automatically in this browser.</div>
         </main>
       </div>
     </div>

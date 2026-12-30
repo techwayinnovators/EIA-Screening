@@ -119,11 +119,13 @@ import {
           link="/new-project"
            />
   
-            <ProjectCard
-              number="03"
-              title="Drafted EIA Project"
-              description="Access and manage projects with prepared EIA documentation."
-              icon={<FileText size={27} />}
+          <ProjectCard
+            number="03"
+             title="Drafted EIA Project"
+             description="Access and manage projects with prepared EIA documentation."
+            icon={<FileText size={27} />}
+             active={true}
+             link="/drafted-projects"
             />
   
             <ProjectCard

@@ -8,6 +8,7 @@ import {
   Wallet,
   Archive,
   Download,
+  Save,
   CheckCircle,
   ArrowRight,
   ArrowLeft,
@@ -139,9 +140,7 @@ function TemplateDownloadPanel() {
         </div>
 
         <div className="eia-dpr-upload-content">
-          <p>
-            Accepted formats: PDF, DOC and DOCX.
-          </p>
+          <p>Accepted formats: PDF, DOC and DOCX.</p>
 
           <input
             id="dpr-upload"
@@ -272,6 +271,126 @@ export default function NewEiaProject() {
 
   const [activeSection, setActiveSection] = useState("industrial");
 
+  // SAVE AS DRAFT
+  const saveDraft = () => {
+    let projectName = "";
+
+    try {
+      const projectData = JSON.parse(
+        localStorage.getItem("industrialProjectData") || "{}"
+      );
+
+      projectName = projectData.projectName?.trim() || "";
+    } catch {
+      projectName = "";
+    }
+
+    if (!projectName) {
+      alert(
+        "Please enter and save the Project Name in Project Identification & Classification before saving the draft."
+      );
+      return;
+    }
+
+    type DraftRecord = {
+      id: string;
+      projectName: string;
+      updatedAt: string;
+      storage: Record<string, string>;
+    };
+
+    let savedDrafts: DraftRecord[] = [];
+
+    try {
+      savedDrafts = JSON.parse(
+        localStorage.getItem("eiaDraftedProjects") || "[]"
+      );
+    } catch {
+      savedDrafts = [];
+    }
+
+    const activeDraftId = localStorage.getItem("eiaActiveDraftId");
+
+    const storage: Record<string, string> = {};
+
+    // Save all project-related data
+    const keysToSave = [
+      "industrialProjectData",
+      "industrialUploadNames",
+      "eiaEnvironmentalParameters",
+      "eiaSocialParameters",
+      "eiaEconomicParameters",
+      "eiaDprUploadName",
+      "eiaProjectSubmittedAt",
+      "eiaProjectSubmission",
+    ];
+
+    keysToSave.forEach((key) => {
+      const value = localStorage.getItem(key);
+
+      if (value !== null) {
+        storage[key] = value;
+      }
+    });
+
+    // Save all industrial section data
+    for (let i = 1; i <= 13; i++) {
+      const key = `industrialSection_${i}`;
+      const value = localStorage.getItem(key);
+
+      if (value !== null) {
+        storage[key] = value;
+      }
+    }
+
+    // Save all industrial group data
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+
+      if (key?.startsWith("industrialGroup_")) {
+        const value = localStorage.getItem(key);
+
+        if (value !== null) {
+          storage[key] = value;
+        }
+      }
+    }
+
+    const draftId =
+      activeDraftId ||
+      (typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `draft_${Date.now()}`);
+
+    const draft: DraftRecord = {
+      id: draftId,
+      projectName,
+      updatedAt: new Date().toISOString(),
+      storage,
+    };
+
+    const existingIndex = savedDrafts.findIndex(
+      (item) => item.id === draftId
+    );
+
+    if (existingIndex >= 0) {
+      savedDrafts[existingIndex] = draft;
+    } else {
+      savedDrafts.push(draft);
+    }
+
+    localStorage.setItem(
+      "eiaDraftedProjects",
+      JSON.stringify(savedDrafts)
+    );
+
+    localStorage.setItem("eiaActiveDraftId", draftId);
+
+    alert("Your EIA Project Draft has been saved successfully!");
+
+    navigate("/drafted-projects");
+  };
+
   const handleNavigation = (sectionId: string) => {
     const section = mainSections.find(
       (item) => item.id === sectionId
@@ -310,6 +429,17 @@ export default function NewEiaProject() {
             <p>
               Environmental Impact Assessment Project Registration
             </p>
+
+            {/* SAVE AS DRAFT BUTTON */}
+
+            <button
+              type="button"
+              className="eia-save-button"
+              onClick={saveDraft}
+            >
+              <Save size={17} />
+              Save as Draft
+            </button>
           </div>
         </div>
       </header>
